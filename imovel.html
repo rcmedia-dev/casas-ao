@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html><html lang="pt-AO"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>imóvel — 10 variações | casas.ao</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="tokens/tokens.css"><style>body{font-family:var(--fonte-base);color:var(--cor-texto);background:var(--cor-fundo-alternativo);margin:0}a{text-decoration:none;color:inherit}:focus-visible{outline:none;box-shadow:var(--foco-anel)}.wrap{max-width:var(--largura-max);margin:0 auto;padding:24px 16px 120px}.page-head h1{font-size:1.8rem;font-weight:800;letter-spacing:-.5px;margin:0}.page-head p{color:var(--cor-texto-secundario);font-weight:300;margin:6px 0 0}
+.demo{border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden;background:var(--branco);margin-top:12px}section.var{padding-top:40px}.var-label{font-weight:700;margin-top:24px}.var-label small{color:var(--cor-texto-secundario);font-weight:400}.navpills{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.navpills a{padding:8px 14px;border:1px solid var(--cor-borda);border-radius:var(--raio-pill);background:var(--branco);font-size:.8rem;font-weight:600}.navpills a:hover{border-color:var(--azul-principal);color:var(--azul-principal)}.floatbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99;background:var(--preto);color:var(--branco);border-radius:var(--raio-pill);padding:8px;display:flex;gap:8px;align-items:center;box-shadow:var(--sombra-lg)}.floatbar button{border:none;background:transparent;color:var(--branco);font-weight:700;font-size:.85rem;padding:10px 18px;border-radius:var(--raio-pill);cursor:pointer;min-height:44px}.floatbar button:hover{background:rgba(255,255,255,.16)}.floatbar .cnt{font-size:.8rem;opacity:.75;min-width:56px;text-align:center}
+/* ---------- base da ficha ---------- */
+.dbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--cor-borda);background:var(--branco);position:sticky;top:0;z-index:5}
+.dbar .back{font-size:.85rem;font-weight:600;color:var(--cor-ligacao);display:inline-flex;gap:6px;align-items:center}
+.dbar .acts{display:flex;gap:8px}
+.icbtn{width:40px;height:40px;border:1px solid var(--cor-borda);border-radius:var(--raio-s);background:var(--branco);color:var(--cor-texto-secundario);display:grid;place-items:center;cursor:pointer;font-size:1rem}
+.icbtn:hover{border-color:var(--cor-texto-secundario)}
+.icbtn.fav.on{color:var(--cor-erro);border-color:var(--cor-erro)}
+.tagpill{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);color:var(--cor-texto);font-size:.68rem;font-weight:700;padding:5px 12px;border-radius:var(--raio-pill);text-transform:uppercase;letter-spacing:.5px;z-index:2}
+.tagpill.rent{background:var(--verde-sucesso);color:var(--branco)}
+.tagpill.sp{top:auto;bottom:12px;background:var(--cor-patrocinado-fundo);color:var(--cor-patrocinado-texto)}
+.tagpill.vf{left:12px;top:auto;bottom:12px;background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+.tagpill.vf+*.tagpill.vf{left:auto}
+/* galeria */
+.gal{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:190px 190px;gap:6px;background:var(--cor-fundo-alternativo)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .ph{position:relative;overflow:hidden}
+.gal .more{position:absolute;inset:0;background:rgba(16,20,24,.55);color:var(--branco);display:grid;place-items:center;font-weight:700;font-size:1.3rem}
+/* corpo em 2 colunas */
+.dcols{display:grid;grid-template-columns:1.65fr .9fr;gap:36px;padding:28px}
+.dmain h1{font-size:1.7rem;font-weight:800;letter-spacing:-.5px;margin:0}
+.dmain .addr{color:var(--cor-texto-secundario);font-weight:300;margin:6px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.62rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:var(--raio-pill)}
+.badge.v{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+.badge.sp{background:var(--cor-patrocinado-fundo);color:var(--cor-patrocinado-texto)}
+.dmain .meta{color:var(--cor-texto-secundario);font-size:.78rem;font-weight:300;margin-top:10px}
+/* specs */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 0}
+.spec{border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:13px 14px}
+.spec b{display:block;font-size:1.15rem;font-weight:700}
+.spec span{font-size:.68rem;text-transform:uppercase;letter-spacing:.8px;color:var(--cor-texto-secundario);font-weight:600}
+.dmain h2{font-size:1.05rem;font-weight:700;margin:26px 0 10px}
+.dmain .desc{color:var(--cor-texto-secundario);font-weight:300;font-size:.92rem;line-height:1.7;margin:0}
+/* comodidades */
+.amen{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0}
+.amen li{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--cor-texto);border-bottom:1px dashed var(--cor-borda);padding:7px 2px}
+.amen li::before{content:"✓";color:var(--verde-sucesso);font-weight:700}
+/* ficha técnica */
+.ftable{width:100%;border-collapse:collapse;font-size:.85rem}
+.ftable td{padding:9px 10px;border-bottom:1px solid var(--cor-borda)}
+.ftable td:first-child{color:var(--cor-texto-secundario);font-weight:500;width:44%}
+.ftable td:last-child{font-weight:600}
+/* price box lateral */
+.pbox{border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:20px;position:sticky;top:72px}
+.pbox .price{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;color:var(--azul-principal)}
+.pbox .per{font-size:.8rem;color:var(--cor-texto-secundario);font-weight:300}
+.pbox .m2{margin-top:4px;font-size:.8rem;color:var(--cor-texto-secundario)}
+.pbox .row{display:flex;justify-content:space-between;font-size:.8rem;padding:7px 0;border-bottom:1px dashed var(--cor-borda)}
+.pbox .row:last-of-type{border-bottom:0}
+.pbox .row span{color:var(--cor-texto-secundario);font-weight:300}
+.btnp{display:block;width:100%;background:var(--azul-principal);color:var(--branco);border:none;border-radius:var(--raio-m);font-weight:600;font-family:var(--fonte-base);font-size:.92rem;padding:13px;cursor:pointer;min-height:44px;margin-top:14px;text-align:center}
+.btnp:hover{background:var(--cor-ligacao-hover)}
+.btng{display:block;width:100%;background:transparent;color:var(--cor-texto);border:1.5px solid var(--cor-borda);border-radius:var(--raio-m);font-weight:600;font-family:var(--fonte-base);font-size:.92rem;padding:12px;cursor:pointer;min-height:44px;margin-top:8px;text-align:center}
+.btng:hover{border-color:var(--cor-texto-secundario)}
+.agent{display:flex;gap:12px;align-items:center;margin-top:16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--cor-fundo-alternativo);display:grid;place-items:center;font-weight:800;color:var(--azul-principal);flex-shrink:0}
+.agent b{font-size:.92rem}.agent small{display:block;color:var(--cor-texto-secundario);font-weight:300;font-size:.75rem}
+.agent .stars{color:var(--verde-sucesso);font-size:.72rem;font-weight:700}
+/* mapa */
+.map{height:200px;border-radius:var(--raio-m);background:linear-gradient(135deg,var(--cor-fundo-alternativo),var(--cor-borda));display:grid;place-items:center;color:var(--cor-texto-secundario);font-weight:600;font-size:.9rem;position:relative}
+.map .pin{position:absolute;top:46%;left:50%;transform:translate(-50%,-100%);color:var(--laranja-destaque);font-size:2.2rem;filter:drop-shadow(0 4px 6px rgba(16,20,24,.3))}
+.map .pin::after{content:"TALATONA";position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:.62rem;font-weight:800;letter-spacing:1.5px;color:var(--azul-principal);background:var(--branco);padding:2px 8px;border-radius:var(--raio-pill);box-shadow:var(--sombra);white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--cor-borda);border-radius:var(--raio-pill);padding:6px 14px;font-size:.78rem;font-weight:500;color:var(--cor-texto-secundario)}
+.chip b{color:var(--cor-texto)}
+/* similares */
+.sim{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sim a{border:1px solid var(--cor-borda);border-radius:var(--raio-m);overflow:hidden;display:block}
+.sim img{width:100%;height:110px;object-fit:cover;display:block}
+.sim .sb{padding:12px 14px}
+.sim b{font-size:.85rem}.sim .sp2{color:var(--azul-principal);font-weight:700;font-size:.9rem;display:block;margin-bottom:2px}
+.sim small{color:var(--cor-texto-secundario);font-weight:300;font-size:.75rem}
+/* faq */
+.faq details{border-bottom:1px solid var(--cor-borda)}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:14px 4px;font-weight:600;font-size:.92rem;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq .plus{margin-left:auto;color:var(--azul-principal);font-weight:700}
+.faq details[open] .plus{display:none}
+.faq .body{padding:0 4px 16px;color:var(--cor-texto-secundario);font-size:.85rem;font-weight:300}
+/* histórico */
+.hist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hist .h{border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:12px;text-align:center}
+.hist .h b{display:block;font-size:.95rem}
+.hist .h span{font-size:.68rem;color:var(--cor-texto-secundario);text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+.hist .h.vn{color:var(--verde-sucesso)}
+/* bottom bar mobile */
+.bbar{display:none;border-top:1px solid var(--cor-borda);background:var(--branco);padding:10px 16px;gap:10px;align-items:center}
+.bbar .bprice{font-size:1rem;font-weight:800;color:var(--azul-principal);flex:1;white-space:nowrap}
+.bbar .btnp{margin:0;padding:11px 18px;width:auto}
+/* galeria 70/30 (v01) */
+.gal70{display:grid;grid-template-columns:70fr 30fr;grid-template-rows:195px 195px;gap:6px;background:var(--cor-fundo-alternativo)}
+.gal70 .ph{position:relative;overflow:hidden}
+.gal70 .main{grid-row:span 2}
+.gal70 img{width:100%;height:100%;object-fit:cover;display:block}
+.gal70 .more{position:absolute;inset:0;background:rgba(16,20,24,.55);color:var(--branco);display:grid;place-items:center;text-align:center;font-weight:700}
+.gal70 .more b{font-size:1.3rem;display:block;letter-spacing:-.5px}
+.gal70 .more small{font-weight:400;font-size:.75rem;opacity:.82;display:block;margin-top:2px}
+.gal70.single{grid-template-columns:1fr;grid-template-rows:300px}
+.hood{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px}
+.hood .r{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dashed var(--cor-borda);padding:8px 2px;font-size:.85rem}
+.hood .r span{color:var(--cor-texto-secundario);font-weight:500}
+.hood .r b{font-weight:600;color:var(--cor-texto)}
+.hood .r small{color:var(--cor-texto-secundario);font-weight:300;font-size:.72rem;white-space:nowrap}
+@media(max-width:860px){.gal70{grid-template-columns:1fr;grid-template-rows:200px 150px 150px}.gal70 .main{grid-row:span 1}.hood{grid-template-columns:1fr}}
+.dsec{margin-top:30px}
+.vdark{background:var(--preto)}
+.vdark .dbar{background:var(--preto);border-color:rgba(255,255,255,.12)}
+.vdark .back{color:var(--verde-claro)}
+.vdark .dmain h1{color:var(--branco)}
+.vdark .dmain .addr,.vdark .dmain .meta{color:rgba(255,255,255,.6)}
+.vdark .pbox{background:var(--preto);border-color:rgba(255,255,255,.15)}
+.vdark .spec{border-color:rgba(255,255,255,.15);color:var(--branco)}
+.vdark .spec span{color:rgba(255,255,255,.5)}
+.vdark .dmain .desc{color:rgba(255,255,255,.65)}
+.vdark .ftable td{border-color:rgba(255,255,255,.1)}
+.vdark .ftable td:last-child{color:var(--branco)}
+.vdark .amen li{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.12)}
+.vdark .menuline h2{color:var(--branco)}
+.vdark .icbtn{background:var(--preto);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8)}
+.vdark .btng{color:var(--branco);border-color:rgba(255,255,255,.3)}
+.dtabs{display:flex;gap:4px;border-bottom:1px solid var(--cor-borda);padding:0 20px;position:sticky;top:64px;background:var(--branco);z-index:4;overflow-x:auto}
+.dtabs a{padding:12px 16px;font-size:.85rem;font-weight:600;color:var(--cor-texto-secundario);white-space:nowrap}
+.dtabs a.on{color:var(--azul-principal);box-shadow:inset 0 -2px 0 var(--azul-principal)}
+.dtabs a:hover{color:var(--azul-principal)}
+/* ddMobile e single */
+.dsingle{max-width:480px;margin:0 auto;padding:20px 18px}
+.dsingle .gal{grid-template-columns:1fr;grid-template-rows:210px}
+.dsingle .pscroll{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.dsingle .pscroll img{width:110px;height:74px;object-fit:cover;border-radius:var(--raio-s);flex-shrink:0;border:1px solid var(--cor-borda)}
+.sim.simrow{grid-template-columns:1fr;gap:10px}
+/* mosaic premium */
+.galmosa{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:260px 130px;gap:6px}
+.galmosa .ph:first-child{grid-column:span 2;grid-row:span 2}
+.galmosa img{width:100%;height:100%;object-fit:cover;display:block}
+/* hero fullbleed */
+.hero-full{position:relative;height:420px}
+.hero-full img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-full .ov{position:absolute;inset:0;background:linear-gradient(rgba(16,20,24,0),rgba(16,20,24,.82))}
+.hero-full .hinfo{position:absolute;left:24px;right:24px;bottom:24px;color:var(--branco)}
+.hero-full .hinfo h1{margin:0;font-size:2rem;letter-spacing:-.6px;font-weight:800}
+.hero-full .hinfo .addr{color:rgba(255,255,255,.75);font-weight:300}
+.hero-full .hinfo .price2{font-size:1.5rem;font-weight:800;color:var(--verde-claro)}
+.hero-full .tags{position:absolute;top:16px;left:16px;z-index:2}
+.dcnt{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+.dcnt .d{border:1px solid rgba(255,255,255,.15);border-radius:var(--raio-m);padding:18px 8px;background:rgba(255,255,255,.04)}
+.dcnt .d b{display:block;font-size:1.6rem;font-weight:800;color:var(--laranja-destaque);letter-spacing:-1px}
+.dcnt .d span{font-size:.66rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.55);font-weight:600}
+@media(max-width:860px){.dcols{grid-template-columns:1fr}.pbox{position:static}.specs{grid-template-columns:repeat(2,1fr)}.amen{grid-template-columns:1fr 1fr}.sim{grid-template-columns:1fr}.galmosa{grid-template-columns:1fr 1fr;grid-template-rows:auto}.galmosa .ph:first-child{grid-column:span 2}.hist{grid-template-columns:1fr}.dcnt{grid-template-columns:1fr 1fr}.hero-full{height:340px}}
+@media(max-width:640px){.spec{padding:10px}.dmain h1{font-size:1.35rem}}
+</style></head><body>
+<div class="wrap"><div class="page-head"><h1>10 variações — Detalhe de imóvel</h1><p>Ficha individual rica: galeria, specs, confortos, ficha técnica, localização, anunciante e CTAs. Escolhe e portamos para /imovel/[id].</p></div><nav class="navpills" aria-label="Índice"><a href="#v1">01 Clássica rica</a><a href="#v2">02 Sidebar azul</a><a href="#v3">03 Imersiva</a><a href="#v4">04 Tabs</a><a href="#v5">05 Ficha/file</a><a href="#v6">06 Mobile</a><a href="#v7">07 Premium dark</a><a href="#v8">08 Dados</a><a href="#v9">09 Arrendamento</a><a href="#v10">10 One-page</a></nav>
+
+<!-- ══════════ 01 CLÁSSICA RICA ══════════ -->
+<section class="var" id="v1"><p class="var-label">01 — Clássica rica <small>· galeria + specs + confortos + ficha + agente lateral; baseline ampliada</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">← Resultados</a><div class="acts"><span class="icbtn" title="Compartilhar">↗</span><span class="icbtn fav" title="Favorito">♡</span></div></div>
+<div class="gal70">
+<div class="ph main"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1300&q=75" alt=""></div>
+<div class="ph"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=70" alt=""></div>
+<div class="ph"><span class="more"><span><b>+ 12</b><small>fotos restantes</small></span></span><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=70" alt=""></div>
+</div>
+<div class="dcols">
+<div class="dmain">
+<h1>Moradia T3 com piscina no Talatona</h1>
+<p class="addr">📍 Talatona Sul, Luanda · <span class="badge v">✓ Contacto verificado</span> <span class="badge sp">Patrocinado</span></p>
+<p class="meta">Ref. CA-1042 · 1 284 visualizações · Atualizado há 2 dias</p>
+<div class="specs"><div class="spec"><b>3</b><span>Quartos</span></div><div class="spec"><b>2</b><span>WC</span></div><div class="spec"><b>220</b><span>m² bruta</span></div><div class="spec"><b>400</b><span>m² terreno</span></div></div>
+<h2>Sobre o imóvel</h2>
+<p class="desc">Moradia térrea num lote murado de 400 m² no coração do Talatona Sul. Corredor amplo que liga a cozinha à área social, suíte principal com roupeiro embutido, acabamentos em cerâmica vidrada e solar de água quente. Depósito próprio de 5 000 L e condomínio com segurança 24h.</p>
+<h2>Detalhes</h2>
+<ul class="amen"><li>Piscina privativa</li><li>Gerador a diesel</li><li>Depósito de água 5 000 L</li><li>Segurança 24h</li><li>Cozinha equipada</li><li>Ar-condicionado</li><li>Jardim murado</li><li>Solar de água quente</li><li>Anexo/staff</li></ul>
+<h2>Vizinhança</h2>
+<div class="chips" style="margin-bottom:8px"><span class="chip">Talatona Sul · <b>condomínio fechado</b></span><span class="chip">Vias asfaltadas</span><span class="chip">Zona exclusiva</span></div>
+<div class="hood">
+<div class="r"><span>Belas Business Park</span><small>4 min de carro</small></div>
+<div class="r"><span>Belas Shopping</span><small>6 min de carro</small></div>
+<div class="r"><span>Colégio Português de Luanda</span><small>8 min de carro</small></div>
+<div class="r"><span>Clube de praia / marine</span><small>12 min de carro</small></div>
+<div class="r"><span>Escola Internacional Talatona</span><small>a pé · 7 min</small></div>
+<div class="r"><span>Aeroporto 4 de Fevereiro</span><small>22 min de carro</small></div>
+</div>
+<h2>Ficha técnica</h2>
+<table class="ftable"><tr><td>Tipologia</td><td>T3</td></tr><tr><td>Área bruta</td><td>220 m²</td></tr><tr><td>Área de terreno</td><td>400 m²</td></tr><tr><td>Garagem</td><td>2 lugares cobertos</td></tr><tr><td>Ano de construção</td><td>2021</td></tr><tr><td>Certidão</td><td>Com registo e certidão</td></tr><tr><td>Ref.</td><td>CA-1042</td></tr></table>
+</div>
+<aside class="pside">
+<div class="pbox">
+<p class="price">120 000 000 Kz</p><p class="per">Total · venda</p><p class="m2">≈ 545 000 Kz/m²</p>
+<div class="row"><span>Visualizações</span><b>1 284</b></div>
+<div class="row"><span>Resposta típica</span><b>~ 2 h</b></div>
+<div class="agent"><span class="avatar">BI</span><div><b>Barra Imobiliária</b><small>Agência em Luanda · desde 2019</small><span class="stars">★★★★★ 4.8 (127)</span></div></div>
+<button class="btnp" type="button">Marcar visita</button><button class="btng" type="button">📞 +244 900 000 000</button><button class="btng" type="button">💬 Chat com a agência</button>
+</div>
+</aside>
+</div>
+<div style="padding:0 28px 28px"><div class="map"><span class="pin" aria-hidden="true">📍</span></div></div>
+<div style="padding:0 28px 28px"><h2 style="font-size:1.05rem;margin:0 0 10px">Imóveis similares</h2><div class="sim"><a href="#"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=70" alt=""><span class="sb"><span class="sp2">145 000 000 Kz</span><b>Moradia T4</b><small>Talatona, Luanda</small></span></a><a href="#"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=70" alt=""><span class="sb"><span class="sp2">98 000 000 Kz</span><b>Apartamento T3</b><small>Maianga, Luanda</small></span></a><a href="#"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=70" alt=""><span class="sb"><span class="sp2">45 000 000 Kz</span><b>Terreno 600 m²</b><small>Viana, Luanda</small></span></a></div></div>
+</div></section>
+
+<!-- ══════════ 02 SIDEBAR AZUL ══════════ -->
+<section class="var" id="v2"><p class="var-label">02 — Sidebar azul <small>· painel de contacto invertido (fundo azul), conteúdo à esquerda</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">← Resultados</a><div class="acts"><span class="icbtn">↗</span><span class="icbtn">♡</span></div></div>
+<div class="dcols">
+<div class="dmain">
+<h1>Ap. T2 renovado na Baía Azul</h1>
+<p class="addr">📍 Baía Azul, Benguela · <span class="badge v">✓ Contacto verificado</span></p><p class="meta">Ref. CA-2044 · 812 visualizações · Atualizado há 5 dias</p>
+<div class="specs"><div class="spec"><b>2</b><span>Quartos</span></div><div class="spec"><b>1</b><span>WC</span></div><div class="spec"><b>95</b><span>m²</span></div><div class="spec"><b>3º</b><span>Andar</span></div></div>
+<h2>Sobre</h2><p class="desc">Apartamento remodelado em 2024 com vista de mar parcial, cozinha nova, portas de vidro no quarto principal e varanda ampla. Condomínio com segurança permanente, gerador e depósito de água.</p>
+<h2>Confortos</h2>
+<ul class="amen"><li>Elevador</li><li>Garagem 1 vaga</li><li>Segurança 24h</li><li>Gerador</li><li>Varanda</li><li>Mobiliado</li></ul>
+</div>
+<aside>
+<div class="pbox" style="background:var(--azul-principal);color:var(--branco);border-color:var(--azul-principal)">
+<p class="price" style="color:var(--branco);font-size:1.7rem">350 000 Kz<span class="per">/mês</span></p><p class="per" style="color:rgba(255,255,255,.7)">1º pagamento + caução</p>
+<div class="row" style="border-color:rgba(255,255,255,.15)"><span style="color:rgba(255,255,255,.65)">Caução</span><b>1 mês</b></div>
+<div class="row" style="border-color:rgba(255,255,255,.15)"><span style="color:rgba(255,255,255,.65)">Condomínio</span><b>incluído</b></div>
+<div class="agent"><span class="avatar" style="background:rgba(255,255,255,.15);color:var(--branco)">FB</span><div><b style="color:var(--branco)">Fátima Bastos</b><small style="color:rgba(255,255,255,.65)">Consultora particular</small><span class="stars">★★★★★ 4.9 (48)</span></div></div>
+<button class="btnp" style="background:var(--verde-sucesso)" type="button">Marcar visita</button><button class="btng" style="color:var(--branco);border-color:rgba(255,255,255,.35)" type="button">📞 Ligar</button>
+</div>
+</aside>
+</div>
+<div style="padding:0 28px 28px"><div class="map"><span class="pin" aria-hidden="true">📍</span></div></div>
+</div></section>
+
+<!-- ══════════ 03 IMERSIVA ══════════ -->
+<section class="var" id="v3"><p class="var-label">03 — Full-bleed imersiva <small>· hero fotográfico a 100%, informação e CTA sobrepostos</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">← Resultados</a><div class="acts"><span class="icbtn">↗</span><span class="icbtn fav">♡</span></div></div>
+<div class="hero-full"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=75" alt=""><span class="ov"></span><span class="tagpill" style="position:relative;top:0;left:0;margin-right:6px">Venda</span><span class="tagpill vf" style="position:relative;top:0;left:0">✓ Verificado</span>
+<div class="hinfo"><p class="price2" style="margin:0 0 4px">120 000 000 Kz</p><h1>Moradia T3 com piscina · Talatona</h1><p class="addr">Talatona Sul, Luanda · 3 quartos · 2 WC · 220 m² · Ref. CA-1042</p></div></div>
+<div style="display:grid;grid-template-columns:1.65fr .9fr;gap:36px;padding:28px">
+<div class="dmain">
+<h2>Sobre</h2><p class="desc">Moradia térrea murada com suíte, cozinha equipada, anexo e piscina privativa. Fornecida de depósito de água, gerador e solar de água quente. A 6 minutos do Belas Business Park.</p>
+<ul class="amen"><li>Piscina privativa</li><li>Gerador a diesel</li><li>Depósito de água</li><li>Segurança 24h</li><li>Cozinha equipada</li><li>Ar-condicionado</li></ul>
+<div class="dcnt"><div class="d"><b>3</b><span>Quartos</span></div><div class="d"><b>2</b><span>WC</span></div><div class="d"><b>220</b><span>m²</span></div><div class="d"><b>2021</b><span>Ano</span></div></div>
+</div>
+<aside><div class="pbox">
+<p class="price">120 000 000 Kz</p><p class="per">Total · venda</p>
+<div class="row"><span>Resposta típica</span><b>~ 2 h</b></div>
+<div class="agent"><span class="avatar">BI</span><div><b>Barra Imobiliária</b><small>Agência verificada</small><span class="stars">★★★★★ 4.8 (127)</span></div></div>
+<button class="btnp" type="button">Marcar visita</button><button class="btng" type="button">📞 +244 900 000 000</button></div></aside>
+</div>
+</div></section>
+
+<!-- ══════════ 04 TABS ══════════ -->
+<section class="var" id="v4"><p class="var-label">04 — Nav por tabs <small>· âncoras sticky (Visão geral · Detalhes · Localização · Anunciante)</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">← Resultados</a><div class="acts"><span class="icbtn">↗</span><span class="icbtn">♡</span></div></div>
+<nav class="dtabs" aria-label="Secções do imóvel"><a class="on" href="#">Visão geral</a><a href="#">Características</a><a href="#">Localização</a><a href="#">Anunciante</a></nav>
+<div class="dcols">
+<div class="dmain">
+<h1>Apartamento T2 na Baía Azul</h1><p class="addr">📍 Baía Azul, Benguela · <span class="badge v">✓ Verificado</span></p><p class="meta">Ref. CA-2044 · 812 visualizações</p>
+<div class="specs"><div class="spec"><b>2</b><span>Quartos</span></div><div class="spec"><b>1</b><span>WC</span></div><div class="spec"><b>95</b><span>m²</span></div><div class="spec"><b>3º</b><span>Andar</span></div></div>
+<h2 id="dt-carac" style="scroll-margin-top:120px">Características</h2>
+<ul class="amen"><li>Elevador</li><li>Garagem</li><li>Segurança 24h</li><li>Gerador</li><li>Varanda com vista</li><li>Mobiliado</li></ul>
+<h2>Localização</h2><div class="map"><span class="pin" aria-hidden="true">📍</span></div>
+<p class="desc" style="margin-top:10px">A 4 minutos da marginal, no condomínio fechado de nível superior com monitorização de acesso 24h.</p>
+<h2>Anunciante</h2>
+<div class="agent"><span class="avatar">FB</span><div><b>Fátima Bastos</b><small>Consultora particular · desde 2020</small><span class="stars">★★★★☆ 4.9 (48)</span></div></div>
+</div>
+<aside><div class="pbox"><p class="price">350 000 Kz<span class="per">/mês</span></p><p class="per">Arrendamento</p><div class="row"><span>Caução</span><b>1 mês</b></div><div class="row"><span>Condomínio</span><b>incluído</b></div><button class="btnp" type="button">Marcar visita</button><button class="btng" type="button">💬 Chat</button></div></aside>
+</div>
+</div></section>
+
+<!-- ══════════ 05 FICHA TÉCNICA ══════════ -->
+<section class="var" id="v5"><p class="var-label">05 — Ficha documental <small>· tabela dominante, histórico de preço e zona de vizinhança</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">← Resultados</a><div class="acts"><span class="icbtn">↗</span><span class="icbtn">♡</span></div></div>
+<div class="dcols" style="padding-bottom:8px">
+<div class="dmain">
+<div class="gal" style="grid-template-rows:210px;grid-template-columns:2fr 1fr"><div class="ph"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=70"></div><div class="ph"><span class="more">+ 14</span><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=70"></div></div>
+<h1 style="margin-top:18px">Moradia T3 no Talatona</h1>
+<p class="addr">📍 Talatona Sul, Luanda · <span class="badge sp">Patrocinado</span></p>
+<h2>Histórico do preço</h2>
+<div class="hist"><div class="h"><b>132 000 000</b><span>Fev 2026</span></div><div class="h"><b>128 000 000</b><span>Mai 2026</span></div><div class="h vn"><b style="color:var(--verde-sucesso)">120 000 000</b><span>Hoje · −9%</span></div></div>
+<h2>Ficha técnica completa</h2>
+<table class="ftable"><tr><td>Referência</td><td>CA-1042</td></tr><tr><td>Tipologia</td><td>T3 · 3 quartos (1 suíte) · 2 WC</td></tr><tr><td>Áreas</td><td>220 m² brutos · 400 m² terreno</td></tr><tr><td>Garagem</td><td>2 lugares cobertos</td></tr><tr><td>Ano</td><td>2021</td></tr><tr><td>Caixilharia</td><td>Alumínio com vidro duplo</td></tr><tr><td>Infra-estrutura</td><td>Energia a gestão · água com depósito · esgoto central</td></tr><tr><td>Documentação</td><td>Registo atualizado · certidão disponibilizada</td></tr><tr><td>Visitas</td><td>Agendadas · fim de semana incluído</td></tr></table>
+<h2>Vizinhança</h2>
+<div class="chips"><span class="chip"><b>Belas Business Park</b> · 6 min</span><span class="chip"><b>Belas Shopping</b> · 4 min</span><span class="chip"><b>Colégio Português</b> · 8 min</span><span class="chip"><b>Aeroporto 4 de Fevereiro</b> · 22 min</span></div>
+</div>
+<aside><div class="pbox"><p class="price">120 000 000 Kz</p><p class="per">Total · venda · −9% nos últimos meses</p><div class="row"><span>Processo</span><b>com registo</b></div><div class="row"><span>Documentos</span><b>disponíveis</b></div><div class="agent"><span class="avatar">BI</span><div><b>Barra Imobiliária</b><small>Agência verificada</small></div></div><button class="btnp" type="button">Marcar visita</button><button class="btng" type="button">💬 Chat</button></div></aside>
+</div>
+</div></section>
+
+<!-- ══════════ 06 MOBILE ══════════ -->
+<section class="var" id="v6"><p class="var-label">06 — Mobile-first <small>· coluna única, chips de galeria scrolláveis, barra CTA fixa no rodapé</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">←</a><b style="font-size:.9rem">Moradia T3 · Talatona</b><div class="acts"><span class="icbtn">♡</span></div></div>
+<div class="dsingle">
+<div class="gal"><div class="ph"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=70"></div></div>
+<div class="pscroll"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=70" alt=""><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400&q=70" alt=""><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&q=70" alt=""><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=70" alt=""></div>
+<h1 style="font-size:1.3rem;margin:0">Moradia T3 com piscina</h1>
+<p class="addr">📍 Talatona Sul, Luanda · <span class="badge v">✓ Verificado</span></p>
+<p class="price" style="font-size:1.6rem;font-weight:800;color:var(--azul-principal);margin:8px 0 0">120 000 000 Kz</p>
+<p class="meta">Ref. CA-1042 · 1 284 visitas</p>
+<div class="specs" style="grid-template-columns:repeat(2,1fr)"><div class="spec"><b>3</b><span>Quartos</span></div><div class="spec"><b>2</b><span>WC</span></div><div class="spec"><b>220</b><span>m²</span></div><div class="spec"><b>400</b><span>Terreno</span></div></div>
+<h2 style="margin:18px 0 8px">Confortos</h2>
+<ul class="amen" style="grid-template-columns:1fr"><li>Piscina privativa</li><li>Gerador a diesel</li><li>Depósito de água</li><li>Segurança 24h</li></ul>
+<div class="agent" style="margin-top:18px"><span class="avatar">BI</span><div><b>Barra Imobiliária</b><small>Agência verificada · ★ 4.8 (127)</small></div></div>
+</div>
+<div class="bbar" style="display:flex"><span class="bprice">120 000 000 Kz</span><button class="btng" type="button" style="margin:0;padding:10px 16px;width:auto">📞</button><button class="btnp" type="button">Marcar visita</button></div>
+</div></section>
+
+<!-- ══════════ 07 PREMIUM DARK ══════════ -->
+<section class="var" id="v7"><p class="var-label">07 — Premium dark <small>· tipografia editorial num fundo escuro, specs em contagem laranja</small></p>
+<div class="demo vdark">
+<div class="dbar"><a class="back" href="#">← Resultados</a><div class="acts"><span class="icbtn">↗</span><span class="icbtn">♡</span></div></div>
+<div class="galmosa" style="padding:6px">
+<div class="ph"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=70"></div>
+<div class="ph"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=70"></div>
+<div class="ph"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=70"></div>
+<div class="ph"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500&q=70"></div>
+<div class="ph"><span class="more">+ 9</span><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=70"></div>
+</div>
+<div class="dcols" style="padding-top:36px">
+<div class="dmain">
+<h1 style="font-size:2rem">Moradia T4 · Talatona Lago</h1>
+<p class="addr">📍 Talatona Lago, Luanda · <span class="badge v">✓ Verificado</span> <span class="badge v">Diamond tier</span></p>
+<p class="meta">Ref. CA-1097 · Atualizado hoje</p>
+<div class="dcnt"><div class="d"><b>4</b><span>Quartos</span></div><div class="d"><b>3</b><span>WC</span></div><div class="d"><b>310</b><span>m²</span></div><div class="d"><b>500</b><span>Terreno</span></div></div>
+<p class="desc" style="margin-top:20px">Habitação de 2 pisos com salão em duplo pé-direito, piscina de borda infinita, jardins consolidados e climatização integrada. Pensada para viver ao ar livre: churrasqueira coberta junto ao jardim murado.</p>
+<ul class="amen"><li>Piscina borda infinita</li><li>Gerador industrial</li><li>Depósito 12 000 L</li><li>Segurança perimetral</li><li>Cozinha equipada</li><li>Ar-condicionado central</li></ul>
+</div>
+<aside><div class="pbox"><p class="price">145 000 000 Kz</p><p class="per">Total · venda</p><p class="m2">≈ 467 000 Kz/m² · 310 m²</p>
+<div class="row"><span>Resposta típica</span><b>~ 1 h</b></div>
+<div class="agent"><span class="avatar">BI</span><div><b>Barra Imobiliária</b><small>Agência premium verificada</small><span class="stars">★★★★★ 5.0 (68)</span></div></div>
+<button class="btnp" style="background:var(--laranja-destaque)" type="button">Marcar visita privada</button><button class="btng" type="button">💬 Chat</button></div></aside>
+</div>
+</div></section>
+
+<!-- ══════════ 08 DADOS + SCORE ══════════ -->
+<section class="var" id="v8"><p class="var-label">08 — Dados falados <small>· score de imóvel, histórico em gráfico de barras e chamada de dados backspot</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">← Resultados</a><div class="acts"><span class="icbtn">↗</span><span class="icbtn">♡</span></div></div>
+<div class="dcols">
+<div class="dmain">
+<h1>Terreno 600 m² em Viana</h1><p class="addr">📍 Boa Fé, Viana, Luanda · <span class="badge v">✓ Verificado</span></p><p class="meta">Ref. CA-3011 · 615 visualizações</p>
+<div class="specs"><div class="spec"><b>600</b><span>m² terreno</span></div><div class="spec"><b>45 M</b><span>Kz total</span></div><div class="spec"><b>75 000</b><span>Kz/m²</span></div><div class="spec"><b>16×24</b><span>Frente m</span></div></div>
+<h2>Score do imóvel</h2>
+<p style="display:flex;align-items:center;gap:12px;margin:0 0 12px"><b style="font-size:1.6rem;color:var(--verde-sucesso)">82<span style="font-size:.8rem;font-weight:400;color:var(--cor-texto-secundario)">/100 · forte</span></b><span class="chip">Acima de 74% dos terrenos em Viana</span></p>
+<div style="display:grid;gap:8px;max-width:420px">
+<div style="display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:10px;font-size:.75rem;color:var(--cor-texto-secundario)"><span>Preço vs. zona</span><div style="height:9px;border-radius:var(--raio-pill);background:var(--cor-fundo-alternativo)"><div style="height:100%;width:78%;border-radius:var(--raio-pill);background:var(--verde-sucesso)"></div></div><b>78</b></div>
+<div style="display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:10px;font-size:.75rem;color:var(--cor-texto-secundario)"><span>Acesso &amp; infra</span><div style="height:9px;border-radius:var(--raio-pill);background:var(--cor-fundo-alternativo)"><div style="height:100%;width:90%;border-radius:var(--raio-pill);background:var(--azul-principal)"></div></div><b>90</b></div>
+<div style="display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:10px;font-size:.75rem;color:var(--cor-texto-secundario)"><span>Documentação</span><div style="height:9px;border-radius:var(--raio-pill);background:var(--cor-fundo-alternativo)"><div style="height:100%;width:64%;border-radius:var(--raio-pill);background:var(--laranja-destaque)"></div></div><b>64</b></div>
+</div>
+<h2>Histórico do preço</h2>
+<div class="hist"><div class="h"><b>48 000 000</b><span>Mai 2026</span></div><div class="h"><b>46 500 000</b><span>Jul 2026</span></div><div class="h vn"><b style="color:var(--verde-sucesso)">45 000 000</b><span>Hoje · −6%</span></div></div>
+<h2>Vizinhança e acesso</h2>
+<div class="chips"><span class="chip"><b>Estr. da Boa Fé</b> · 2 min</span><span class="chip"><b>Viana centro</b> · 9 min</span><span class="chip"><b>Rede elétrica</b> · na borda do lote</span></div>
+</div>
+<aside><div class="pbox"><p class="price">45 000 000 Kz</p><p class="per">Total · venda</p><div class="row"><span>Documentação</span><b>em preparação</b></div><div class="row"><span>Score documental</span><b style="color:var(--laranja-destaque)">64</b></div><div class="agent"><span class="avatar">JM</span><div><b>João Mendes</b><small>Particular · desde 2018</small><span class="stars">★★★★☆ 4.2 (29)</span></div></div><button class="btnp" type="button">Marcar visita</button><button class="btng" type="button">💬 Chat</button></div></aside>
+</div>
+</div></section>
+
+<!-- ══════════ 09 ARRENDAMENTO ══════════ -->
+<section class="var" id="v9"><p class="var-label">09 — Arrendamento completo <small>· condições mensais, caução, disponibilidade e agenda de visitas</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">← Resultados</a><div class="acts"><span class="icbtn">↗</span><span class="icbtn">♡</span></div></div>
+<div class="gal"><div class="ph"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=75"><span class="tagpill rent">Arrendamento</span></div><div class="ph"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600&q=70"></div><div class="ph"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=70"></div><div class="ph"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=70"></div><div class="ph"><span class="more">+ 7</span><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=70"></div></div>
+<div class="dcols">
+<div class="dmain">
+<h1>Apartamento T2 mobilado · Baía Azul</h1>
+<p class="addr">📍 Baía Azul, Benguela · <span class="badge v">✓ Contacto verificado</span> <span class="badge sp">Patrocinado</span></p>
+<p class="meta">Ref. CA-2044 · 932 visualizações · Disponível desde já</p>
+<div class="specs"><div class="spec"><b>350 000</b><span>Kz/mês</span></div><div class="spec"><b>1</b><span>mês caução</span></div><div class="spec"><b>Mín. 12</b><span>Meses contrato</span></div><div class="spec"><b>Incluído</b><span>Condomínio</span></div></div>
+<h2>Sobre</h2><p class="desc">T2 totalmente mobilado e equipado, pronto a habitar. Água e luz à parte. No condomínio: segurança 24h, 1 vaga de garagem por fração e depósito de água com bomba de backup.</p>
+<ul class="amen"><li>Mobiliado completo</li><li>Elevador</li><li>Segurança 24h</li><li>Gerador</li><li>Varanda vista mar</li><li>Wi-Fi pronto a instalar</li><li>AC no quarto principal</li><li>Porta blindada</li></ul>
+<h2>Disponibilidade</h2>
+<table class="ftable"><tr><td>Entrada</td><td>Imediata</td></tr><tr><td>Contrato mínimo</td><td>12 meses (renovável)</td></tr><tr><td>Visitas</td><td>Sáb · 09h–13h e 15h–18h</td></tr><tr><td>Animais</td><td>Bem-vindos</td></tr></table>
+</div>
+<aside><div class="pbox" style="top:16px">
+<p class="price">350 000 Kz<span class="per">/mês</span></p><p class="per">1º mês + caução de 350 000 Kz</p>
+<div class="row"><span>Entrada pré-paga</span><b style="color:var(--verde-sucesso)">700 000 Kz</b></div>
+<div class="row"><span>Água/Luz</span><b>à parte</b></div>
+<div class="row"><span>Mínimo de permanência</span><b>12 meses</b></div>
+<div class="agent"><span class="avatar">FB</span><div><b>Fátima Bastos</b><small>Consultora particular</small><span class="stars">★★★★★ 4.9 (48)</span></div></div>
+<button class="btnp" type="button">📅 Marcar visita (sábado)</button><button class="btnp" style="background:var(--verde-sucesso)" type="button">📞 Ligar</button><button class="btng" type="button">💬 Chat</button>
+</div></aside>
+</div>
+</div></section>
+
+<!-- ══════════ 10 ONE-PAGE ══════════ -->
+<section class="var" id="v10"><p class="var-label">10 — One-page <small>· tudo numa rolagem: FAQ aberto, comparação e barra de CTA pessimist</small></p>
+<div class="demo">
+<div class="dbar"><a class="back" href="#">←</a><b style="font-size:.9rem">Terreno · Viana</b><div class="acts"><span class="icbtn">♡</span><span class="icbtn">⋯</span></div></div>
+<div class="dcols">
+<div class="dmain">
+<div class="gal" style="grid-template-rows:190px;grid-template-columns:2fr 1fr"><div class="ph"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=70"></div><div class="ph"><span class="more">+3</span><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=70"></div></div>
+<h1 style="margin-top:18px">Terreno 600 m² em Viana</h1>
+<p class="addr">📍 Boa Fé, Viana</p>
+<div class="specs" style="grid-template-columns:repeat(3,1fr)"><div class="spec"><b>600</b><span>m²</span></div><div class="spec"><b>45 M</b><span>Kz</span></div><div class="spec"><b>82</b><span>Score</span></div></div>
+<h2>Ficha</h2>
+<table class="ftable"><tr><td>Tipo</td><td>Terreno murado</td></tr><tr><td>Documentos</td><td>Propói com registo</td></tr><tr><td>Infra-estrutura</td><td>Energia passada na frente · furos sucessores</td></tr></table>
+<h2>Perguntas frequentes</h2>
+<div class="faq">
+<details open><summary>O proprietário aceita pagamento parcelado?<span class="plus">＋</span></summary><div class="body">Sim, em duas tranches contra registo notarial.</div></details>
+<details><summary>Posso construir de imediato?<span class="plus">＋</span></summary><div class="body">Zona permite construção até 2 pisos; licenciamento municipal servi admúdado pela Direja Rangel.</div></details>
+<details><summary>Como funciona a visita?<span class="plus">＋</span></summary><div class="body">Agenda através do botão "Marcar visita"; confirmação por SMS com endereço preciso.</div></details>
+</div>
+<h2>Imóveis similaress</h2>
+<div class="sim simrow"><a href="#"><span class="sb"><span class="sp2">52 000 000 Kz</span><b>Terreno murado 750 m²</b><small>Viana · 12 min</small></span></a><a href="#"><span class="sb"><span class="sp2">40 000 000 Kz</span><b>Terreno plano 500 m²</b><small>Viana · 6 min</small></span></a></div>
+</div>
+<aside><div class="pbox"><p class="price">45 000 000 Kz</p><p class="per">Total · venda</p><div class="agent"><span class="avatar">JM</span><div><b>João Mendes</b><small>Particular</small><span class="stars">★★★★☆ 4.2 (29)</span></div></div><button class="btnp" type="button">Marcar visita</button><button class="btng" type="button">📞 Ligar</button><button class="btng" type="button">💬 Chat</button></div></aside>
+</div>
+</div></section></div>
+
+<div class="floatbar"><button id="prevBtn" type="button">← Anterior</button><span class="cnt" id="cnt">1 / 10</span><button id="nextBtn" type="button">Próxima →</button></div>
+<script>
+(function(){
+var secs=["v1","v2","v3","v4","v5","v6","v7","v8","v9","v10"].map(function(id){return document.getElementById(id);});
+var cur=0,cnt=document.getElementById("cnt");
+function go(n){cur=Math.max(0,Math.min(secs.length-1,n));secs[cur].scrollIntoView({behavior:"smooth",block:"start"});cnt.textContent=(cur+1)+" / 10";}
+document.getElementById("nextBtn").addEventListener("click",function(){go(cur+1);});
+document.getElementById("prevBtn").addEventListener("click",function(){go(cur-1);});
+var obs=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){cur=secs.indexOf(x.target);cnt.textContent=(cur+1)+" / 10";}});},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(function(s){obs.observe(s);});
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight"&&e.altKey)go(cur+1);if(e.key==="ArrowLeft"&&e.altKey)go(cur-1);});
+})();
+</script></body></html>

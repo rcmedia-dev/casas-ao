@@ -1,0 +1,39 @@
+{
+  "name": "casas-ao",
+  "version": "0.1.0",
+  "private": true,
+  "description": "casas.ao — homepage (spec-driven: Spec → Test → Implement)",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint:tokens": "node scripts/no-hex-outside-tokens.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "test:unit": "vitest run tests/unit",
+    "test:contracts": "vitest run tests/integration/contracts",
+    "ci": "npm run lint:tokens && npm run check:contrast && npm run test:unit && npm run test:contracts"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.6.0",
+    "@tailwindcss/postcss": "^4.3.3",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "tailwindcss": "^4.3.3",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "@next/swc-win32-x64-msvc": "^16.4.2",
+    "@radix-ui/react-popover": "^1.3.1",
+    "@radix-ui/react-select": "^2.4.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "leaflet": "^1.9.4",
+    "next": "^16.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.0"
+  }
+}

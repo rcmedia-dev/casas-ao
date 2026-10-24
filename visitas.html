@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>visitas — 11 variações | casas.ao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens/tokens.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{font-family:var(--fonte-base);color:var(--cor-texto);background:var(--cor-fundo-alternativo)}
+  a{color:var(--cor-ligacao)}
+  .rotulo{font-weight:700;margin-bottom:8px}
+  .chip-idx{border:1px solid var(--cor-borda);background:var(--branco);border-radius:var(--raio-pill);padding:8px 14px;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:border-color .2s}
+  .chip-idx:hover{border-color:var(--cor-texto-secundario)}
+  .chip-idx.on{background:var(--azul-principal);border-color:var(--azul-principal);color:var(--branco)}
+  .demo{border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden;background:var(--branco);box-shadow:var(--sombra)}
+  .painel{height:640px;display:flex;flex-direction:column;background:var(--branco)}
+  .topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--cor-borda);flex-wrap:wrap}
+  .topo b{font-size:1rem}
+  .topo .sub{font-size:.76rem;color:var(--cor-texto-secundario);font-weight:300;display:block}
+  .seg{display:inline-flex;gap:6px;background:var(--cor-fundo-alternativo);border-radius:var(--raio-pill);padding:4px}
+  .seg b{font-size:.72rem;font-weight:600;color:var(--cor-texto-secundario);padding:6px 14px;border-radius:var(--raio-pill);cursor:pointer}
+  .seg b.on{background:var(--azul-principal);color:var(--branco)}
+  .estado{display:inline-flex;align-items:center;min-height:24px;padding:3px 10px;border-radius:var(--raio-pill);font-size:.68rem;font-weight:700}
+  .estado.pedida{background:var(--cor-patrocinado-fundo);color:var(--cor-patrocinado-texto)}
+  .estado.ok{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+  .estado.can{background:var(--cor-fundo-alternativo);color:var(--cor-texto-secundario)}
+  .btn-a{border:1px solid var(--cor-borda);background:var(--branco);color:var(--cor-texto);border-radius:var(--raio-m);padding:8px 14px;min-height:36px;font:inherit;font-size:.76rem;font-weight:600;cursor:pointer;transition:border-color .2s}
+  .btn-a:hover{border-color:var(--cor-texto-secundario)}
+  .btn-a.prim{background:var(--azul-principal);border-color:var(--azul-principal);color:var(--branco)}
+  .btn-a.laranja{background:var(--laranja-destaque);border-color:var(--laranja-destaque);color:var(--branco)}
+  .btn-a.mini{padding:5px 10px;min-height:30px;font-size:.7rem}
+  .btn-a.dang:hover{border-color:var(--cor-erro);color:var(--cor-erro)}
+  .btn-a.verde{background:var(--verde-sucesso);border-color:var(--verde-sucesso);color:var(--branco)}
+  .btn-a.verde:hover{filter:brightness(1.08)}
+  .btn-a.vermelho{background:var(--cor-erro);border-color:var(--cor-erro);color:var(--branco)}
+  .btn-a.vermelho:hover{filter:brightness(1.08)}
+  .corpo{flex:1;min-height:0;overflow:auto;padding:20px;background:var(--cor-fundo-alternativo)}
+
+  /* 01 lista clássica */
+  .v1-row{display:flex;gap:14px;align-items:center;background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:14px 18px;margin-bottom:10px;flex-wrap:wrap}
+  .v1-hora{display:flex;flex-direction:column;align-items:center;flex:none;width:66px}
+  .v1-hora b{font-size:1.05rem;font-weight:700}
+  .v1-hora span{font-size:.66rem;color:var(--cor-texto-secundario)}
+  .v1-info{flex:1;min-width:180px}
+  .v1-info b{display:block;font-size:.92rem;font-weight:600}
+  .v1-info span{display:block;font-size:.76rem;color:var(--cor-texto-secundario);font-weight:300;margin-top:2px}
+  .v1-dir{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+  /* 02 agenda por dia */
+  .v2-dia{margin-bottom:22px}
+  .v2-dhead{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+  .v2-dhead b{font-size:.82rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .v2-dhead span{font-size:.72rem;color:var(--cor-texto-secundario)}
+  .v2-dhead::after{content:"";flex:1;border-top:1px solid var(--cor-borda)}
+  .v2-slot{display:flex;gap:14px;align-items:center;background:var(--branco);border:1px solid var(--cor-borda);border-left:3px solid var(--cor-borda);border-radius:var(--raio-m);padding:12px 16px;margin-bottom:8px}
+  .v2-slot.ok{border-left-color:var(--verde-sucesso)}
+  .v2-slot.pedida{border-left-color:var(--laranja-destaque)}
+  .v2-slot.can{border-left-color:var(--cor-borda);opacity:.7}
+
+  /* 03 timeline */
+  .v3-item{position:relative;display:flex;gap:18px;padding-bottom:22px}
+  .v3-item::before{content:"";position:absolute;left:59px;top:26px;bottom:0;width:2px;background:var(--cor-borda)}
+  .v3-item:last-child{padding-bottom:0}
+  .v3-item:last-child::before{display:none}
+  .v3-hora{flex:none;width:52px;font-size:.78rem;font-weight:700;text-align:right;padding-top:6px}
+  .v3-ponto{flex:none;width:16px;height:16px;border-radius:50%;background:var(--branco);border:3px solid var(--azul-principal);z-index:1;flex-basis:16px;flex-shrink:0}
+  .v3-item.ok .v3-ponto{border-color:var(--verde-sucesso)}
+  .v3-item.pedida .v3-ponto{border-color:var(--laranja-destaque)}
+  .v3-item.can .v3-ponto{border-color:var(--cor-borda)}
+  .v3-card{flex:1;min-width:0}
+  .v3-dia{font-size:.68rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--cor-texto-secundario);margin:0 0 4px}
+  .v3-box{background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .v3-box b{font-size:.88rem;font-weight:600;display:block}
+  .v3-box span{font-size:.74rem;color:var(--cor-texto-secundario);font-weight:300;line-height:1.4}
+  .v3-box .v3-dir{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+  /* 04 cartões foto */
+  .v4-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .v4-card{background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+  .v4-foto{height:120px;background-size:cover;background-position:center;position:relative}
+  .v4-hora-chip{position:absolute;top:10px;left:10px;background:rgba(16,20,24,.75);color:var(--branco);border-radius:var(--raio-pill);padding:4px 12px;font-size:.7rem;font-weight:700}
+  .v4-body{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .v4-body b{font-size:.9rem;font-weight:600}
+  .v4-body span{font-size:.74rem;color:var(--cor-texto-secundario);font-weight:300}
+  .v4-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+
+  /* 05 calendário semanal */
+  .v5-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .v5-colhead{text-align:center;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--cor-texto-secundario);padding-bottom:8px;border-bottom:2px solid var(--cor-borda);margin-bottom:10px}
+  .v5-hoje .v5-colhead{color:var(--azul-principal);border-bottom-color:var(--azul-principal)}
+  .v5-slot{background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:10px;margin-bottom:10px;font-size:.72rem}
+  .v5-slot b{display:block;font-size:.78rem;font-weight:700;margin-bottom:2px}
+  .v5-slot span{color:var(--cor-texto-secundario);display:block;line-height:1.4}
+  .v5-empty{border:1px dashed var(--cor-borda);border-radius:var(--raio-m);min-height:70px;display:flex;align-items:center;justify-content:center;color:var(--cor-texto-secundario);font-size:.7rem}
+  @media(max-width:860px){.v5-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* 06 kanban */
+  .v6-kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:100%}
+  .v6-col{background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-m);display:flex;flex-direction:column;min-width:0}
+  .v6-head{padding:12px 14px;border-bottom:1px solid var(--cor-borda);display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700}
+  .v6-head small{margin-left:auto;background:var(--cor-fundo-alternativo);border-radius:var(--raio-pill);padding:2px 9px;font-size:.68rem;color:var(--cor-texto-secundario)}
+  .v6-head i{width:10px;height:10px;border-radius:50%;flex:none}
+  .v6-body{padding:10px;overflow:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+  .v6-card{border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:10px 12px;background:var(--cor-fundo-alternativo)}
+  .v6-card b{display:block;font-size:.8rem;font-weight:600}
+  .v6-card span{display:block;font-size:.7rem;color:var(--cor-texto-secundario);margin:2px 0 8px;line-height:1.4}
+  @media(max-width:860px){.v6-kanban{grid-template-columns:1fr}}
+
+  /* 07 tabela compacta */
+  .v7-tabela{width:100%;border-collapse:collapse;background:var(--branco);font-size:.8rem}
+  .v7-tabela th{text-align:left;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--cor-texto-secundario);padding:10px 14px;border-bottom:2px solid var(--cor-borda)}
+  .v7-tabela td{padding:11px 14px;border-bottom:1px solid var(--cor-borda);vertical-align:middle}
+  .v7-tabela tr:last-child td{border-bottom:0}
+  .v7-tabela .nom{font-weight:600}
+  .v7-tabela .mut{color:var(--cor-texto-secundario);font-size:.74rem}
+
+  /* 08 split lista + detalhe */
+  .v8-split{display:grid;grid-template-columns:300px minmax(0,1fr);height:100%}
+  .v8-lista{border-right:1px solid var(--cor-borda);overflow:auto;padding:8px;background:var(--branco)}
+  .v8-row{display:block;width:100%;text-align:left;border:0;border-radius:var(--raio-m);background:transparent;padding:10px 12px;font:inherit;cursor:pointer}
+  .v8-row:hover{background:var(--cor-fundo-alternativo)}
+  .v8-row.on{background:var(--cor-fundo-alternativo);box-shadow:inset 3px 0 0 var(--azul-principal)}
+  .v8-row b{display:block;font-size:.82rem;font-weight:600}
+  .v8-row span{display:block;font-size:.7rem;color:var(--cor-texto-secundario);margin-top:2px}
+  .v8-detalhe{overflow:auto;padding:20px;background:var(--cor-fundo-alternativo)}
+  .v8-hero{background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden;box-shadow:var(--sombra)}
+  .v8-hero .foto{height:140px;background-size:cover;background-position:center}
+  .v8-hero .bx{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+  .v8-hero .bx b{font-size:1rem}
+  .v8-linha{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;border-bottom:1px solid var(--cor-borda);padding-bottom:8px}
+  .v8-linha .k{color:var(--cor-texto-secundario);font-weight:300}
+  .v8-linha:last-of-type{border-bottom:0}
+  @media(max-width:860px){.v8-split{grid-template-columns:1fr}.v8-lista{max-height:200px;border-right:0;border-bottom:1px solid var(--cor-borda)}}
+
+  /* 09 cartões grandes mobile */
+  .v9-max{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .v9-card{background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-l);padding:18px;box-shadow:var(--sombra)}
+  .v9-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .v9-slottag{font-size:1.15rem;font-weight:800;letter-spacing:-.3px}
+  .v9-card b{display:block;font-size:.95rem;font-weight:600}
+  .v9-card span.quem{display:block;font-size:.78rem;color:var(--cor-texto-secundario);font-weight:300;margin-top:2px}
+  .v9-acoes{display:flex;gap:10px;margin-top:14px}
+  .v9-acoes .btn-a{flex:1;min-height:44px}
+
+  /* 10 minimal tipográfico */
+  .v10-row{display:flex;gap:20px;align-items:baseline;padding:16px 4px;border-top:1px solid var(--cor-borda);flex-wrap:wrap}
+  .v10-row:first-child{border-top:0}
+  .v10-slot{width:110px;flex:none;font-weight:700;font-size:.85rem}
+  .v10-info{flex:1;min-width:160px}
+  .v10-info b{font-size:.9rem;font-weight:600}
+  .v10-info span{display:block;font-size:.76rem;color:var(--cor-texto-secundario);font-weight:300;margin-top:1px}
+  .v10-dir{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .v10-link{border:0;background:none;color:var(--cor-ligacao);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;text-decoration:underline}
+
+  /* 11 — mix harmonizado: agenda por dia + cartões com foto */
+  .v11-dia{margin-bottom:22px}
+  .v11-dhead{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+  .v11-dhead b{font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .v11-dhead span{font-size:.7rem;color:var(--cor-texto-secundario)}
+  .v11-dhead::after{content:"";flex:1;border-top:1px solid var(--cor-borda)}
+  .v11-dhead .tot{margin-left:auto;font-size:.68rem;font-weight:700;color:var(--azul-principal);white-space:nowrap}
+  .v11-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .v11-card{background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(15,23,42,.05);transition:transform .2s,box-shadow .2s}
+  .v11-card:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+  .v11-card.pedida{border-color:rgba(232,100,27,.45)}
+  .v11-foto{height:96px;background-size:cover;background-position:center;position:relative}
+  .v11-hora-chip{position:absolute;top:10px;left:10px;background:rgba(16,20,24,.72);color:var(--branco);border-radius:var(--raio-pill);padding:3px 11px;font-size:.66rem;font-weight:700}
+  .v11-foto .estado{position:absolute;top:8px;right:8px;box-shadow:0 1px 4px rgba(15,23,42,.25)}
+  .v11-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .v11-body b{font-size:.86rem;font-weight:600}
+  .v11-body span{font-size:.72rem;color:var(--cor-texto-secundario);font-weight:300}
+  .v11-foot{display:flex;gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+
+  /* next */
+  #barraNext{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:12px;background:var(--preto);color:var(--branco);border-radius:var(--raio-pill);padding:10px 12px 10px 20px;box-shadow:var(--sombra-lg)}
+  #barraNext small{font-weight:600;color:rgba(255,255,255,.6)}
+  #btnNext{border:0;background:var(--laranja-destaque);color:var(--branco);font:inherit;font-weight:700;font-size:.85rem;padding:10px 18px;border-radius:var(--raio-pill);cursor:pointer}
+  #btnNext:hover{filter:brightness(1.08)}
+  @media(max-width:760px){.painel{height:560px}}
+</style>
+</head>
+<body class="pb-28">
+<div class="max-w-site mx-auto px-4 py-8">
+  <h1 class="text-3xl font-extrabold">11 variações da tab de visitas</h1>
+  <p class="text-secund">Agenda da conta: pedidas, confirmadas e históricas · <code>tokens.css</code> em todas. Usa o botão <b>Seguinte</b> (canto inferior direito) ou os atalhos abaixo.</p>
+  <nav id="indice" class="flex flex-wrap gap-2 mt-4" aria-label="Índice"></nav>
+</div>
+<main id="Variacoes" class="max-w-site mx-auto px-4 flex flex-col gap-12"></main>
+
+<div id="barraNext">
+  <small id="contador">1/11</small>
+  <button id="btnNext" type="button">Seguinte →</button>
+</div>
+
+<script>
+var FOTOS = {
+  apartamento: "https://images.unsplash.com/photo-1545324418-cc1e3ff10e5e?w=400&q=60&auto=format&fit=crop",
+  moradia: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=60&auto=format&fit=crop",
+  terreno: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=60&auto=format&fit=crop",
+  quarto: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&q=60&auto=format&fit=crop",
+  escritorio: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=60&auto=format&fit=crop"
+};
+
+/* estado: pedida | ok | can */
+var VISITAS = [
+  { dia: "Quinta-feira, 29 de outubro", hora: "10:00", slot: "quinta · 10:00", imovel: "Apartamento T3 · Kilamba", meta: "118 m² · 78.500.000 Kz", quem: "Joana Domingos", papel: "Compradora", estado: "ok", foto: "apartamento" },
+  { dia: "Quinta-feira, 29 de outubro", hora: "15:00", slot: "quinta · 15:00", imovel: "Moradia V4 · Talatona", meta: "340 m² · 210.000.000 Kz", quem: "Pedro Kali", papel: "Comprador", estado: "pedida", foto: "moradia" },
+  { dia: "Sexta-feira, 30 de outubro", hora: "09:30", slot: "sexta · 09:30", imovel: "Terreno 600 m² · Viana", meta: "9.800.000 Kz", quem: "Ana Miguel", papel: "Compradora", estado: "pedida", foto: "terreno" },
+  { dia: "Sábado, 31 de outubro", hora: "11:00", slot: "sábado · 11:00", imovel: "Quarto T1 · Maianga", meta: "350.000 Kz/mês", quem: "Carlos Lima", papel: "Inquilino", estado: "can", foto: "quarto" },
+  { dia: "Segunda-feira, 2 de novembro", hora: "14:00", slot: "segunda · 14:00", imovel: "Escritório 80 m² · Ingombota", meta: "1.200.000 Kz/mês", quem: "Imobiliária Kianda", papel: "Anunciante", estado: "ok", foto: "escritorio" }
+];
+
+function chip(estado){ return '<span class="estado ' + estado + '">' + (estado === "pedida" ? "Aguarda confirmação" : estado === "ok" ? "Confirmada" : "Cancelada") + '</span>'; }
+function acoes(v, cls){ return v.estado === "pedida" ? '<button class="btn-a ' + (cls || "prim") + ' mini" type="button">Confirmar</button><button class="btn-a dang mini" type="button">Cancelar</button>' : ""; }
+function nomeEstado(estado){ return estado === "pedida" ? "Aguarda confirmação" : estado === "ok" ? "Confirmada" : "Cancelada"; }
+
+function painel(conteudo, titulo, ops){
+  return '<div class="painel">' +
+    '<div class="topo">' +
+      '<span><b>' + titulo + '</b><span class="sub">' + (ops && ops.sub || "Agenda de visitas recebidas e geridas por ti") + '</span></span>' +
+      '<span class="seg"><b class="on">Todas</b><b>Pedidas</b><b>Confirmadas</b><b>Históricas</b></span>' +
+      '<button class="btn-a laranja" type="button">＋ Pedir visita (demo)</button>' +
+    '</div>' +
+    '<div class="corpo">' + conteudo + '</div>' +
+  '</div>';
+}
+
+/* 01 — lista clássica */
+function v1(){
+  var out = VISITAS.map(function(v){
+    return '<div class="v1-row">' +
+      '<div class="v1-hora"><b>' + v.hora + '</b><span>' + v.dia.split(",")[0] + '</span></div>' +
+      '<div class="v1-info"><b>' + v.imovel + '</b><span>' + v.quem + ' · ' + v.papel + ' · ' + v.meta + '</span></div>' +
+      chip(v.estado) +
+      '<div class="v1-dir">' + acoes(v) + '</div>' +
+    '</div>';
+  }).join("");
+  return painel(out, "Visitas");
+}
+
+/* 02 — agenda por dia */
+function v2(){
+  var dias = {};
+  VISITAS.forEach(function(v){ (dias[v.dia] = dias[v.dia] || []).push(v); });
+  var out = "";
+  Object.keys(dias).forEach(function(d){
+    out += '<div class="v2-dia"><div class="v2-dhead"><b>' + d + '</b><span>' + dias[d].length + ' visita(s)</span></div>' +
+      dias[d].map(function(v){
+        return '<div class="v2-slot ' + v.estado + '"><div class="v1-hora"><b>' + v.hora + '</b></div>' +
+          '<div class="v1-info"><b>' + v.imovel + '</b><span>' + v.quem + ' · ' + v.meta + '</span></div>' +
+          chip(v.estado) + '<div class="v1-dir">' + acoes(v) + '</div></div>';
+      }).join("") + '</div>';
+  });
+  return painel(out, "Visitas — agenda por dia");
+}
+
+/* 03 — timeline */
+function v3(){
+  var out = '<div class="v3-wrap">';
+  VISITAS.forEach(function(v){
+    out += '<div class="v3-item ' + v.estado + '">' +
+      '<div class="v3-hora">' + v.hora + '</div>' +
+      '<div class="v3-ponto"></div>' +
+      '<div class="v3-card"><p class="v3-dia">' + v.dia + '</p>' +
+        '<div class="v3-box"><div><b>' + v.imovel + '</b><span>' + v.quem + ' · ' + v.meta + '</span></div>' +
+        '<div class="v3-dir">' + chip(v.estado) + acoes(v) + '</div></div>' +
+      '</div>' +
+    '</div>';
+  });
+  return painel(out + '</div>', "Visitas — timeline");
+}
+
+/* 04 — cartões com foto */
+function v4(){
+  var out = '<div class="v4-grid">';
+  VISITAS.forEach(function(v){
+    out += '<article class="v4-card">' +
+      '<div class="v4-foto" style="background-image:url(' + FOTOS[v.foto] + ')"><span class="v4-hora-chip">⏰ ' + v.hora + ' · ' + v.dia.split(",")[0] + '</span></div>' +
+      '<div class="v4-body"><b>' + v.imovel + '</b><span>' + v.quem + ' · ' + v.papel + '</span><span>' + v.meta + '</span>' +
+      '<div class="v4-foot">' + chip(v.estado) + '<span class="v1-dir">' + acoes(v) + '</span></div></div>' +
+    '</article>';
+  });
+  return painel(out + '</div>', "Visitas — cartões com foto");
+}
+
+/* 05 — calendário semanal */
+function v5(){
+  var dias = [
+    { label: "Qui 29", dia: "Quinta-feira, 29 de outubro" },
+    { label: "Sex 30", dia: "Sexta-feira, 30 de outubro" },
+    { label: "Sáb 31", dia: "Sábado, 31 de outubro", hoje: true },
+    { label: "Dom 01", dia: "—" },
+    { label: "Seg 02", dia: "Segunda-feira, 2 de novembro" }
+  ];
+  var cols = dias.map(function(d, i){
+    var it = VISITAS.filter(function(v){ return v.dia === d.dia; });
+    var corpo = it.length
+      ? it.map(function(v){ return '<div class="v5-slot"><b>' + v.hora + '</b><span>' + v.imovel + '</span><span>' + v.quem + '</span><div style="margin-top:6px">' + chip(v.estado) + '</div></div>'; }).join("")
+      : '<div class="v5-empty">— sem visitas —</div>';
+    return '<div class="v5-col' + (d.hoje ? ' v5-hoje' : '') + '"><div class="v5-colhead">' + d.label + '</div>' + corpo + '</div>';
+  }).join("");
+  return painel('<div class="v5-grid">' + cols + '</div>', "Visitas — semana de 29 de outubro a 2 de novembro");
+}
+
+/* 06 — kanban */
+function v6(){
+  var estadoCols = [
+    { key: "pedida", nome: "Pedidas", cor: "var(--laranja-destaque)" },
+    { key: "ok", nome: "Confirmadas", cor: "var(--verde-sucesso)" },
+    { key: "can", nome: "Históricas", cor: "var(--cor-borda)" }
+  ];
+  var kan = estadoCols.map(function(c){
+    var itens = VISITAS.filter(function(v){ return v.estado === c.key; });
+    return '<div class="v6-col"><div class="v6-head"><i style="background:' + c.cor + '"></i>' + c.nome + '<small>' + itens.length + '</small></div>' +
+      '<div class="v6-body">' + (itens.length
+        ? itens.map(function(v){ return '<div class="v6-card"><b>' + v.slot + '</b><span>' + v.imovel + '<br>' + v.quem + '</span>' + acoes(v, "mini") + '</div>'; }).join("")
+        : '<p style="font-size:.74rem;color:var(--cor-texto-secundario);margin:0">Nada aqui por agora.</p>') + '</div></div>';
+  }).join("");
+  return painel('<div class="v6-kanban">' + kan + '</div>', "Visitas — pipeline");
+}
+
+/* 07 — tabela compacta */
+function v7(){
+  var linhas = VISITAS.map(function(v){
+    return '<tr><td class="nom">' + v.hora + '<br><span class="mut">' + v.dia + '</span></td>' +
+      '<td class="nom">' + v.imovel + '<br><span class="mut">' + v.meta + '</span></td>' +
+      '<td>' + v.quem + '<br><span class="mut">' + v.papel + '</span></td>' +
+      '<td>' + chip(v.estado) + '</td>' +
+      '<td>' + (v.estado === "pedida"
+        ? '<button class="btn-a prim mini" type="button">Confirmar</button> <button class="btn-a dang mini" type="button">Cancelar</button>'
+        : '<button class="btn-a mini" type="button">Ver conversa</button>') + '</td></tr>';
+  }).join("");
+  var tabela = '<table class="v7-tabela"><thead><tr><th>Quando</th><th>Imóvel</th><th>Com</th><th>Estado</th><th>Ações</th></tr></thead><tbody>' + linhas + '</tbody></table>';
+  return painel(tabela, "Visitas — tabela", { sub: "Agenda de visitas recebidas e geridas por ti · vista de gestão" });
+}
+
+/* 08 — split lista + detalhe */
+function v8(){
+  var lista = VISITAS.map(function(v, i){
+    return '<button class="v8-row' + (i === 0 ? ' on' : '') + '" type="button"><b>' + v.slot + '</b><span>' + v.imovel + ' · ' + v.quem + '</span></button>';
+  }).join("");
+  var v = VISITAS[0];
+  var detalhe = '<div class="v8-hero">' +
+    '<div class="foto" style="background-image:url(' + FOTOS[v.foto] + ')"></div>' +
+    '<div class="bx">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><b>' + v.imovel + '</b>' + chip(v.estado) + '</div>' +
+      '<div class="v8-linha"><span class="k">Marcação</span><span>' + v.dia + ' às ' + v.hora + '</span></div>' +
+      '<div class="v8-linha"><span class="k">Visitante</span><span>' + v.quem + ' · ' + v.papel + '</span></div>' +
+      '<div class="v8-linha"><span class="k">Imóvel</span><span>' + v.meta + '</span></div>' +
+      '<div class="v1-dir" style="margin-top:6px">' + acoes(v, "laranja") + '<button class="btn-a" type="button">Abrir conversa</button></div>' +
+    '</div>' +
+  '</div>';
+  var corpo = '<div class="v8-split"><div class="v8-lista">' + lista + '</div><div class="v8-detalhe">' + detalhe + '</div></div>';
+  return painel(corpo, "Visitas — detalhe", { sub: "Lista à esquerda · ficha da visita à direita" });
+}
+
+/* 09 — cartões grandes (mobile) */
+function v9(){
+  var out = VISITAS.slice(0, 3).map(function(v){
+    return '<div class="v9-card">' +
+      '<div class="v9-top"><span class="v9-slottag">' + v.hora + '</span>' + chip(v.estado) + '</div>' +
+      '<b>' + v.imovel + '</b>' +
+      '<span class="quem">' + v.dia + ' · ' + v.quem + ' (' + v.papel + ')</span>' +
+      '<div class="v9-acoes">' + (v.estado === "pedida"
+        ? '<button class="btn-a prim" type="button">Confirmar</button><button class="btn-a" type="button">Cancelar</button>'
+        : '<button class="btn-a laranja" type="button">Ver detalhes</button><button class="btn-a" type="button">Mensagem</button>') + '</div>' +
+    '</div>';
+  }).join("");
+  return painel('<div class="v9-max">' + out + '</div>', "Visitas — mobile", { sub: "Cartões grandes · ações no polegar" });
+}
+
+/* 10 — minimal tipográfico */
+function v10(){
+  var out = VISITAS.map(function(v){
+    return '<div class="v10-row">' +
+      '<div class="v10-slot">' + v.dia + '<br>' + v.hora + '</div>' +
+      '<div class="v10-info"><b>' + v.imovel + '</b><span>' + v.quem + ' · ' + nomeEstado(v.estado).toLowerCase() + '</span></div>' +
+      '<div class="v10-dir"><span class="estado ' + v.estado + '">' + nomeEstado(v.estado) + '</span>' +
+      (v.estado === "pedida"
+        ? '<button class="v10-link" type="button">Confirmar</button><button class="v10-link" type="button">Cancelar</button>'
+        : '<button class="v10-link" type="button">Detalhes</button>') + '</div>' +
+    '</div>';
+  }).join("");
+  return painel(out, "Visitas — minimal", { sub: "Tipográfica · sem sombras nem cartões" });
+}
+
+/* 11 — mix harmonizado: agenda por dia + cartões com foto */
+function v11(){
+  var dias = {};
+  VISITAS.forEach(function(v){ (dias[v.dia] = dias[v.dia] || []).push(v); });
+  var out = "";
+  Object.keys(dias).forEach(function(d){
+    var itens = dias[d];
+    var ativas = itens.filter(function(v){ return v.estado !== "can"; }).length;
+    out += '<div class="v11-dia">' +
+      '<div class="v11-dhead"><b>' + d + '</b><span>' + itens.length + ' marcação(ões)</span><span class="tot">' + ativas + ' ativa(s)</span></div>' +
+      '<div class="v11-grid">' +
+      itens.map(function(v){
+        return '<article class="v11-card ' + v.estado + '">' +
+          '<div class="v11-foto" style="background-image:url(' + FOTOS[v.foto] + ')">' +
+            '<span class="v11-hora-chip">⏰ ' + v.hora + '</span>' +
+            chip(v.estado) +
+          '</div>' +
+          '<div class="v11-body">' +
+            '<b>' + v.imovel + '</b>' +
+            '<span>' + v.quem + ' · ' + v.papel + '</span>' +
+            '<span>' + v.meta + '</span>' +
+            '<div class="v11-foot">' +
+              (v.estado === "pedida"
+                ? '<button class="btn-a verde mini" type="button">Confirmar</button><button class="btn-a vermelho mini" type="button">Cancelar</button>'
+                : '<button class="btn-a mini" type="button">Ver conversa</button>') +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join("") +
+      '</div></div>';
+  });
+  return painel(out, "Visitas — mix harmonizado", { sub: "Cartões com foto agrupados por dia" });
+}
+
+var VARIACOES = [
+  { nome: "Lista clássica", nota: "linhas com hora, estado e ações — o padrão atual", fn: v1 },
+  { nome: "Agenda por dia", nota: "agrupada por dia com cabeçalhos", fn: v2 },
+  { nome: "Timeline", nota: "ferrovia vertical com ponto por visita", fn: v3 },
+  { nome: "Cartões com foto", nota: "grid de cards com foto do imóvel", fn: v4 },
+  { nome: "Calendário semanal", nota: "colunas Qui→Seg com slots", fn: v5 },
+  { nome: "Pipeline (kanban)", nota: "pedidas · confirmadas · históricas", fn: v6 },
+  { nome: "Tabela compacta", nota: "modo gestão, muitas visitas", fn: v7 },
+  { nome: "Lista + detalhe", nota: "split-screen: lista à esquerda, ficha à direita", fn: v8 },
+  { nome: "Mobile grande", nota: "cartões largos com CTAs no polegar", fn: v9 },
+  { nome: "Minimal tipográfico", nota: "linhas finas, sem sombras nem cartões", fn: v10 },
+  { nome: "Mix harmonizado ★", nota: "agenda por dia (02) + cartões com foto (04) · recomendada", fn: v11 }
+];
+
+var main = document.getElementById("Variacoes");
+var indice = document.getElementById("indice");
+
+VARIACOES.forEach(function(v, i){
+  var id = "v" + (i + 1);
+  var num = ("0" + (i + 1)).slice(-2);
+  var sec = document.createElement("section");
+  sec.className = "secao";
+  sec.id = id;
+  sec.innerHTML = '<div class="mb-2 flex items-baseline justify-between flex-wrap gap-2">' +
+    '<p class="rotulo">' + num + ' — ' + v.nome + '</p>' +
+    '<p class="text-secund" style="font-size:.8rem;margin:0">' + v.nota + '</p></div>' +
+    '<div class="demo">' + v.fn() + '</div>';
+  main.appendChild(sec);
+
+  var a = document.createElement("a");
+  a.href = "#" + id;
+  a.className = "chip-idx";
+  a.textContent = num + " " + v.nome;
+  indice.appendChild(a);
+});
+
+/* navegação "Seguinte" */
+var secoes = Array.prototype.slice.call(document.querySelectorAll("section.secao"));
+var chips = Array.prototype.slice.call(indice.querySelectorAll("a"));
+var atual = 0;
+
+function marcar(){
+  chips.forEach(function(c, i){ c.classList.toggle("on", i === atual); });
+  document.getElementById("contador").textContent = (atual + 1) + "/" + secoes.length;
+  var prox = VARIACOES[(atual + 1) % secoes.length];
+  document.getElementById("btnNext").textContent = "Seguinte · " + prox.nome + " →";
+}
+marcar();
+
+document.getElementById("btnNext").addEventListener("click", function(){
+  atual = (atual + 1) % secoes.length;
+  secoes[atual].scrollIntoView({ behavior: "smooth", block: "start" });
+  marcar();
+});
+chips.forEach(function(c, i){
+  c.addEventListener("click", function(){ setTimeout(function(){ atual = i; marcar(); }, 350); });
+});
+window.addEventListener("scroll", function(){
+  var meio = window.innerHeight / 2;
+  secoes.forEach(function(s, i){
+    var r = s.getBoundingClientRect();
+    if (r.top <= meio && r.bottom > meio && atual !== i){ atual = i; marcar(); }
+  });
+}, { passive: true });
+document.addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight"){ document.getElementById("btnNext").click(); }
+  if (e.key === "ArrowLeft"){ atual = (atual - 1 + secoes.length) % secoes.length; secoes[atual].scrollIntoView({ behavior: "smooth" }); marcar(); }
+});
+</script>
+</body>
+</html>

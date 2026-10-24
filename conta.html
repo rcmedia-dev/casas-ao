@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<!-- Mockups da tela de Conta casas.ao — 10 variações (tokens v1.1) -->
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conta — mockups casas.ao</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fonte-base);background:var(--cor-fundo-alternativo);color:var(--cor-texto)}
+a{color:var(--cor-ligacao);text-decoration:none}
+b{font-weight:600}
+
+/* ---- scaffolding ---- */
+.idx{background:var(--branco);border-bottom:var(--borda-fina);padding:14px 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.idx b{font-size:.9rem;margin-right:8px}
+.navpills{display:flex;gap:6px;flex-wrap:wrap}
+.navpills a{font-size:.75rem;font-weight:600;padding:6px 10px;border-radius:var(--raio-pill);color:var(--cor-texto-secundario)}
+.navpills a.on{background:var(--azul-principal);color:var(--branco)}
+.var{min-height:100vh;padding-bottom:120px}
+.varhero{max-width:1100px;margin:0 auto;padding:40px 24px 10px}
+.varhero h2{font-size:.8rem;color:var(--cor-texto-secundario);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.varhero p{font-weight:300;color:var(--cor-texto-secundario);font-size:.9rem}
+.floatbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--preto);color:var(--branco);display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--raio-pill);box-shadow:var(--sombra-lg);z-index:60}
+.floatbar button{border:none;background:var(--branco);color:var(--preto);font-family:var(--fonte-base);font-weight:700;font-size:.85rem;padding:9px 16px;border-radius:var(--raio-pill);cursor:pointer}
+.floatbar #cnt{font-size:.85rem;font-weight:600;letter-spacing:.5px}
+
+/* ---- módulos base ---- */
+.dm{display:grid;grid-template-columns:230px 1fr;min-height:78vh;max-width:1240px;margin:24px auto 0;background:var(--branco);border:var(--borda-fina);border-radius:var(--raio-l);overflow:hidden}
+.dm-top{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:var(--borda-fina);background:var(--branco)}
+.dm-logo{font-weight:800;font-size:1.1rem;letter-spacing:-.3px;display:inline-flex;align-items:baseline;color:var(--cor-texto)}
+.dm-logo b{color:var(--laranja-destaque)}
+.dm-logo .dot{width:6px;height:6px;border-radius:50%;background:var(--verde-claro);margin-left:3px;align-self:center}
+.dm-sino{position:relative;width:36px;height:36px;border:var(--borda-fina);border-radius:50%;background:var(--branco);display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer}
+.dm-sino i{position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;border-radius:var(--raio-pill);background:var(--laranja-destaque);color:var(--branco);font-style:normal;font-size:.62rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 3px}
+.dm-sair{margin-left:auto;border:var(--borda-fina);background:var(--branco);border-radius:var(--raio-m);padding:8px 14px;font:inherit;font-weight:600;font-size:.78rem;cursor:pointer;color:var(--cor-texto)}
+.dm-user{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600}
+.dm-avatar{width:32px;height:32px;border-radius:50%;background:var(--azul-principal);color:var(--branco);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700}
+.dm-side{border-right:var(--borda-fina);padding:18px 12px;display:flex;flex-direction:column;gap:4px;background:var(--cor-fundo)}
+.dm-side .lbl{font-size:.62rem;letter-spacing:.6px;text-transform:uppercase;color:var(--cor-texto-secundario);font-weight:600;padding:10px 10px 4px}
+.dm-side a{display:flex;gap:10px;align-items:center;font-size:.82rem;font-weight:500;padding:9px 12px;border-radius:var(--raio-m);color:var(--cor-texto-secundario)}
+.dm-side a.on{background:var(--azul-principal);color:var(--branco);font-weight:600}
+.dm-side a.n{position:relative}
+.dm-side a.n::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--laranja-destaque);margin-left:auto}
+.dm-main{padding:24px;min-width:0}
+.dm-h1{font-size:1.35rem;font-weight:700;letter-spacing:-.3px;margin:3px 0 4px}
+.dm-sub{font-size:.8rem;color:var(--cor-texto-secundario);font-weight:300}
+.dm-h2{font-size:.95rem;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.dm-pill{display:inline-flex;align-items:center;font-size:.66rem;font-weight:600;border-radius:var(--raio-pill);padding:3px 9px;background:var(--cor-fundo-alternativo);color:var(--cor-texto-secundario)}
+.dm-pill.ok{background:var(--verde-claro);color:var(--cor-texto)}
+.dm-pill.rev{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+.dm-pill.alert{background:var(--laranja-destaque);color:var(--branco)}
+.dm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:var(--borda-fina);background:var(--branco);color:var(--cor-texto);border-radius:var(--raio-m);padding:10px 18px;min-height:42px;font:inherit;font-weight:600;font-size:.82rem;cursor:pointer}
+.dm-btn.prim{background:var(--azul-principal);color:var(--branco);border-color:var(--azul-principal)}
+.dm-btn.mini{min-height:36px;padding:7px 12px;font-size:.74rem}
+.dm-mini{border:none;background:none;font:inherit;font-size:.72rem;font-weight:600;color:var(--cor-ligacao);text-decoration:underline;cursor:pointer}
+.dm-tabbed{display:flex;gap:6px;border-bottom:var(--borda-fina);padding:0 22px;background:var(--branco);overflow:auto}
+.dm-tabbed button{border:none;background:none;padding:10px 14px;font:inherit;font-size:.78rem;font-weight:600;color:var(--cor-texto-secundario);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.dm-tabbed button.on{color:var(--cor-texto);border-color:var(--laranja-destaque)}
+
+/* ---- conta: módulos ---- */
+.acct-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.acct-avatar{width:64px;height:64px;border-radius:50%;background:var(--azul-principal);color:var(--branco);display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:700;flex-shrink:0}
+.acct-id{min-width:0;flex:1}
+.acct-id strong{font-size:1.05rem;display:block;letter-spacing:-.2px}
+.acct-id span{font-size:.78rem;color:var(--cor-texto-secundario);font-weight:300;display:block}
+.acct-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.sec{border:var(--borda-fina);border-radius:var(--raio-l);padding:18px 20px;background:var(--branco);margin-bottom:14px}
+.sec>h3{font-size:.9rem;font-weight:700;margin-bottom:2px}
+.sec>p{font-size:.74rem;color:var(--cor-texto-secundario);font-weight:300;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld label{font-size:.72rem;font-weight:600;color:var(--cor-texto-secundario)}
+.fld input,.fld select{border:var(--borda-fina);border-radius:var(--raio-m);padding:10px 12px;min-height:42px;font:inherit;font-size:.82rem;background:var(--branco);color:var(--cor-texto);width:100%}
+.fld input:focus,.fld select:focus{outline:none;box-shadow:var(--foco-anel)}
+.fld .hint{font-size:.66rem;color:var(--cor-texto-secundario);font-weight:300}
+.fld.full{grid-column:1/-1}
+.acct-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.acct-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.acct-stat{border:var(--borda-fina);border-radius:var(--raio-l);padding:14px 16px;background:var(--branco)}
+.acct-stat strong{font-size:1.2rem;display:block;letter-spacing:-.3px}
+.acct-stat span{font-size:.7rem;color:var(--cor-texto-secundario);font-weight:300}
+.rowset{display:flex;flex-direction:column;gap:0}
+.srow{display:flex;align-items:center;gap:14px;padding:14px 2px;border-bottom:var(--borda-fina);flex-wrap:wrap}
+.srow:last-child{border-bottom:none}
+.srow .txt{min-width:0;flex:1}
+.srow .txt strong{font-size:.83rem;display:block}
+.srow .txt span{font-size:.72rem;color:var(--cor-texto-secundario);font-weight:300}
+.srow .val{font-size:.78rem;font-weight:600;color:var(--cor-texto-secundario)}
+.sw{position:relative;display:inline-flex;align-items:center;width:42px;height:23px;border-radius:var(--raio-pill);background:var(--cor-borda);border:none;cursor:pointer;flex-shrink:0;padding:0}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--branco);box-shadow:var(--sombra);transition:left var(--duracao-transicao)}
+.sw.on{background:var(--verde-sucesso)}
+.sw.on::after{left:21px}
+.danger{border-color:var(--cor-erro)}
+.danger>h3{color:var(--cor-erro)}
+.danger .dm-btn.eliminar{background:var(--cor-erro);border-color:var(--cor-erro);color:var(--branco)}
+.meter{height:8px;background:var(--cor-fundo-alternativo);border-radius:var(--raio-pill);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:var(--raio-pill);background:var(--verde-sucesso)}
+.score{display:flex;align-items:center;gap:14px}
+.score .ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--verde-sucesso) 0 75%,var(--cor-borda) 75% 100%);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.score .ring span{width:48px;height:48px;border-radius:50%;background:var(--branco);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:var(--borda-fina);font-size:.8rem}
+.check:last-child{border-bottom:none}
+.check .ic{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;background:var(--verde-claro);color:var(--cor-texto)}
+.check .ic.warn{background:var(--cor-patrocinado-fundo);color:var(--cor-patrocinado-texto)}
+.check .ic.bad{background:var(--cor-erro-fundo);color:var(--cor-erro)}
+.check .txt{flex:1;min-width:0}
+.check .txt strong{display:block;font-size:.8rem;font-weight:600}
+.check .txt span{font-size:.7rem;color:var(--cor-texto-secundario);font-weight:300}
+.dev{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:var(--borda-fina);flex-wrap:wrap}
+.dev:last-child{border-bottom:none}
+.dev .ic{width:38px;height:38px;border-radius:var(--raio-m);background:var(--cor-fundo-alternativo);display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.dev .txt{flex:1;min-width:0}
+.dev .txt strong{font-size:.82rem;display:block}
+.dev .txt span{font-size:.7rem;color:var(--cor-texto-secundario);font-weight:300}
+.aviso{display:none;margin-top:12px;border-radius:var(--raio-m);padding:10px 12px;font-size:.76rem;font-weight:500;background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto);border:1px solid var(--verde-claro)}
+.aviso.show{display:block}
+.aviso.erro{background:var(--cor-erro-fundo);color:var(--cor-erro);border-color:var(--cor-erro)}
+
+/* v1 — clássica */
+#v1 .acct-stat strong{color:var(--azul-principal)}
+
+/* v2 — topbar escura + tabs */
+#v2 .dm{display:block}
+#v2 .dm-top{background:var(--azul-principal);border-color:transparent}
+#v2 .dm-top .dm-logo,#v2 .dm-top .dm-logo b{color:var(--branco)}
+#v2 .dm-logo b{color:var(--verde-claro)}
+#v2 .dm-sino{background:transparent;border-color:rgba(255,255,255,.3);color:var(--branco)}
+#v2 .dm-sair{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.3)}
+#v2 .dm-user{color:var(--branco)}
+#v2 .dm-avatar{background:var(--laranja-destaque)}
+#v2 .acct-stats{grid-template-columns:repeat(4,1fr)}
+#v2 .acct-stat{background:var(--cor-fundo)}
+#v2 .acct-stat strong{color:var(--azul-vivo)}
+#v2 .acct-avatar{background:var(--laranja-destaque)}
+
+/* v3 — duas colunas */
+#v3 .dm{display:block}
+#v3 .dm-cols{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+#v3 .perfil-card{border:var(--borda-fina);border-radius:var(--raio-l);padding:22px;background:var(--cor-fundo);text-align:center;position:sticky;top:80px}
+#v3 .perfil-card .acct-avatar{width:84px;height:84px;font-size:1.5rem;margin:0 auto 12px}
+#v3 .perfil-card strong{font-size:1rem;display:block}
+#v3 .perfil-card .mail{font-size:.74rem;color:var(--cor-texto-secundario);font-weight:300;display:block;margin-bottom:12px;word-break:break-all}
+#v3 .perfil-card .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0;border-top:var(--borda-fina);border-bottom:var(--borda-fina);padding:12px 0}
+#v3 .perfil-card .mini-stats b{display:block;font-size:.95rem}
+#v3 .perfil-card .mini-stats span{font-size:.6rem;color:var(--cor-texto-secundario);font-weight:300}
+#v3 .perfil-card .dm-btn{width:100%}
+#v3 .acct-actions{justify-content:flex-start}
+
+/* v4 — escuro */
+#v4 .dm{background:var(--preto);border-color:var(--preto);color:var(--branco)}
+#v4 .dm-top,#v4 .dm-side,#v4 .sec,#v4 .acct-stat,#v4 .perfil-card{background:var(--azul-principal);border-color:transparent}
+#v4 .dm-side{background:var(--preto)}
+#v4 .dm-side a{color:var(--verde-claro)}
+#v4 .dm-side a.on{background:var(--azul-vivo);color:var(--branco)}
+#v4 .dm-sub,#v4 .acct-id span,#v4 .sec>p,#v4 .srow .txt span,#v4 .srow .val,#v4 .acct-stat span,#v4 .fld label,#v4 .fld .hint,#v4 .check .txt span,#v4 .dev .txt span{color:rgba(255,255,255,.65)}
+#v4 .acct-stat strong{color:var(--verde-claro)}
+#v4 .acct-avatar{background:var(--laranja-destaque)}
+#v4 .dm-pill{background:rgba(255,255,255,.12);color:var(--branco)}
+#v4 .dm-pill.ok{background:var(--verde-sucesso);color:var(--branco)}
+#v4 .dm-pill.alert{background:var(--laranja-destaque);color:var(--branco)}
+#v4 .dm-pill.rev{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+#v4 .dm-btn{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.3)}
+#v4 .dm-btn.prim{background:var(--laranja-destaque);border-color:var(--laranja-destaque)}
+#v4 .fld input,#v4 .fld select{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:var(--branco)}
+#v4 .fld input::placeholder{color:rgba(255,255,255,.45)}
+#v4 .srow,#v4 .check,#v4 .dev{border-color:rgba(255,255,255,.15)}
+#v4 .dev .ic{background:rgba(255,255,255,.1)}
+#v4 .meter{background:rgba(255,255,255,.15)}
+#v4 .score .ring{background:conic-gradient(var(--verde-claro) 0 75%,rgba(255,255,255,.2) 75% 100%)}
+#v4 .score .ring span{background:var(--azul-principal);color:var(--branco)}
+#v4 .sw{background:rgba(255,255,255,.25)}
+#v4 .sw.on{background:var(--verde-claro)}
+#v4 .sw.on::after{background:var(--preto)}
+#v4 .dm-sino{background:transparent;border-color:rgba(255,255,255,.25)}
+#v4 .dm-sair{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.25)}
+#v4 .dm-mini{color:var(--verde-claro)}
+#v4 .check .ic{background:var(--verde-sucesso);color:var(--branco)}
+#v4 .check .ic.warn{background:var(--laranja-destaque);color:var(--branco)}
+#v4 .danger .dm-btn.eliminar{background:var(--cor-erro);border-color:var(--cor-erro);color:var(--branco)}
+
+/* v5 — assistente por passos */
+#v5 .dm{display:block;max-width:900px}
+#v5 .wiz{padding:24px}
+#v5 .steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+#v5 .step{display:flex;align-items:center;gap:8px;font-size:.74rem;font-weight:600;color:var(--cor-texto-secundario)}
+#v5 .step b{width:26px;height:26px;border-radius:50%;background:var(--cor-fundo-alternativo);border:var(--borda-fina);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--cor-texto-secundario)}
+#v5 .step.done b{background:var(--verde-claro);border-color:var(--verde-claro);color:var(--cor-texto)}
+#v5 .step.now b{background:var(--azul-principal);border-color:var(--azul-principal);color:var(--branco)}
+#v5 .step.now{color:var(--cor-texto)}
+#v5 .step+.step::before{content:"";width:26px;height:1px;background:var(--cor-borda);display:inline-block;margin-right:2px}
+#v5 .meter{margin-bottom:20px}
+#v5 .wiz-foot{display:flex;justify-content:space-between;gap:10px;border-top:var(--borda-fina);padding-top:16px;margin-top:18px;flex-wrap:wrap}
+#v5 .wiz-foot .right{display:flex;gap:8px;flex-wrap:wrap}
+
+/* v6 — definições com toggles */
+#v6 .dm-side .lbl{color:var(--laranja-destaque)}
+#v6 .sec{padding:6px 20px}
+#v6 .sec>h3{margin-top:16px;margin-bottom:14px}
+#v6 .sec>p{margin-bottom:0}
+#v6 .srow .dm-pill{margin-right:4px}
+
+/* v7 — minimalista */
+#v7 .dm{border:none;box-shadow:var(--sombra);display:block;max-width:900px}
+#v7 .dm-side{border-right:none;border-bottom:var(--borda-fina);flex-direction:row;overflow:auto;padding:10px 18px;background:var(--branco)}
+#v7 .dm-side .lbl{display:none}
+#v7 .dm-side a{padding:8px 12px;white-space:nowrap;font-weight:300}
+#v7 .dm-side a.on{background:transparent;color:var(--cor-texto);font-weight:600;position:relative}
+#v7 .dm-side a.on::before{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:var(--laranja-destaque)}
+#v7 .dm-main{padding:32px 40px}
+#v7 .dm-h1{font-size:1.9rem;font-weight:600;letter-spacing:-1px;margin-bottom:4px}
+#v7 .sec{border:none;border-radius:0;padding:22px 0;margin-bottom:0;border-top:var(--borda-fina);background:transparent}
+#v7 .sec>h3{font-size:.72rem;letter-spacing:.8px;text-transform:uppercase;color:var(--cor-texto-secundario);margin-bottom:18px}
+#v7 .sec>p{display:none}
+#v7 .fld label{font-size:.66rem;letter-spacing:.4px;text-transform:uppercase}
+#v7 .fld input,#v7 .fld select{border:none;border-bottom:var(--borda-fina);border-radius:0;padding:8px 2px;background:transparent}
+#v7 .fld input:focus,#v7 .fld select:focus{box-shadow:none;border-bottom-color:var(--azul-vivo)}
+#v7 .srow{border-bottom:var(--borda-fina);padding:16px 2px}
+#v7 .acct-head{border-bottom:var(--borda-fina);padding-bottom:24px}
+#v7 .acct-avatar{border-radius:var(--raio-l);background:var(--cor-fundo-alternativo);color:var(--azul-principal);font-weight:800}
+#v7 .acct-actions{justify-content:flex-start}
+
+/* v8 — cards coloridos */
+#v8 .dm{display:block}
+#v8 .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+#v8 .kcard{border-radius:var(--raio-l);padding:18px;border:var(--borda-fina);display:flex;flex-direction:column;gap:4px}
+#v8 .kcard.azul{background:var(--azul-principal);color:var(--branco);border-color:transparent}
+#v8 .kcard.azul span{color:rgba(255,255,255,.72)}
+#v8 .kcard.verde{background:var(--verde-claro);color:var(--cor-texto);border-color:transparent}
+#v8 .kcard.verde span{color:var(--cor-texto);opacity:.7}
+#v8 .kcard.laranja{background:var(--cor-patrocinado-fundo);color:var(--cor-patrocinado-texto);border-color:transparent}
+#v8 .kcard.laranja span{color:var(--cor-patrocinado-texto);opacity:.75}
+#v8 .kcard b{font-size:1.05rem;letter-spacing:-.2px}
+#v8 .kcard span{font-size:.7rem;font-weight:300}
+#v8 .kcard em{font-style:normal;font-size:.66rem;font-weight:700;margin-top:6px}
+#v8 .sec{border-radius:var(--raio-l)}
+#v8 .sec>h3 b::before{content:"— ";color:var(--laranja-destaque)}
+#v8 .prefs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#v8 .pref{border:var(--borda-fina);border-radius:var(--raio-m);padding:12px 14px;display:flex;align-items:center;gap:10px;background:var(--cor-fundo-alternativo)}
+#v8 .pref .txt{flex:1;min-width:0}
+#v8 .pref strong{display:block;font-size:.78rem}
+#v8 .pref span{font-size:.66rem;color:var(--cor-texto-secundario);font-weight:300}
+
+/* v9 — segurança */
+#v9 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+#v9 .log{width:100%;border-collapse:collapse;font-size:.76rem}
+#v9 .log th{text-align:left;font-size:.62rem;text-transform:uppercase;letter-spacing:.5px;color:var(--cor-texto-secundario);border-bottom:2px solid var(--cor-borda);padding:8px 8px}
+#v9 .log td{border-bottom:var(--borda-fina);padding:9px 8px}
+#v9 .log td.n{font-weight:600}
+#v9 .dm-pill.bad{background:var(--cor-erro-fundo);color:var(--cor-erro)}
+
+/* v10 — mobile-first */
+#v10 .dm{display:block;max-width:390px;border-radius:var(--raio-l)}
+#v10 .dm-top{padding:12px 16px}
+#v10 .dm-side{flex-direction:row;overflow:auto;border-right:none;border-bottom:var(--borda-fina);padding:10px}
+#v10 .dm-side .lbl{display:none}
+#v10 .dm-side a{padding:8px 12px;white-space:nowrap}
+#v10 .dm-main{padding:18px 16px 24px}
+#v10 .acct-head{text-align:center;justify-content:center}
+#v10 .acct-id{flex-basis:100%}
+#v10 .acct-tags{justify-content:center}
+#v10 .acct-stats{grid-template-columns:repeat(2,1fr)}
+#v10 .acct-stats .acct-stat:last-child{grid-column:span 2}
+#v10 .grid2,#v10 .grid3,#v10 .prefs{grid-template-columns:1fr}
+#v10 .acct-actions .dm-btn{flex:1}
+#v10 .sec{padding:16px}
+#v10 .two{grid-template-columns:1fr}
+
+@media(max-width:1100px){
+  .dm{grid-template-columns:1fr}
+  .dm-side{flex-direction:row;overflow:auto;border-right:none;border-bottom:var(--borda-fina)}
+  .dm-side .lbl{display:none}
+  #v3 .dm-cols,#v8 .card-grid,#v9 .two{grid-template-columns:1fr}
+  #v3 .perfil-card{position:static}
+  .acct-stats{grid-template-columns:repeat(2,1fr)}
+  .grid2,.grid3,.prefs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="idx">
+  <b>Conta · 10 mockups</b>
+  <div class="navpills" id="pills">
+    <a href="#v1" class="on">01</a><a href="#v2">02</a><a href="#v3">03</a><a href="#v4">04</a><a href="#v5">05</a>
+    <a href="#v6">06</a><a href="#v7">07</a><a href="#v8">08</a><a href="#v9">09</a><a href="#v10">10</a>
+  </div>
+</div>
+
+<!-- ======================== 01 · clássica ======================== -->
+<section class="var" id="v1">
+  <div class="varhero"><h2>01 · Clássica</h2><p>Sidebar, cabeçalho de perfil e secções em cartões: dados pessoais, localização e conta.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Painel</span>
+      <a href="#v1">Resumo</a><a href="#v1">Os meus anúncios</a><a href="#v1">Mensagens</a><a href="#v1">Visitas</a><a href="#v1">Plano</a>
+      <span class="lbl">Conta</span>
+      <a class="on" href="#v1">Perfil</a><a href="#v1">Contacto</a><a href="#v1">Segurança</a><a href="#v1">Preferências</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <h1 class="dm-h1">A minha conta</h1>
+        <span class="dm-sub">Gere os teus dados, contacto e segurança.</span>
+
+        <div class="acct-head" style="margin-top:18px">
+          <span class="acct-avatar">AS</span>
+          <div class="acct-id">
+            <strong>Ana E. Simão</strong>
+            <span>ana@email.ao · membro desde março 2024</span>
+            <div class="acct-tags"><span class="dm-pill ok">Verificada</span><span class="dm-pill rev">Plano Particular</span></div>
+          </div>
+          <button class="dm-btn">Alterar fotografia</button>
+        </div>
+
+        <div class="acct-stats">
+          <div class="acct-stat"><strong>4</strong><span>anúncios ativos</span></div>
+          <div class="acct-stat"><strong>12</strong><span>contactos recebidos</span></div>
+          <div class="acct-stat"><strong>2 h</strong><span>resposta média</span></div>
+        </div>
+
+        <div class="sec">
+          <h3>Dados pessoais</h3>
+          <p>Como apareces para compradores e agências.</p>
+          <div class="grid2">
+            <div class="fld"><label for="v1-nome">Nome completo</label><input id="v1-nome" value="Ana E. Simão"></div>
+            <div class="fld"><label for="v1-email">E-mail</label><input id="v1-email" type="email" value="ana@email.ao"></div>
+            <div class="fld"><label for="v1-tel">Telefone</label><input id="v1-tel" value="+244 923 000 000"></div>
+            <div class="fld"><label for="v1-bi">Nº do BI</label><input id="v1-bi" value="004512345LA041"></div>
+            <div class="fld"><label for="v1-nif">NIF</label><input id="v1-nif" value="5412345678"></div>
+            <div class="fld"><label for="v1-nasc">Data de nascimento</label><input id="v1-nasc" type="date" value="1990-05-14"></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>Localização</h3>
+          <p>Usada para recomendar imóveis perto de ti.</p>
+          <div class="grid3">
+            <div class="fld"><label for="v1-prov">Província</label><select id="v1-prov"><option>Luanda</option><option>Benguela</option><option>Huíla</option></select></div>
+            <div class="fld"><label for="v1-mun">Município</label><select id="v1-mun"><option>Talatona</option><option>Belas</option><option>Cazenga</option></select></div>
+            <div class="fld"><label for="v1-idi">Idioma</label><select id="v1-idi"><option>Português</option><option>English</option></select></div>
+          </div>
+        </div>
+
+        <div class="acct-actions">
+          <button class="dm-btn">Cancelar</button>
+          <button class="dm-btn prim">Guardar alterações</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 02 · topbar escura + tabs ======================== -->
+<section class="var" id="v2">
+  <div class="varhero"><h2>02 · Topbar escura + tabs</h2><p>Marca em fundo azul, navegação horizontal e visão geral da conta em cards.</p></div>
+  <div class="dm">
+    <div class="dm-top">
+      <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+      <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+      <span class="dm-sino">•<i>3</i></span>
+      <button class="dm-sair">Sair</button>
+    </div>
+    <div class="dm-tabbed">
+      <button class="on">Resumo</button><button>Perfil</button><button>Contacto</button><button>Segurança</button><button>Preferências</button><button>Faturação</button>
+    </div>
+    <div class="dm-main">
+      <h1 class="dm-h1">Conta</h1>
+      <span class="dm-sub">Bem-vinda, Ana. Tudo o que é teu num só lugar.</span>
+
+      <div class="acct-head" style="margin-top:18px">
+        <span class="acct-avatar">AS</span>
+        <div class="acct-id">
+          <strong>Ana E. Simão</strong>
+          <span>ana@email.ao · +244 923 000 000</span>
+          <div class="acct-tags"><span class="dm-pill ok">E-mail verificado</span><span class="dm-pill rev">Telefone verificado</span></div>
+        </div>
+        <button class="dm-btn">Ver perfil público</button>
+      </div>
+
+      <div class="acct-stats">
+        <div class="acct-stat"><strong>Particular</strong><span>plano atual</span></div>
+        <div class="acct-stat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="acct-stat"><strong>87%</strong><span>perfil completo</span></div>
+        <div class="acct-stat"><strong>2024</strong><span>membro desde</span></div>
+      </div>
+
+      <div class="sec">
+        <h3>Edição rápida</h3>
+        <p>Atualiza os dados que os compradores vêem.</p>
+        <div class="grid2">
+          <div class="fld"><label for="v2-nome">Nome</label><input id="v2-nome" value="Ana E. Simão"></div>
+          <div class="fld"><label for="v2-email">E-mail</label><input id="v2-email" type="email" value="ana@email.ao"></div>
+          <div class="fld"><label for="v2-tel">Telefone</label><input id="v2-tel" value="+244 923 000 000"></div>
+          <div class="fld"><label for="v2-wa">WhatsApp</label><input id="v2-wa" value="+244 923 000 000"></div>
+        </div>
+        <div class="acct-actions"><button class="dm-btn prim">Guardar</button></div>
+      </div>
+
+      <div class="sec">
+        <h3>Segurança</h3>
+        <div class="srow"><div class="txt"><strong>Palavra-passe</strong><span>alterada há 3 meses</span></div><button class="dm-btn mini">Alterar</button></div>
+        <div class="srow"><div class="txt"><strong>Autenticação em dois passos</strong><span>protege a conta com um código extra</span></div><button class="dm-btn mini prim">Ativar</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 03 · duas colunas (perfil + formulários) ======================== -->
+<section class="var" id="v3">
+  <div class="varhero"><h2>03 · Duas colunas</h2><p>Cartão de perfil fixo à esquerda, formulários editáveis e reposição de palavra-passe à direita.</p></div>
+  <div class="dm">
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <div class="dm-cols">
+          <aside class="perfil-card">
+            <span class="acct-avatar">AS</span>
+            <strong>Ana E. Simão</strong>
+            <span class="mail">ana@email.ao</span>
+            <span class="dm-pill ok">Conta verificada</span>
+            <div class="mini-stats">
+              <div><b>4</b><span>anúncios</span></div>
+              <div><b>12</b><span>contactos</span></div>
+              <div><b>4,9</b><span>avaliação</span></div>
+            </div>
+            <span class="dm-pill rev" style="margin-bottom:12px">Plano Particular · 49 000 Kz/mês</span>
+            <button class="dm-btn" style="margin-top:12px">Ver perfil público</button>
+            <button class="dm-btn prim" style="margin-top:8px">Mudar de plano</button>
+          </aside>
+
+          <div>
+            <h1 class="dm-h1">Dados da conta</h1>
+            <span class="dm-sub">Mantém os teus dados atualizados para receber melhores contactos.</span>
+
+            <div class="sec" style="margin-top:18px">
+              <h3>Contacto</h3>
+              <p>Visível apenas para utilizadores com sessão iniciada.</p>
+              <div class="grid2">
+                <div class="fld"><label for="v3-email">E-mail</label><input id="v3-email" type="email" value="ana@email.ao"></div>
+                <div class="fld"><label for="v3-tel">Telefone</label><input id="v3-tel" value="+244 923 000 000"></div>
+                <div class="fld"><label for="v3-wa">WhatsApp</label><input id="v3-wa" value="+244 923 000 000"></div>
+                <div class="fld"><label for="v3-prov">Província</label><select id="v3-prov"><option>Luanda</option><option>Benguela</option><option>Huíla</option></select></div>
+              </div>
+            </div>
+
+            <div class="sec">
+              <h3>Palavra-passe</h3>
+              <p>Alterada há 3 meses. Usa pelo menos 8 caracteres, com números e símbolos.</p>
+              <div class="grid2">
+                <div class="fld full"><label for="v3-pw-atual">Palavra-passe atual</label><input id="v3-pw-atual" type="password" placeholder="Introduz a palavra-passe atual"></div>
+                <div class="fld"><label for="v3-pw-nova">Nova palavra-passe</label><input id="v3-pw-nova" type="password" placeholder="Mínimo 8 caracteres"></div>
+                <div class="fld"><label for="v3-pw-conf">Confirmar nova palavra-passe</label><input id="v3-pw-conf" type="password" placeholder="Repete a nova palavra-passe"></div>
+              </div>
+              <div class="srow" style="margin-top:6px">
+                <div class="txt"><strong>Não te lembras da atual?</strong><span>enviamos um link de reposição para ana@email.ao</span></div>
+                <button class="dm-btn mini" id="v3-pw-email">Enviar link por e-mail</button>
+                <button class="dm-btn prim mini" id="v3-pw-reset">Repor palavra-passe</button>
+              </div>
+              <div class="aviso" id="v3-pw-aviso" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="sec">
+              <h3>Preferências de comunicação</h3>
+              <div class="srow"><div class="txt"><strong>Novos contactos por e-mail</strong><span>recebe um resumo diário</span></div><button class="sw on" aria-label="Novos contactos por e-mail"></button></div>
+              <div class="srow"><div class="txt"><strong>Alertas por WhatsApp</strong><span>imóveis compatíveis com as tuas pesquisas</span></div><button class="sw on" aria-label="Alertas por WhatsApp"></button></div>
+              <div class="srow"><div class="txt"><strong>Novidades e sugestões</strong><span>dicas da equipa casas.ao</span></div><button class="sw" aria-label="Novidades e sugestões"></button></div>
+            </div>
+
+            <div class="sec">
+              <h3>Faturação</h3>
+              <div class="srow"><div class="txt"><strong>Plano Particular</strong><span>próximo pagamento a 1 de novembro</span></div><span class="val">49 000 Kz</span><button class="dm-btn mini">Gerir</button></div>
+              <div class="srow"><div class="txt"><strong>Método de pagamento</strong><span>Multicaixa Express ···· 4021</span></div><button class="dm-btn mini">Alterar</button></div>
+            </div>
+
+            <div class="acct-actions"><button class="dm-btn">Cancelar</button><button class="dm-btn prim">Guardar alterações</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 04 · escuro ======================== -->
+<section class="var" id="v4">
+  <div class="varhero"><h2>04 · Escuro</h2><p>Dark mode completo com pontuação de segurança e acentos em verde/laranja.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Conta</span>
+      <a class="on" href="#v4">Perfil</a><a href="#v4">Contacto</a><a href="#v4">Segurança</a><a href="#v4">Preferências</a><a href="#v4">Faturação</a>
+      <span class="lbl">Portal</span>
+      <a href="#v4">Ver imóveis</a><a href="#v4">Planos</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <h1 class="dm-h1">A tua conta</h1>
+        <span class="dm-sub">Dados pessoais, segurança e preferências.</span>
+
+        <div class="acct-head" style="margin-top:18px">
+          <span class="acct-avatar">AS</span>
+          <div class="acct-id">
+            <strong>Ana E. Simão</strong>
+            <span>ana@email.ao · Luanda, Talatona</span>
+            <div class="acct-tags"><span class="dm-pill ok">Verificada</span><span class="dm-pill rev">Particular</span></div>
+          </div>
+        </div>
+
+        <div class="acct-stats">
+          <div class="acct-stat"><strong>87%</strong><span>perfil completo</span></div>
+          <div class="acct-stat"><strong>4</strong><span>anúncios ativos</span></div>
+          <div class="acct-stat"><strong>2 h</strong><span>resposta média</span></div>
+        </div>
+
+        <div class="sec">
+          <h3>Pontuação de segurança</h3>
+          <div class="score" style="margin-bottom:12px">
+            <span class="ring"><span>75%</span></span>
+            <div class="txt"><strong style="display:block;font-size:.85rem">Boa, mas pode melhorar</strong><span style="font-size:.74rem;color:rgba(255,255,255,.65);font-weight:300">Ativa a autenticação em dois passos para chegar a 100%.</span></div>
+          </div>
+          <div class="meter"><i style="width:75%"></i></div>
+        </div>
+
+        <div class="sec">
+          <h3>Dados pessoais</h3>
+          <div class="grid2">
+            <div class="fld"><label for="v4-nome">Nome completo</label><input id="v4-nome" value="Ana E. Simão"></div>
+            <div class="fld"><label for="v4-email">E-mail</label><input id="v4-email" type="email" value="ana@email.ao"></div>
+            <div class="fld"><label for="v4-tel">Telefone</label><input id="v4-tel" value="+244 923 000 000"></div>
+            <div class="fld"><label for="v4-mun">Município</label><select id="v4-mun"><option>Talatona</option><option>Belas</option><option>Cazenga</option></select></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>Preferências</h3>
+          <div class="srow"><div class="txt"><strong>Mostrar telefone nos anúncios</strong><span>apenas utilizadores com sessão iniciada</span></div><button class="sw on" aria-label="Mostrar telefone"></button></div>
+          <div class="srow"><div class="txt"><strong>Receber alertas por e-mail</strong><span>novos imóveis compatíveis</span></div><button class="sw on" aria-label="Alertas por e-mail"></button></div>
+          <div class="srow"><div class="txt"><strong>Perfil público</strong><span>permite que agências te contactem</span></div><button class="sw" aria-label="Perfil público"></button></div>
+        </div>
+
+        <div class="acct-actions"><button class="dm-btn">Cancelar</button><button class="dm-btn prim">Guardar alterações</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 05 · assistente por passos ======================== -->
+<section class="var" id="v5">
+  <div class="varhero"><h2>05 · Assistente por passos</h2><p>Configuração guiada em 4 etapas, com progresso e navegação anterior/seguinte.</p></div>
+  <div class="dm">
+    <div class="wiz">
+      <span class="dm-sub">Conta · configuração</span>
+      <h1 class="dm-h1" style="margin-bottom:18px">Completa o teu perfil</h1>
+
+      <div class="steps">
+        <span class="step done"><b>✓</b> Identidade</span>
+        <span class="step now"><b>2</b> Contacto</span>
+        <span class="step"><b>3</b> Segurança</span>
+        <span class="step"><b>4</b> Preferências</span>
+      </div>
+      <div class="meter"><i style="width:50%"></i></div>
+
+      <div class="sec" style="border:none;padding:0">
+        <h3>Etapa 2 — Como te contactamos</h3>
+        <p>Escolhe os canais que queres usar para receber contactos e alertas.</p>
+        <div class="grid2">
+          <div class="fld"><label for="v5-email">E-mail principal</label><input id="v5-email" type="email" value="ana@email.ao"><span class="hint">Já verificado</span></div>
+          <div class="fld"><label for="v5-tel">Telefone</label><input id="v5-tel" value="+244 923 000 000"><span class="hint">Usado nos anúncios</span></div>
+          <div class="fld"><label for="v5-wa">WhatsApp</label><input id="v5-wa" value="+244 923 000 000"><span class="hint">Recomendado para respostas rápidas</span></div>
+          <div class="fld"><label for="v5-prov">Província</label><select id="v5-prov"><option>Luanda</option><option>Benguela</option><option>Huíla</option></select></div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="srow"><div class="txt"><strong>Aceitar contactos por WhatsApp</strong><span>compradores falam contigo diretamente</span></div><button class="sw on" aria-label="Contactos por WhatsApp"></button></div>
+          <div class="srow"><div class="txt"><strong>Aceitar chamadas</strong><span>das 8h às 20h</span></div><button class="sw on" aria-label="Aceitar chamadas"></button></div>
+        </div>
+      </div>
+
+      <div class="wiz-foot">
+        <button class="dm-btn">← Voltar</button>
+        <div class="right"><button class="dm-btn">Guardar rascunho</button><button class="dm-btn prim">Seguinte →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 06 · definições com toggles ======================== -->
+<section class="var" id="v6">
+  <div class="varhero"><h2>06 · Definições com toggles</h2><p>Lista de definições estilo SaaS: linhas compactas, valores à direita e interruptores.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Conta</span>
+      <a class="on" href="#v6">Geral</a><a href="#v6">Contacto</a><a href="#v6">Notificações</a><a href="#v6">Privacidade</a><a href="#v6">Segurança</a><a href="#v6">Faturação</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <h1 class="dm-h1">Definições</h1>
+        <span class="dm-sub">Controla cada detalhe da tua conta.</span>
+
+        <div class="sec">
+          <h3>Conta</h3>
+          <div class="srow"><div class="txt"><strong>Nome</strong><span>Ana E. Simão</span></div><button class="dm-mini">Editar</button></div>
+          <div class="srow"><div class="txt"><strong>E-mail</strong><span>ana@email.ao</span></div><span class="dm-pill ok">verificado</span><button class="dm-mini">Editar</button></div>
+          <div class="srow"><div class="txt"><strong>Telefone</strong><span>+244 923 000 000</span></div><span class="dm-pill ok">verificado</span><button class="dm-mini">Editar</button></div>
+          <div class="srow"><div class="txt"><strong>Palavra-passe</strong><span>alterada há 3 meses</span></div><button class="dm-mini">Alterar</button></div>
+        </div>
+
+        <div class="sec">
+          <h3>Notificações</h3>
+          <div class="srow"><div class="txt"><strong>Novos contactos</strong><span>resumo diário por e-mail</span></div><button class="sw on" aria-label="Novos contactos"></button></div>
+          <div class="srow"><div class="txt"><strong>Alertas de imóveis</strong><span>quando surge algo compatível</span></div><button class="sw on" aria-label="Alertas de imóveis"></button></div>
+          <div class="srow"><div class="txt"><strong>Mensagens por WhatsApp</strong><span>respostas mais rápidas</span></div><button class="sw on" aria-label="Mensagens por WhatsApp"></button></div>
+          <div class="srow"><div class="txt"><strong>Novidades casas.ao</strong><span>mensal</span></div><button class="sw" aria-label="Novidades"></button></div>
+        </div>
+
+        <div class="sec">
+          <h3>Privacidade</h3>
+          <div class="srow"><div class="txt"><strong>Mostrar telefone nos anúncios</strong><span>só para sessões iniciadas</span></div><button class="sw on" aria-label="Mostrar telefone"></button></div>
+          <div class="srow"><div class="txt"><strong>Aparecer nas buscas</strong><span>agências podem encontrar-te</span></div><button class="sw on" aria-label="Aparecer nas buscas"></button></div>
+          <div class="srow"><div class="txt"><strong>Partilhar dados de utilização</strong><span>ajuda a melhorar recomendações</span></div><button class="sw" aria-label="Partilhar dados"></button></div>
+        </div>
+
+        <div class="sec">
+          <h3>Segurança</h3>
+          <div class="srow"><div class="txt"><strong>Autenticação em dois passos</strong><span>código por SMS ao iniciar sessão</span></div><button class="sw" aria-label="Autenticação em dois passos"></button></div>
+          <div class="srow"><div class="txt"><strong>Sessões ativas</strong><span>2 dispositivos ligados</span></div><button class="dm-btn mini">Gerir</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 07 · minimalista ======================== -->
+<section class="var" id="v7">
+  <div class="varhero"><h2>07 · Minimalista</h2><p>Sem cartões: tipografia grande, linhas finas e campos sublinhados.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <a class="on" href="#v7">Perfil</a><a href="#v7">Contacto</a><a href="#v7">Segurança</a><a href="#v7">Preferências</a><a href="#v7">Faturação</a>
+    </aside>
+    <div class="dm-main">
+      <h1 class="dm-h1">Conta</h1>
+      <span class="dm-sub">Ana E. Simão · ana@email.ao</span>
+
+      <div class="acct-head" style="margin-top:24px">
+        <span class="acct-avatar">AS</span>
+        <div class="acct-id">
+          <strong>Ana E. Simão</strong>
+          <span>Luanda, Talatona · membro desde 2024</span>
+          <div class="acct-tags"><span class="dm-pill ok">Verificada</span><span class="dm-pill rev">Particular</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>Identidade</h3>
+        <div class="grid2">
+          <div class="fld"><label for="v7-nome">Nome completo</label><input id="v7-nome" value="Ana E. Simão"></div>
+          <div class="fld"><label for="v7-nasc">Data de nascimento</label><input id="v7-nasc" type="date" value="1990-05-14"></div>
+          <div class="fld"><label for="v7-bi">Nº do BI</label><input id="v7-bi" value="004512345LA041"></div>
+          <div class="fld"><label for="v7-nif">NIF</label><input id="v7-nif" value="5412345678"></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>Contacto</h3>
+        <div class="grid2">
+          <div class="fld"><label for="v7-email">E-mail</label><input id="v7-email" type="email" value="ana@email.ao"></div>
+          <div class="fld"><label for="v7-tel">Telefone</label><input id="v7-tel" value="+244 923 000 000"></div>
+          <div class="fld"><label for="v7-wa">WhatsApp</label><input id="v7-wa" value="+244 923 000 000"></div>
+          <div class="fld"><label for="v7-prov">Província</label><select id="v7-prov"><option>Luanda</option><option>Benguela</option><option>Huíla</option></select></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>Preferências</h3>
+        <div class="srow"><div class="txt"><strong>Mostrar telefone nos anúncios</strong><span>apenas sessões iniciadas</span></div><button class="sw on" aria-label="Mostrar telefone"></button></div>
+        <div class="srow"><div class="txt"><strong>Alertas por e-mail</strong><span>imóveis compatíveis</span></div><button class="sw on" aria-label="Alertas por e-mail"></button></div>
+        <div class="srow"><div class="txt"><strong>Perfil público</strong><span>agências podem contactar-te</span></div><button class="sw" aria-label="Perfil público"></button></div>
+      </div>
+
+      <div class="acct-actions"><button class="dm-btn">Cancelar</button><button class="dm-btn prim">Guardar alterações</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 08 · cards coloridos ======================== -->
+<section class="var" id="v8">
+  <div class="varhero"><h2>08 · Cards coloridos</h2><p>Identidade, plano e segurança em blocos de cor, com preferências em mosaico.</p></div>
+  <div class="dm">
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <h1 class="dm-h1">A minha conta</h1>
+        <span class="dm-sub">Resumo rápido e preferências.</span>
+
+        <div class="card-grid" style="margin-top:18px">
+          <div class="kcard azul">
+            <b>Ana E. Simão</b>
+            <span>ana@email.ao</span>
+            <span>+244 923 000 000</span>
+            <em>Verificada · Luanda</em>
+          </div>
+          <div class="kcard verde">
+            <b>75% seguro</b>
+            <span>ativa os dois passos para melhorar</span>
+            <div class="meter" style="margin-top:8px;background:rgba(255,255,255,.5)"><i style="width:75%;background:var(--verde-sucesso)"></i></div>
+            <em>2 passos por ativar</em>
+          </div>
+          <div class="kcard laranja">
+            <b>Plano Particular</b>
+            <span>renova a 1 de novembro</span>
+            <em>49 000 Kz/mês</em>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>Preferências <b>rápidas</b></h3>
+          <div class="prefs">
+            <div class="pref"><div class="txt"><strong>Contactos por WhatsApp</strong><span>respostas rápidas</span></div><button class="sw on" aria-label="Contactos por WhatsApp"></button></div>
+            <div class="pref"><div class="txt"><strong>Alertas por e-mail</strong><span>resumo diário</span></div><button class="sw on" aria-label="Alertas por e-mail"></button></div>
+            <div class="pref"><div class="txt"><strong>Mostrar telefone</strong><span>só sessões iniciadas</span></div><button class="sw on" aria-label="Mostrar telefone"></button></div>
+            <div class="pref"><div class="txt"><strong>Perfil público</strong><span>agências contactam-te</span></div><button class="sw" aria-label="Perfil público"></button></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>Dados pessoais</h3>
+          <div class="grid2">
+            <div class="fld"><label for="v8-nome">Nome completo</label><input id="v8-nome" value="Ana E. Simão"></div>
+            <div class="fld"><label for="v8-email">E-mail</label><input id="v8-email" type="email" value="ana@email.ao"></div>
+            <div class="fld"><label for="v8-tel">Telefone</label><input id="v8-tel" value="+244 923 000 000"></div>
+            <div class="fld"><label for="v8-prov">Província</label><select id="v8-prov"><option>Luanda</option><option>Benguela</option><option>Huíla</option></select></div>
+          </div>
+        </div>
+
+        <div class="acct-actions"><button class="dm-btn">Cancelar</button><button class="dm-btn prim">Guardar alterações</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 09 · segurança em destaque ======================== -->
+<section class="var" id="v9">
+  <div class="varhero"><h2>09 · Segurança em destaque</h2><p>Checklist de proteção, alteração de palavra-passe, 2FA, dispositivos e registo de atividade.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Conta</span>
+      <a href="#v9">Perfil</a><a href="#v9">Contacto</a><a class="on" href="#v9">Segurança</a><a href="#v9">Preferências</a><a href="#v9">Sessões</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <h1 class="dm-h1">Segurança</h1>
+        <span class="dm-sub">Protege a tua conta e os teus anúncios.</span>
+
+        <div class="sec" style="margin-top:18px">
+          <h3>Estado da conta</h3>
+          <div class="score" style="margin-bottom:14px">
+            <span class="ring"><span>75%</span></span>
+            <div class="txt"><strong style="display:block;font-size:.85rem">Boa proteção</strong><span style="font-size:.74rem;color:var(--cor-texto-secundario);font-weight:300">Falta apenas ativar a autenticação em dois passos.</span></div>
+          </div>
+          <div class="check"><span class="ic">✓</span><div class="txt"><strong>E-mail verificado</strong><span>ana@email.ao</span></div><button class="dm-mini">Alterar</button></div>
+          <div class="check"><span class="ic">✓</span><div class="txt"><strong>Telefone verificado</strong><span>+244 923 000 000</span></div><button class="dm-mini">Alterar</button></div>
+          <div class="check"><span class="ic warn">!</span><div class="txt"><strong>Autenticação em dois passos</strong><span>ainda não ativada</span></div><button class="dm-btn mini prim">Ativar</button></div>
+        </div>
+
+        <div class="two">
+          <div class="sec">
+            <h3>Alterar palavra-passe</h3>
+            <div class="fld" style="margin-bottom:10px"><label for="v9-atual">Palavra-passe atual</label><input id="v9-atual" type="password" value="........"></div>
+            <div class="fld" style="margin-bottom:10px"><label for="v9-nova">Nova palavra-passe</label><input id="v9-nova" type="password" placeholder="Mínimo 8 caracteres"></div>
+            <div class="fld" style="margin-bottom:12px"><label for="v9-conf">Confirmar</label><input id="v9-conf" type="password" placeholder="Repete a nova"></div>
+            <button class="dm-btn prim">Atualizar palavra-passe</button>
+          </div>
+
+          <div class="sec">
+            <h3>Autenticação em dois passos</h3>
+            <p>Recebe um código por SMS sempre que iniciares sessão num dispositivo novo.</p>
+            <div class="srow"><div class="txt"><strong>Código por SMS</strong><span>recomendado</span></div><button class="sw" aria-label="Código por SMS"></button></div>
+            <div class="srow"><div class="txt"><strong>Aplicação autenticadora</strong><span>Google Authenticator</span></div><button class="dm-btn mini">Configurar</button></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>Dispositivos com sessão iniciada</h3>
+          <div class="dev"><span class="ic">▣</span><div class="txt"><strong>Chrome · Windows</strong><span>Luanda · sessão atual</span></div><span class="dm-pill ok">este dispositivo</span></div>
+          <div class="dev"><span class="ic">▤</span><div class="txt"><strong>Chrome · Android</strong><span>Luanda · há 2 dias</span></div><button class="dm-btn mini">Terminar sessão</button></div>
+          <div class="dev"><span class="ic">▤</span><div class="txt"><strong>Safari · iPhone</strong><span>Benguela · há 3 semanas</span></div><button class="dm-btn mini">Terminar sessão</button></div>
+        </div>
+
+        <div class="sec">
+          <h3>Registo de atividade</h3>
+          <table class="log">
+            <thead><tr><th>Data</th><th>Evento</th><th>Local</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>Hoje · 09:12</td><td class="n">Início de sessão</td><td>Luanda</td><td><span class="dm-pill ok">normal</span></td></tr>
+              <tr><td>Há 2 dias</td><td class="n">Palavra-passe alterada</td><td>Luanda</td><td><span class="dm-pill ok">normal</span></td></tr>
+              <tr><td>Há 3 semanas</td><td class="n">Tentativa falhada</td><td>Benguela</td><td><span class="dm-pill bad">bloqueada</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 10 · mobile-first ======================== -->
+<section class="var" id="v10">
+  <div class="varhero"><h2>10 · Mobile-first</h2><p>Frame 390px centrado — a conta como o anunciante a vê no smartphone.</p></div>
+  <div class="dm">
+    <div class="dm-top">
+      <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+      <span class="dm-sino">•<i>3</i></span>
+      <button class="dm-sair">Sair</button>
+    </div>
+    <aside class="dm-side">
+      <a class="on" href="#v10">Perfil</a><a href="#v10">Contacto</a><a href="#v10">Segurança</a><a href="#v10">Preferências</a>
+    </aside>
+    <div class="dm-main">
+      <div class="acct-head">
+        <span class="acct-avatar">AS</span>
+        <div class="acct-id">
+          <strong>Ana E. Simão</strong>
+          <span>ana@email.ao</span>
+          <div class="acct-tags"><span class="dm-pill ok">Verificada</span><span class="dm-pill rev">Particular</span></div>
+        </div>
+      </div>
+
+      <div class="acct-stats">
+        <div class="acct-stat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="acct-stat"><strong>12</strong><span>contactos</span></div>
+        <div class="acct-stat"><strong>87%</strong><span>perfil completo</span></div>
+      </div>
+
+      <div class="sec">
+        <h3>Dados pessoais</h3>
+        <div class="grid2">
+          <div class="fld"><label for="v10-nome">Nome completo</label><input id="v10-nome" value="Ana E. Simão"></div>
+          <div class="fld"><label for="v10-email">E-mail</label><input id="v10-email" type="email" value="ana@email.ao"></div>
+          <div class="fld"><label for="v10-tel">Telefone</label><input id="v10-tel" value="+244 923 000 000"></div>
+          <div class="fld"><label for="v10-prov">Província</label><select id="v10-prov"><option>Luanda</option><option>Benguela</option><option>Huíla</option></select></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>Preferências</h3>
+        <div class="srow"><div class="txt"><strong>Alertas por WhatsApp</strong><span>novos imóveis e contactos</span></div><button class="sw on" aria-label="Alertas por WhatsApp"></button></div>
+        <div class="srow"><div class="txt"><strong>Mostrar telefone</strong><span>só sessões iniciadas</span></div><button class="sw on" aria-label="Mostrar telefone"></button></div>
+        <div class="srow"><div class="txt"><strong>Perfil público</strong><span>agências podem contactar-te</span></div><button class="sw" aria-label="Perfil público"></button></div>
+      </div>
+
+      <div class="sec">
+        <h3>Segurança</h3>
+        <div class="srow"><div class="txt"><strong>Palavra-passe</strong><span>alterada há 3 meses</span></div><button class="dm-mini">Alterar</button></div>
+        <div class="srow"><div class="txt"><strong>Dois passos</strong><span>por ativar</span></div><button class="sw" aria-label="Dois passos"></button></div>
+      </div>
+
+      <div class="acct-actions"><button class="dm-btn prim">Guardar alterações</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="floatbar">
+  <button id="prevbtn" aria-label="Variação anterior">← Anterior</button>
+  <span id="cnt">1 / 10</span>
+  <button id="nextbtn" aria-label="Próxima variação">Próxima →</button>
+</div>
+
+<script>
+(function () {
+  var vars = [].slice.call(document.querySelectorAll("section.var"));
+  var i = 0;
+  var pills = [].slice.call(document.querySelectorAll("#pills a"));
+
+  function number() {
+    document.getElementById("cnt").textContent = (i + 1) + " / " + vars.length;
+    pills.forEach(function (a, k) {
+      a.classList.toggle("on", k === i);
+      if (k === i) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function go(k) {
+    i = Math.max(0, Math.min(vars.length - 1, k));
+    window.scrollTo({ top: vars[i].offsetTop - 60, behavior: "smooth" });
+    number();
+  }
+
+  document.getElementById("nextbtn").addEventListener("click", function () { go(i + 1); });
+  document.getElementById("prevbtn").addEventListener("click", function () { go(i - 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+    if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+  });
+  pills.forEach(function (a, k) {
+    a.addEventListener("click", function () { go(k); });
+  });
+
+  var resetBtn = document.getElementById("v3-pw-reset");
+  if (resetBtn) {
+    var aviso = document.getElementById("v3-pw-aviso");
+    var atual = document.getElementById("v3-pw-atual");
+    var nova = document.getElementById("v3-pw-nova");
+    var conf = document.getElementById("v3-pw-conf");
+
+    function mostrarAviso(msg, erro) {
+      aviso.textContent = msg;
+      aviso.classList.toggle("erro", !!erro);
+      aviso.classList.add("show");
+    }
+
+    resetBtn.addEventListener("click", function () {
+      if (!atual.value) return mostrarAviso("Introduz a palavra-passe atual.", true);
+      if (nova.value.length < 8) return mostrarAviso("A nova palavra-passe precisa de pelo menos 8 caracteres.", true);
+      if (nova.value !== conf.value) return mostrarAviso("As palavras-passe não coincidem.", true);
+      atual.value = nova.value = conf.value = "";
+      mostrarAviso("Palavra-passe reposta com sucesso. Já podes iniciar sessão com a nova.", false);
+    });
+
+    document.getElementById("v3-pw-email").addEventListener("click", function () {
+      mostrarAviso("Link de reposição enviado para ana@email.ao. Válido durante 30 minutos.", false);
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) {
+          var k = vars.indexOf(en.target);
+          if (k > -1) { i = k; number(); }
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    vars.forEach(function (s) { obs.observe(s); });
+  }
+  number();
+})();
+</script>
+</body>
+</html>

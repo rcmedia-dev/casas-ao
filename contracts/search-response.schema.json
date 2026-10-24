@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://casas.ao/contracts/search-response.schema.json",
+  "title": "SearchResponse",
+  "description": "Resposta paginada de GET /listings — v1.1 §9 / HOME-04",
+  "type": "object",
+  "required": ["data", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": { "$ref": "listings.schema.json" }
+    },
+    "meta": {
+      "type": "object",
+      "required": ["total", "page", "per_page"],
+      "additionalProperties": false,
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "page": { "type": "integer", "minimum": 1 },
+        "per_page": { "type": "integer", "minimum": 1, "maximum": 48 },
+        "applied_filters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "transaction_type": { "enum": ["sale", "rent"] },
+            "location_id": { "type": "string" },
+            "category": { "type": "string" },
+            "price_max": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

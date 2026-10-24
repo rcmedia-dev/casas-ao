@@ -1,0 +1,38 @@
+name: ci — specs como gates (P1–P7)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  spec-link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PR referencia HOME-xx
+        run: |
+          TITLE="${{ github.event.pull_request.title }} ${{ github.event.pull_request.body }}"
+          echo "$TITLE" | grep -Eq 'HOME-[0-9]{2}' || (echo "⛔ PR sem ID de spec (P1). Inclui HOME-xx no título/descrição." && exit 1)
+  lint-tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/no-hex-outside-tokens.mjs
+      - run: node scripts/check-contrast.mjs
+  unit-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm run test:unit
+      - run: npm run test:contracts
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Lighthouse CI com orçamento §7 (LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms) — configurar .lighthouserc.json"

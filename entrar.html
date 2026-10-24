@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="pt-AO"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login — 10 variações | casas.ao</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="tokens/tokens.css"><style>body{font-family:var(--fonte-base);color:var(--cor-texto);background:var(--cor-fundo-alternativo);margin:0}a{text-decoration:none;color:inherit}:focus-visible{outline:none;box-shadow:var(--foco-anel)}.wrap{max-width:var(--largura-max);margin:0 auto;padding:24px 16px 120px}.page-head h1{font-size:1.8rem;font-weight:800;letter-spacing:-.5px;margin:0}.page-head p{color:var(--cor-texto-secundario);font-weight:300;margin:6px 0 0}
+.demo{border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden;background:var(--branco);margin-top:12px}section.var{padding-top:40px}.var-label{font-weight:700;margin-top:24px}.var-label small{color:var(--cor-texto-secundario);font-weight:400}.navpills{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.navpills a{padding:8px 14px;border:1px solid var(--cor-borda);border-radius:var(--raio-pill);background:var(--branco);font-size:.8rem;font-weight:600}.navpills a:hover{border-color:var(--azul-principal);color:var(--azul-principal)}.floatbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99;background:var(--preto);color:var(--branco);border-radius:var(--raio-pill);padding:8px;display:flex;gap:8px;align-items:center;box-shadow:var(--sombra-lg)}.floatbar button{border:none;background:transparent;color:var(--branco);font-weight:700;font-size:.85rem;padding:10px 18px;border-radius:var(--raio-pill);cursor:pointer;min-height:44px;font-family:var(--fonte-base)}.floatbar button:hover{background:rgba(255,255,255,.16)}.floatbar .cnt{font-size:.8rem;opacity:.75;min-width:56px;text-align:center}
+/* ---------- peças de login partilhadas ---------- */
+.lg{font-weight:800;font-size:1.25rem;letter-spacing:-.3px;display:inline-flex;align-items:baseline}.lg b{color:var(--laranja-destaque)}.dot{width:7px;height:7px;border-radius:50%;background:var(--verde-claro);margin-left:4px;align-self:center}
+.perks{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}.perks li{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;font-weight:300;line-height:1.5}.perks li::before{content:"✓";color:var(--verde-claro);font-weight:700;flex-shrink:0}
+.lstats{display:flex;gap:32px;margin-top:auto;padding-top:34px;flex-wrap:wrap}.lstats strong{font-size:1.45rem;display:block;font-weight:700}.lstats span{font-size:.72rem;opacity:.7;font-weight:300}
+.flabel{display:block;font-size:.8rem;font-weight:600;text-align:left;margin:0 0 6px}.fin{width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:11px 14px;min-height:44px;background:var(--branco);color:var(--cor-texto);text-align:left}.fin::placeholder{color:var(--cor-texto-secundario);font-weight:300}.fin:hover{border-color:var(--cor-texto-secundario)}
+.faux{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;margin:2px 0 16px}.faux label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:300;color:var(--cor-texto-secundario)}
+.fremember{gap:8px}.flink{color:var(--cor-ligacao);font-weight:600}.flink:hover{color:var(--cor-ligacao-hover);text-decoration:underline}
+.fbtn{background:var(--azul-principal);color:var(--branco);border:none;border-radius:var(--raio-m);width:100%;min-height:46px;font-family:var(--fonte-base);font-weight:600;font-size:.92rem;cursor:pointer;transition:background .2s}.fbtn:hover{background:var(--cor-ligacao-hover)}
+.fswitch{margin:20px 0 0;text-align:center;font-size:.85rem;color:var(--cor-texto-secundario);font-weight:300}
+.ffields{display:flex;flex-direction:column;gap:14px}
+.split{display:grid;grid-template-columns:1.05fr 1fr}
+.lpanel{background:var(--azul-principal);color:var(--branco);padding:44px 40px 40px;min-height:560px;display:flex;flex-direction:column}.lpanel h2{font-size:1.7rem;line-height:1.25;letter-spacing:-.4px;font-weight:700;margin:26px 0 10px}.lpanel p.p{opacity:.85;font-weight:300;font-size:.9rem;margin:0;line-height:1.6}.lpanel .lg b{color:var(--laranja-destaque)}.lpanel .perks li::before{color:var(--verde-claro)}
+.lform{padding:48px 44px;display:flex;flex-direction:column;justify-content:center}.lform h1{font-size:1.55rem;font-weight:700;letter-spacing:-.3px;margin:0 0 6px}.lform .sub{color:var(--cor-texto-secundario);font-size:.85rem;font-weight:300;margin:0 0 24px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+/* v4 foto */
+.lphoto{position:relative;min-height:560px}.lphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lphoto .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,20,24,.1),rgba(16,20,24,.78))}.lphoto .cap{position:relative;padding:0 32px 32px;color:var(--branco);display:flex;flex-direction:column;justify-content:flex-end;min-height:560px}.lphoto .cap .lg b{color:var(--laranja-destaque)}.lphoto .cap h2{font-size:1.9rem;line-height:1.2;font-weight:800;letter-spacing:-.5px;margin:14px 0 10px;max-width:400px}.lphoto .cap p{opacity:.85;font-weight:300;max-width:360px}
+/* v5 escuro */
+.vdarklogin{background:var(--preto)}.vdarklogin .lpanel{background:var(--preto);border-right:1px solid rgba(255,255,255,.14)}.vdarklogin .lpanel h2{color:var(--branco)}.vdarklogin .lpanel p.p{color:rgba(255,255,255,.7)}.vdarklogin .perks li{color:rgba(255,255,255,.9)}.vdarklogin .lstats span,.vdarklogin .lstats strong{color:var(--branco)}.vdarklogin .lform h1{color:var(--branco)}.vdarklogin .flabel{color:rgba(255,255,255,.9)}.vdarklogin .fin{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:var(--branco)}.vdarklogin .fin::placeholder{color:rgba(255,255,255,.5)}.vdarklogin .faux{color:rgba(255,255,255,.75)}.vdarklogin .faux label{color:rgba(255,255,255,.75)}.vdarklogin .fbtn{background:var(--verde-sucesso)}.vdarklogin .fbtn:hover{filter:brightness(1.1)}.vdarklogin .fswitch{color:rgba(255,255,255,.65)}.vdarklogin .fswitch a{color:var(--verde-claro)}.vdarklogin a.flink{color:var(--verde-claro)}
+/* v6 social */
+.gsbtn{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:46px;border-radius:var(--raio-m);border:1.5px solid var(--cor-borda);background:var(--branco);font-family:var(--fonte-base);font-weight:600;font-size:.88rem;cursor:pointer;transition:border-color .2s}.gsbtn:hover{border-color:var(--cor-texto-secundario)}.gsbtn.fb{background:var(--azul-vivo);border-color:var(--azul-vivo);color:var(--branco)}.gsbtn.fb:hover{filter:brightness(1.08)}.gdiv{display:flex;align-items:center;gap:12px;color:var(--cor-texto-secundario);font-size:.72rem;font-weight:300;white-space:nowrap;margin:4px 0}.gdiv::before,.gdiv::after{content:"";height:1px;background:var(--cor-borda);flex:1}
+/* v7 largo horizontal */
+.widesplit{display:grid;grid-template-columns:1fr .9fr}.widesplit .lpanel{min-height:430px;border-radius:0}.widesplit .lform{padding:40px}
+/* v8 tipográfica */
+.typo{max-width:520px;margin:0 auto;padding:70px 24px;text-align:center}.typo .lg{font-size:1.5rem;justify-content:center}.typo h1{font-size:2rem;font-weight:800;letter-spacing:-.8px;margin:26px 0 8px}.typo .sub{color:var(--cor-texto-secundario);font-weight:300;margin:0 0 36px}.typo .fin{border:none;border-bottom:1.5px solid var(--cor-borda);border-radius:0;padding:10px 2px;min-width:0}.typo .flabel{text-transform:uppercase;letter-spacing:1px;font-size:.64rem;color:var(--cor-texto-secundario)}
+/* v9 full-bleed foto + cartão */
+.bleed{position:relative;min-height:600px;display:grid;place-items:center;padding:40px 20px}.bleed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bleed::after{content:"";position:absolute;inset:0;background:rgba(11,61,115,.55)}.glass{position:relative;z-index:2;width:420px;max-width:100%;background:rgba(255,255,255,.96);border-radius:var(--raio-l);padding:38px 34px;backdrop-filter:blur(6px)}
+/* v10 com faixa de stats */
+.kard{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;min-height:520px}.kform{padding:44px;display:flex;flex-direction:column;justify-content:center}.kstrip{background:var(--azul-principal);color:var(--branco);display:flex;align-items:center;justify-content:center;gap:38px;padding:18px 30px}.kstrip div strong{font-size:1.2rem;display:block;font-weight:700}.kstrip div span{font-size:.66rem;opacity:.8;font-weight:300}.kstrip .sep{width:1px;align-self:stretch;background:rgba(255,255,255,.25)}
+@media(max-width:860px){.widesplit,.kard{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><div class="page-head"><h1>Login — 10 variações</h1><p>Screens de entrar. Tokens casas.ao apenas; stats e dizeres iguais às páginas /entrar reais.</p></div><nav class="navpills" aria-label="Ir para variação"><a href="#v1">01 Split clássica</a><a href="#v2">02 Split invertida</a><a href="#v3">03 Cartão centrado</a><a href="#v4">04 Foto à esquerda</a><a href="#v5">05 Escuro</a><a href="#v6">06 Social</a><a href="#v7">07 Cartão largo</a><a href="#v8">08 Tipográfica</a><a href="#v9">09 Foto de fundo</a><a href="#v10">10 Com faixa de stats</a></nav>
+
+<!-- ══════════ 01 SPLIT CLÁSSICA ══════════ -->
+<section class="var" id="v1"><p class="var-label">01 · Split clássica <small>· painel azul + cartão à direita (base implementada em /entrar)</small></p><div class="demo">
+<div class="split">
+<div class="lpanel"><span class="lg">casas<b>.ao</b><span class="dot"></span></span><h2>A tua próxima casa pode chegar amanhã</h2><p class="p">Entra para acompanhar anúncios guardados, conversas com anunciantes e destaques novos em Luanda, Benguela, Huíla e mais.</p>
+<ul class="perks"><li>Falas direto com quem anuncia — sem intermediários</li><li>Contactos verificados pela equipa casas.ao</li><li>Favoritos e alertas por zona, tipo e preço</li><li>Cobertura nas 18 províncias, online</li></ul>
+<div class="lstats"><div><strong>+2 400</strong><span>imóveis ativos</span></div><div><strong>+850</strong><span>anunciantes</span></div><div><strong>18</strong><span>províncias</span></div></div>
+</div>
+<div class="lform">
+<h1>Bem-vindo de volta</h1><p class="sub">Entra com a tua conta para continuar onde deixaste.</p>
+<form onsubmit="return false"><div class="ffields">
+<div><label class="flabel" for="a1">E-mail</label><input class="fin" id="a1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="a2">Password</label><input class="fin" id="a2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label class="fremember"><input type="checkbox"> Manter sessão neste dispositivo</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch">Ainda não tens conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+</div>
+</div></section>
+
+<!-- ══════════ 02 SPLIT INVERTIDA ══════════ -->
+<section class="var" id="v2"><p class="var-label">02 · Split invertida <small>· formulário à esquerda, painel azul à direita</small></p><div class="demo">
+<div class="split" style="grid-template-columns:1fr 1.05fr">
+<div class="lform">
+<h1>Bem-vindo de volta</h1><p class="sub">Entra com a tua conta para continuar onde deixaste.</p>
+<form onsubmit="return false"><div class="ffields">
+<div><label class="flabel" for="b1">E-mail</label><input class="fin" id="b1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="b2">Password</label><input class="fin" id="b2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch">Ainda não tens conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+<div class="lpanel"><span class="lg">casas<b>.ao</b><span class="dot"></span></span><h2>Tudo o que guardaste, em ordem</h2><p class="p">Favoritos sincronizados entre os teus dispositivos e alertas a tempo das melhores casas.</p>
+<ul class="perks"><li>Alertas em tempo real das zonas que segues</li><li>Contactos verificados pela equipa casas.ao</li><li>Falas direto com quem anuncia</li></ul>
+<div class="lstats"><div><strong>+2 400</strong><span>imóveis ativos</span></div><div><strong>18</strong><span>províncias</span></div></div>
+</div>
+</div>
+</div></section>
+
+<!-- ══════════ 03 CARTÃO CENTRADO ══════════ -->
+<section class="var" id="v3"><p class="var-label">03 · Cartão centrado <small>· minimal, logo em cima, sem painel</small></p><div class="demo">
+<div style="padding:56px 24px;background:var(--cor-fundo-alternativo);display:grid;place-items:center">
+<div style="width:400px;max-width:100%;background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-l);padding:38px 34px;text-align:initial">
+<div style="text-align:center;margin-bottom:24px"><span class="lg" style="font-size:1.4rem">casas<b>.ao</b><span class="dot"></span></span></div>
+<h1 style="font-size:1.35rem;font-weight:700;margin:0 0 6px">Bem-vindo de volta</h1>
+<p style="color:var(--cor-texto-secundario);font-size:.84rem;font-weight:300;margin:0 0 20px">Entra para continuar a tua procura.</p>
+<form onsubmit="return false"><div class="ffields">
+<div><label class="flabel" for="c1">E-mail</label><input class="fin" id="c1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="c2">Password</label><input class="fin" id="c2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch" style="text-align:left;margin-top:16px">Sem conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+</div>
+</div></section>
+
+<!-- ══════════ 04 FOTO À ESQUERDA ══════════ -->
+<section class="var" id="v4"><p class="var-label">04 · Foto à esquerda <small>· imagem full com overlay e frase, form à direita</small></p><div class="demo">
+<div class="split" style="grid-template-columns:1fr 1fr">
+<div class="lphoto"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&q=75&auto=format&fit=crop" alt=""><div class="veil"></div>
+<div class="cap"><span class="lg" style="color:var(--branco)">casas<b>.ao</b><span class="dot"></span></span><h2>Luanda, Benguela, Huíla — a tua casa está aqui</h2><p style="font-size:.88rem;margin:0">+2 400 imóveis ativos, +850 anunciantes verificados nas 18 províncias.</p></div>
+</div>
+<div class="lform">
+<h1>Bem-vindo de volta</h1><p class="sub">Entra com a tua conta para continuar onde deixaste.</p>
+<form onsubmit="return false"><div class="ffields">
+<div><label class="flabel" for="d1">E-mail</label><input class="fin" id="d1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="d2">Password</label><input class="fin" id="d2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch">Ainda não tens conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+</div>
+</div></section>
+
+<!-- ══════════ 05 ESCURO ══════════ -->
+<section class="var" id="v5"><p class="var-label">05 · Tema escuro <small>· fundo preto, CTA verde, acentos laranja (ADR-009 respeitado)</small></p><div class="demo vdarklogin">
+<div class="split">
+<div class="lpanel"><span class="lg" style="color:var(--branco)">casas<b>.ao</b><span class="dot"></span></span><h2>A tua próxima casa pode chegar amanhã</h2><p class="p">Anúncios guardados, conversas com anunciantes e destaques, tudo no mesmo sítio.</p>
+<ul class="perks"><li>Falas direto com quem anuncia — sem intermediários</li><li>Contactos verificados pela equipa casas.ao</li><li>Cobertura nas 18 províncias, online</li></ul>
+<div class="lstats"><div><strong>+2 400</strong><span>imóveis ativos</span></div><div><strong>+850</strong><span>anunciantes</span></div></div>
+</div>
+<div class="lform">
+<h1>Bem-vindo de volta</h1>
+<form onsubmit="return false"><div class="ffields">
+<div><label class="flabel" for="e1">E-mail</label><input class="fin" id="e1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="e2">Password</label><input class="fin" id="e2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch">Ainda não tens conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+</div>
+</div></section>
+
+<!-- ══════════ 06 SOCIAL ══════════ -->
+<section class="var" id="v6"><p class="var-label">06 · Social em destaque <small>· Google e Facebook primeiro, e-mail depois do divisor</small></p><div class="demo">
+<div style="max-width:440px;margin:0 auto;padding:60px 24px">
+<div style="text-align:center;margin-bottom:26px"><span class="lg" style="font-size:1.4rem">casas<b>.ao</b><span class="dot"></span></span><h1 style="font-size:1.3rem;font-weight:700;margin:18px 0 4px">Entra no casas.ao</h1><p style="color:var(--cor-texto-secundario);font-size:.83rem;font-weight:300;margin:0">Escolhe o caminho mais rápido.</p></div>
+<form onsubmit="return false"><div style="display:flex;flex-direction:column;gap:10px">
+<button class="gsbtn" type="button"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:var(--cor-fundo-alternativo);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;color:var(--azul-principal)">G</span> Continuar com Google</button>
+<button class="gsbtn fb" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16V5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.1H7.4v3h2.4v7h3.7Z"/></svg> Continuar com o Facebook</button>
+<div class="gdiv">ou entra com e-mail</div>
+<div><label class="flabel" for="f1">E-mail</label><input class="fin" id="f1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="f2">Password</label><input class="fin" id="f2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch">Ainda não tens conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+</div></section>
+
+<!-- ══════════ 07 CARTÃO LARGO ══════════ -->
+<section class="var" id="v7"><p class="var-label">07 · Cartão largo horizontal <small>· form à esquerda, benefícios compactos à direita</small></p><div class="demo">
+<div style="padding:40px 24px;background:var(--cor-fundo-alternativo)">
+<div class="kard" style="background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden">
+<div class="widesplit">
+<div class="lform" style="padding:40px 38px">
+<h1 style="font-size:1.4rem">Bem-vindo de volta</h1>
+<form onsubmit="return false"><div class="ffields">
+<div><label class="flabel" for="g1">E-mail</label><input class="fin" id="g1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="g2">Password</label><input class="fin" id="g2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+</div>
+<aside class="lpanel" style="padding:36px 32px"><h2 style="font-size:1.3rem;margin-top:0">Porque voltar vale a pena</h2>
+<ul class="perks"><li>Favoritos e alertas por zona, tipo e preço</li><li>Falas direto com quem anuncia</li><li>Contactos verificados pela equipa casas.ao</li></ul>
+<div class="lstats"><div><strong>+2 400</strong><span>imóveis</span></div><div><strong>18</strong><span>províncias</span></div></div>
+</aside>
+</div>
+</div>
+<p class="fswitch" style="text-align:left;max-width:700px;margin:16px auto 0">Ainda não tens conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+</div></section>
+
+<!-- ══════════ 08 TIPOGRÁFICA ══════════ -->
+<section class="var" id="v8"><p class="var-label">08 · Tipográfica minimalista <small>· sem cartão, campos em linha, logo centrado</small></p><div class="demo">
+<div class="typo">
+<span class="lg">casas<b>.ao</b><span class="dot"></span></span>
+<h1>Entra</h1>
+<p class="sub">Onde ficaste? A tua procura continua aqui.</p>
+<form onsubmit="return false"><div class="ffields" style="text-align:left">
+<div><label class="flabel" for="h1">E-mail</label><input class="fin" id="h1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="h2">Password</label><input class="fin" id="h2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch">Ainda não tens conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+</div></section>
+
+<!-- ══════════ 09 FOTO DE FUNDO ══════════ -->
+<section class="var" id="v9"><p class="var-label">09 · Foto de fundo <small>· imagem full-bleed azulada com cartão flutuante translúcido</small></p><div class="demo">
+<div class="bleed"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400&q=75&auto=format&fit=crop" alt="">
+<div class="glass">
+<span class="lg" style="display:inline-flex">casas<b>.ao</b><span class="dot"></span></span>
+<h1 style="font-size:1.35rem;font-weight:700;margin:14px 0 4px">Bem-vindo de volta</h1>
+<p style="color:var(--cor-texto-secundario);font-size:.83rem;font-weight:300;margin:0 0 20px">Entra para continuar onde deixaste.</p>
+<form onsubmit="return false"><div class="ffields">
+<div><label class="flabel" for="i1">E-mail</label><input class="fin" id="i1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="i2">Password</label><input class="fin" id="i2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch" style="text-align:left">Sem conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+</div>
+</div></section>
+
+<!-- ══════════ 10 COM FAIXA DE STATS ══════════ -->
+<section class="var" id="v10"><p class="var-label">10 · Com faixa de stats <small>· form + painel azul resumido, stats corridas em baixo</small></p><div class="demo">
+<div style="padding:44px 24px;background:var(--cor-fundo-alternativo)">
+<div class="kard" style="background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden">
+<div class="kform">
+<span class="lg">casas<b>.ao</b><span class="dot"></span></span>
+<h1 style="font-size:1.5rem;font-weight:800;letter-spacing:-.4px;margin:20px 0 6px">A tua próxima casa pode chegar amanhã</h1>
+<p style="color:var(--cor-texto-secundario);font-size:.85rem;font-weight:300;margin:0 0 22px">Entra com a tua conta casas.ao para continuar a procura — favoritos, alertas e conversas esperam por ti.</p>
+<form onsubmit="return false"><div class="ffields">
+<div><label class="flabel" for="j1">E-mail</label><input class="fin" id="j1" type="email" placeholder="o-teu@email.ao" required></div>
+<div><label class="flabel" for="j2">Password</label><input class="fin" id="j2" type="password" placeholder="••••••••" required></div>
+</div><div class="faux"><label><input type="checkbox"> Manter sessão</label><a class="flink" href="#">Esqueci a password</a></div>
+<button class="fbtn" type="submit">Entrar →</button></form>
+<p class="fswitch" style="text-align:left">Ainda não tens conta? <a class="flink" href="#">Criar conta gratuitamente</a></p>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="flex:1;background:var(--cor-selo-verificado-fundo);padding:34px 34px;display:flex;flex-direction:column;justify-content:center">
+<ul class="perks" style="margin:0"><li style="color:var(--cor-selo-verificado-texto)">Falas direto com quem anuncia</li><li style="color:var(--cor-selo-verificado-texto)">Contactos verificados pela equipa casas.ao</li><li style="color:var(--cor-selo-verificado-texto)">Favoritos e alertas por zona, tipo e preço</li></ul>
+</div>
+<div class="kstrip"><div><strong>+2 400</strong><span>imóveis ativos</span></div><span class="sep"></span><div><strong>+850</strong><span>anunciantes</span></div><span class="sep"></span><div><strong>18</strong><span>províncias</span></div></div>
+</div>
+</div>
+</div>
+</div></section>
+
+</div><div class="floatbar" role="navigation" aria-label="Ir para variação"><button id="prevbtn" type="button" aria-label="Anterior (Alt+esquerda)">← Anterior</button><span class="cnt" id="cnt">1 / 10</span><button id="nextbtn" type="button" aria-label="Seguinte (Alt+direita)">Próxima →</button></div><script>var vs=[].slice.call(document.querySelectorAll("section.var")),i=0,c=document.getElementById("cnt");function show(k){i=Math.max(0,Math.min(vs.length-1,k));vs[i].scrollIntoView({behavior:"smooth",block:"start"});c.textContent=(i+1)+" / "+vs.length}document.getElementById("nextbtn").onclick=function(){show(i+1)};document.getElementById("prevbtn").onclick=function(){show(i-1)};var ob=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){i=vs.indexOf(x.target);c.textContent=(i+1)+" / "+vs.length}})},{rootMargin:"-40% 0px -55% 0px"});vs.forEach(function(s){ob.observe(s)});document.addEventListener("keydown",function(e){if(e.altKey&&e.key==="ArrowRight")show(i+1);if(e.altKey&&e.key==="ArrowLeft")show(i-1)});</script></body></html>

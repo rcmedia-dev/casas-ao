@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="pt-AO"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Artigo individual — 10 variações | casas.ao</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="tokens/tokens.css"><style>body{font-family:var(--fonte-base);color:var(--cor-texto);background:var(--cor-fundo-alternativo);margin:0}a{text-decoration:none;color:inherit}:focus-visible{outline:none;box-shadow:var(--foco-anel)}.wrap{max-width:var(--largura-max);margin:0 auto;padding:24px 16px 120px}.page-head h1{font-size:1.8rem;font-weight:800;letter-spacing:-.5px;margin:0}.page-head p{color:var(--cor-texto-secundario);font-weight:300;margin:6px 0 0}
+.demo{border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden;background:var(--branco);margin-top:12px}section.var{padding-top:40px}.var-label{font-weight:700;margin-top:24px}.var-label small{color:var(--cor-texto-secundario);font-weight:400}.navpills{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.navpills a{padding:8px 14px;border:1px solid var(--cor-borda);border-radius:var(--raio-pill);background:var(--branco);font-size:.8rem;font-weight:600}.navpills a:hover{border-color:var(--azul-principal);color:var(--azul-principal)}.floatbar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99;background:var(--preto);color:var(--branco);border-radius:var(--raio-pill);padding:8px;display:flex;gap:8px;align-items:center;box-shadow:var(--sombra-lg)}.floatbar button{border:none;background:transparent;color:var(--branco);font-weight:700;font-size:.85rem;padding:10px 18px;border-radius:var(--raio-pill);cursor:pointer;min-height:44px;font-family:var(--fonte-base)}.floatbar button:hover{background:rgba(255,255,255,.16)}.floatbar .cnt{font-size:.8rem;opacity:.75;min-width:56px;text-align:center}
+/* ---------- peças partilhadas ---------- */
+.cat-chip{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 12px;border-radius:var(--raio-pill);background:var(--cor-fundo-alternativo);color:var(--cor-texto)}.cat-chip.c-mercado{background:var(--cor-patrocinado-fundo);color:var(--cor-patrocinado-texto)}.cat-chip.c-guias{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}.cat-chip.c-financiamento{background:var(--cor-fundo-alternativo);color:var(--azul-principal)}
+.abar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--cor-borda);background:var(--branco);position:sticky;top:0;z-index:5}.abar .back{font-size:.85rem;font-weight:600;color:var(--cor-ligacao);display:inline-flex;gap:6px;align-items:center}.abar .acts{display:flex;gap:8px}.icbtn{width:40px;height:40px;border:1px solid var(--cor-borda);border-radius:var(--raio-s);background:var(--branco);color:var(--cor-texto-secundario);display:grid;place-items:center;cursor:pointer;font-size:1rem}.icbtn:hover{border-color:var(--cor-texto-secundario)}.icbtn.fav{color:var(--cor-erro)}
+.crumb{font-size:.76rem;color:var(--cor-texto-secundario);font-weight:300;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.crumb a:hover{color:var(--azul-principal)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--cor-fundo-alternativo);display:grid;place-items:center;font-weight:800;color:var(--azul-principal);flex-shrink:0;font-size:.8rem}
+.meta{font-size:.76rem;color:var(--cor-texto-secundario);font-weight:300}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags a{font-size:.72rem;border:1px solid var(--cor-borda);border-radius:var(--raio-pill);padding:5px 12px;color:var(--cor-texto-secundario)}.tags a:hover{color:var(--azul-principal);border-color:var(--azul-principal)}
+.side-card{border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:18px}.side-card h4{margin:0 0 12px;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--cor-texto-secundario)}.pop{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--cor-borda)}.pop:last-child{border-bottom:0}.pop img{width:60px;height:60px;border-radius:var(--raio-s);object-fit:cover;flex-shrink:0}.pop b{font-size:.82rem;line-height:1.35;display:block}.pop small{color:var(--cor-texto-secundario);font-size:.7rem;font-weight:300}
+.nwl{background:var(--azul-principal);color:var(--branco);border-radius:var(--raio-m);padding:20px}.nwl b{font-size:.9rem;display:block;margin-bottom:6px}.nwl p{margin:0 0 12px;opacity:.85;font-size:.78rem;font-weight:300}.nwl input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:var(--branco);border-radius:var(--raio-s);padding:0 14px;height:44px;font:inherit;font-size:.85rem}.nwl input::placeholder{color:rgba(255,255,255,.75)}.btnw{background:var(--laranja-destaque);color:var(--branco);border:none;border-radius:var(--raio-s);padding:0 22px;height:44px;font-weight:600;font-family:var(--fonte-base);font-size:.85rem;cursor:pointer;width:100%;margin-top:8px}.btnw:hover{filter:brightness(1.08)}
+.body1{font-size:.94rem;font-weight:300;line-height:1.75;color:var(--cor-texto);margin:0 0 16px}.body1 strong{font-weight:600}.aq{font-size:1.22rem;font-weight:600;line-height:1.5;border-left:3px solid var(--laranja-destaque);padding:4px 0 4px 18px;margin:22px 0;color:var(--cor-texto)}
+.rel{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.rel a{border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:14px;display:block}.rel a:hover{border-color:var(--azul-principal);box-shadow:var(--sombra)}.rel .cat-chip{font-size:.56rem;padding:3px 9px}.rel b{display:block;font-size:.86rem;line-height:1.35;margin:8px 0 4px}.rel small{color:var(--cor-texto-secundario);font-size:.7rem;font-weight:300}
+/* ---------- v01 clássica ---------- */
+.c1{max-width:760px;margin:0 auto;padding:34px 24px 40px}.c1 h1{font-size:2.05rem;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin:10px 0 14px}.c1 .leadmeta{display:flex;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--cor-borda);margin-bottom:22px;flex-wrap:wrap}.c1 .leadmeta small{display:block}.c1 .bighero{width:100%;border-radius:var(--raio-l);display:block}.c1 figcaption{font-size:.72rem;color:var(--cor-texto-secundario);font-weight:300;margin-top:8px}.share-rail{position:sticky;top:64px;float:right;margin-right:-70px;display:flex;flex-direction:column;gap:8px}@media(max-width:1000px){.share-rail{display:none}}
+.authorbox{display:flex;gap:14px;align-items:center;border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:16px;margin:26px 0 0}.authorbox b{display:block;font-size:.92rem}.authorbox small{color:var(--cor-texto-secundario);font-weight:300;font-size:.78rem}
+/* ---------- v02 sidebar ---------- */
+.lay{display:grid;grid-template-columns:1fr 300px;gap:32px;padding:30px;align-items:start}.lay .amain h1{font-size:1.85rem;font-weight:800;letter-spacing:-.5px;line-height:1.25;margin:10px 0 12px}.lay .bighero{border-radius:var(--raio-m);width:100%;display:block;margin:4px 0 20px}.aside{position:sticky;top:16px;display:flex;flex-direction:column;gap:18px}@media(max-width:900px){.lay{grid-template-columns:1fr}.aside{position:static}}
+/* ---------- v03 magazine ---------- */
+.mag{position:relative;min-height:460px;display:flex;align-items:flex-end}.mag>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mag .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,20,24,.15) 0%,rgba(16,20,24,.82) 100%)}.mag .magtxt{position:relative;padding:0 40px 34px;color:var(--branco);max-width:720px}.mag .magtxt h1{font-size:2.3rem;font-weight:800;letter-spacing:-.6px;line-height:1.18;margin:12px 0 10px}.mag .magtxt p{opacity:.9;font-weight:300;margin:0;font-size:.98rem}.mag .magtxt .cat-chip{background:rgba(255,255,255,.2);color:var(--branco)}.mag .magtxt .meta{color:rgba(255,255,255,.85);margin-top:12px}.magbody{max-width:680px;margin:0 auto;padding:36px 24px 40px}.magbody .drop{float:left;font-size:3.4rem;font-weight:800;line-height:.9;color:var(--azul-principal);margin:4px 10px 0 0}
+/* ---------- v04 editorial ---------- */
+.edwrap{padding:44px 0 46px}.edhead{text-align:center;max-width:720px;margin:0 auto 34px;padding:0 24px}.edhead h1{font-size:2.5rem;font-weight:800;letter-spacing:-1px;line-height:1.12;margin:12px 0 14px}.edhead .sub{font-size:1.05rem;font-weight:300;color:var(--cor-texto-secundario);margin:0 0 14px}.edcol{max-width:640px;margin:0 auto;padding:0 24px;border-top:2px solid var(--cor-texto)}.edcol .drop{float:left;font-size:4rem;font-weight:800;line-height:.85;color:var(--cor-texto);margin:6px 12px 0 0}.edcol .aq{text-align:center;border-left:none;border-top:2px solid var(--cor-texto);border-bottom:2px solid var(--cor-texto);padding:22px 10px;font-size:1.5rem;font-weight:700;font-style:italic}
+/* ---------- v05 relatório de dados ---------- */
+.rshell{padding:30px}.r2col{display:grid;grid-template-columns:1fr 260px;gap:30px;align-items:start}.rstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 26px}.rstat{border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:16px}.rstat b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.5px;color:var(--azul-principal)}.rstat b.down{color:var(--verde-sucesso)}.rstat span{font-size:.66rem;text-transform:uppercase;letter-spacing:.8px;color:var(--cor-texto-secundario);font-weight:600}.ztable{width:100%;border-collapse:collapse;font-size:.86rem;margin:10px 0 6px}.ztable th{text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.8px;color:var(--cor-texto-secundario);border-bottom:2px solid var(--cor-texto);padding:8px 10px}.ztable td{padding:9px 10px;border-bottom:1px solid var(--cor-borda)}.ztable td:last-child{font-weight:700}.ztable .pos{color:var(--verde-sucesso)}.rbar{height:9px;background:var(--cor-fundo-alternativo);border-radius:var(--raio-pill);position:relative;width:140px;display:inline-block;vertical-align:middle;margin-right:10px}.rbar i{position:absolute;inset:0;width:var(--w);background:var(--azul-principal);border-radius:var(--raio-pill);font-style:normal}.method{background:var(--cor-fundo-alternativo);border-radius:var(--raio-m);padding:14px 16px;font-size:.76rem;color:var(--cor-texto-secundario);font-weight:300;line-height:1.6}@media(max-width:900px){.r2col{grid-template-columns:1fr}.rstats{grid-template-columns:1fr 1fr}}
+/* ---------- v06 guia + TOC ---------- */
+.gwrap{display:grid;grid-template-columns:220px 1fr;gap:36px;padding:30px 34px;align-items:start}.toc{position:sticky;top:16px;font-size:.84rem}.toc b{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--cor-texto-secundario);margin-bottom:10px}.toc a{display:block;padding:5px 0;border-left:2px solid transparent;padding-left:10px;color:var(--cor-texto-secundario);font-weight:500}.toc a:hover{color:var(--azul-principal)}.toc a.on{border-left-color:var(--laranja-destaque);color:var(--cor-texto);font-weight:700}.gmain h1{font-size:1.85rem;font-weight:800;letter-spacing:-.5px;line-height:1.25;margin:10px 0 12px}.step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--cor-borda)}.step .n{width:44px;height:44px;border-radius:50%;background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto);display:grid;place-items:center;font-weight:800}.step h3{margin:2px 0 6px;font-size:1.02rem}.step p{margin:0;font-size:.9rem;font-weight:300;color:var(--cor-texto-secundario);line-height:1.7}.tipbox{background:var(--cor-fundo-alternativo);border-left:3px solid var(--laranja-destaque);border-radius:0 var(--raio-m) var(--raio-m) 0;padding:14px 16px;font-size:.85rem;font-weight:300;margin:18px 0}.check{list-style:none;padding:0;margin:10px 0 0}.check li{font-size:.88rem;padding:7px 2px 7px 30px;position:relative;border-bottom:1px dashed var(--cor-borda)}.check li::before{content:"";position:absolute;left:2px;top:9px;width:17px;height:17px;border:2px solid var(--azul-vivo);border-radius:4px}.check li.done::before{background:var(--azul-vivo)}.check li.done{color:var(--cor-texto-secundario);text-decoration:line-through}@media(max-width:900px){.gwrap{grid-template-columns:1fr}.toc{position:static;flex-direction:column}}
+/* ---------- v07 escuro ---------- */
+.vdark{background:var(--preto)}.vdark .abar{background:var(--preto);border-color:rgba(255,255,255,.12)}.vdark .back{color:var(--verde-claro)}.vdark .icbtn{background:var(--preto);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8)}.dshell{max-width:760px;margin:0 auto;padding:34px 24px 44px}.dshell h1{color:var(--branco);font-size:2rem;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin:10px 0 14px}.dshell .meta{color:rgba(255,255,255,.65)}.dshell .body1{color:rgba(255,255,255,.85)}.dshell .aq{color:var(--verde-claro)}.dshell .crumb{color:rgba(255,255,255,.55)}.dshell .crumb a:hover{color:var(--verde-claro)}.dshell .tags a{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75)}.dshell .rel a{border-color:rgba(255,255,255,.18)}.dshell .rel b{color:var(--branco);font-weight:600}.dshell .rel small{color:rgba(255,255,255,.55)}.dshell .authorbox{border-color:rgba(255,255,255,.18)}.dshell .authorbox b{color:var(--branco)}.dshell .authorbox small{color:rgba(255,255,255,.6)}.vdark figcaption,.vdark .leadmeta{color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.14)}
+/* ---------- v08 modo leitura ---------- */
+.barprogress{height:4px;background:var(--cor-borda)}.barprogress i{display:block;height:100%;width:32%;background:var(--laranja-destaque)}.rmode{max-width:600px;margin:0 auto;padding:44px 24px 60px}.rmode h1{font-size:2rem;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin:14px 0 12px}.rmode .body1{font-size:1.02rem;line-height:1.85;font-weight:400}.rmodeend{display:flex;gap:10px;justify-content:center;padding-top:26px;border-top:1px solid var(--cor-borda);margin-top:30px}.pillbtn{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--cor-borda);border-radius:var(--raio-pill);padding:10px 18px;min-height:44px;font-weight:600;font-size:.83rem;cursor:pointer;background:var(--branco);font-family:var(--fonte-base)}.pillbtn:hover{border-color:var(--azul-principal);color:var(--azul-principal)}
+/* ---------- v09 briefing áudio ---------- */
+.bshell{max-width:720px;margin:0 auto;padding:30px 24px 44px}.tlbox{border:1px solid var(--cor-borda);border-radius:var(--raio-l);padding:18px 20px;margin:18px 0;background:var(--cor-fundo-alternativo)}.tlbox b{display:flex;gap:8px;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--cor-texto-secundario)}.tlbox ul{margin:10px 0 0;padding-left:18px;font-size:.88rem;font-weight:300;color:var(--cor-texto)}.tlbox li{margin-bottom:5px}.player{display:flex;gap:14px;align-items:center;border:1px solid var(--cor-borda);border-radius:var(--raio-pill);padding:10px 18px 10px 10px;margin:18px 0;background:var(--branco);box-shadow:var(--sombra)}.playbtn{width:46px;height:46px;border-radius:50%;border:none;background:var(--azul-principal);color:var(--branco);font-size:1rem;cursor:pointer;flex-shrink:0}.wave{flex:1;display:flex;gap:3px;align-items:center;height:34px}.wave i{flex:1;background:var(--cor-fundo-alternativo);border-radius:2px;height:calc(30% + var(--h) * 70%)}.wave i.f{background:var(--azul-vivo)}.ptimes{font-size:.7rem;color:var(--cor-texto-secundario);font-weight:600}
+/* ---------- v10 one-page comentários ---------- */
+.opshell{max-width:820px;margin:0 auto;padding:30px 24px 44px}.inline-img{width:100%;border-radius:var(--raio-m);display:block;margin:4px 0 6px}.comments{margin-top:34px}.comments h2{font-size:1.05rem;font-weight:700;margin:0 0 14px}.cmt{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--cor-borda)}.cmt .avatar{width:38px;height:38px;font-size:.7rem}.cmt b{font-size:.85rem}.cmt .meta{margin-top:2px}.cmt p{margin:6px 0 0;font-size:.87rem;font-weight:300;line-height:1.65}.cmtform{display:flex;gap:10px;margin-top:16px;align-items:flex-start}.cmtform textarea{flex:1;border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:10px 12px;font:inherit;font-size:.86rem;min-height:44px;resize:vertical}.btnquote{background:var(--azul-principal);color:var(--branco);border:none;border-radius:var(--raio-m);padding:0 20px;min-height:44px;font-weight:600;font-family:var(--fonte-base);font-size:.86rem;cursor:pointer}.btnquote:hover{background:var(--cor-ligacao-hover)}
+@media(max-width:860px){.rel{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><div class="page-head"><h1>Artigo individual — 10 variações</h1><p>Detalhe do post do blog. Tela base: "Preços em Luanda recuam 4%". Dados mockados apenas, tokens casas.ao.</p></div><nav class="navpills" aria-label="Ir para variação"><a href="#v1">01 Clássica</a><a href="#v2">02 Sidebar</a><a href="#v3">03 Magazine</a><a href="#v4">04 Editorial</a><a href="#v5">05 Dados</a><a href="#v6">06 Guia + TOC</a><a href="#v7">07 Escuro</a><a href="#v8">08 Leitura</a><a href="#v9">09 Áudio</a><a href="#v10">10 Completa</a></nav>
+
+<!-- ══════════ 01 CLÁSSICA ══════════ -->
+<section class="var" id="v1"><p class="var-label">01 · Clássica <small>· barra topo, hero em full-width, corpo centrado, rail de partilha sticky (base da app real)</small></p><div class="demo">
+<div class="abar"><a class="back" href="#">← Voltar ao blog</a><div class="acts"><button class="icbtn fav" type="button" aria-label="Guardar">♡</button><button class="icbtn" type="button" aria-label="Partilhar">⇪</button><button class="icbtn" type="button" aria-label="Mais">⋯</button></div></div>
+<div style="position:relative">
+<aside class="share-rail" aria-label="Partilhar"><span class="icbtn fav" style="font-size:.9rem" title="Guardar">♡</span><span class="icbtn" style="font-size:.9rem" title="Partilhar">⇪</span><span class="icbtn" style="font-size:.8rem" title="Copiar link">⧉</span><span class="icbtn" style="font-size:.8rem" title="Imprimir">⎙</span></aside>
+<article class="c1">
+<nav class="crumb" aria-label="Localização"><a href="#">Blog</a><span>›</span><a href="#">Mercado</a><span>›</span><span style="color:var(--cor-texto)">Preços em Luanda recuam 4%</span></nav>
+<div class="leadmeta"><span class="cat-chip c-mercado">Mercado</span><span><small>18 de outubro de 2026 · 6 min de leitura · Equipa casas.ao</small></span></div>
+<h1>Preços em Luanda recuam 4% no 3.º trimestre</h1>
+<figure><img class="bighero" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=75&auto=format&fit=crop" alt="Zonas residenciais de Luanda ao entardecer"><figcaption>Relatório do casas.ao com base em 1 240 anúncios ativos no trimestre</figcaption></figure>
+<p class="body1">O segundo mercado <strong>flexibilizou</strong>: pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou — <strong>−4% entre julho e setembro</strong>. Vendedores tornaram-se mais flexíveis na negociação e os bairros do Eixo estão a devolver saldos ao mercado.</p>
+<p class="body1">A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito imobiliário. Para compradores, é a janela mais favorável em três anos: mais escolha, mais margem de negociação e menos pressão de tempo.</p>
+<div class="aq">"É o primeiro trimestre em que o comprador dita o ritmo em Luanda — e essa dinâmica tende a continuar até fevereiro."</div>
+<p class="body1">As quedas concentram-se nos bairros com mais anúncios novos. Já Talatona e a Ilha mantêm preços aproximados ao pico, com descontos sobretudo em imóveis sem selo de verificação.</p>
+<div style="margin:26px 0 0"><b style="font-size:.8rem;display:block;margin-bottom:10px">Tags</b><div class="tags"><a href="#">Luanda</a><a href="#">Talatona</a><a href="#">Mercado</a><a href="#">Relatório</a><a href="#">Investimento</a></div></div>
+<div class="authorbox"><span class="avatar">EC</span><div><b>Equipa casas.ao</b><small>Análise de mercado · assina os relatórios trimestrais do casas.ao</small></div></div>
+<h2 style="font-size:1.05rem;font-weight:700;margin:30px 0 14px">Artigos relacionados</h2>
+<div class="rel">
+<a href="#"><span class="cat-chip c-guias">Guias</span><b>Como comprar casa em Luanda passo a passo (2026)</b><small>15 Out · 12 min</small></a>
+<a href="#"><span class="cat-chip c-financiamento">Financiamento</span><b>Crédito à habitação em Angola: como funciona</b><small>12 Out · 9 min</small></a>
+<a href="#"><span class="cat-chip c-legal">Legal</span><b>Como verificar a documentação de um imóvel antes de comprar</b><small>01 Out · 6 min</small></a>
+<a href="#"><span class="cat-chip c-mercado">Mercado</span><b>Talatona vs. Viana: onde vale mais a pena investir?</b><small>05 Out · 8 min</small></a>
+</div>
+</article>
+</div>
+</div></section>
+
+<!-- ══════════ 02 SIDEBAR ══════════ -->
+<section class="var" id="v2"><p class="var-label">02 · Com sidebar <small>· artigo + mais lidos, categorias e newsletter em aside sticky</small></p><div class="demo">
+<div class="abar"><a class="back" href="#">← Voltar ao blog</a><div class="acts"><button class="icbtn" type="button" aria-label="Partilhar">⇪</button></div></div>
+<div class="lay">
+<div class="amain">
+<nav class="crumb" style="margin-bottom:14px"><a href="#">Blog</a><span>›</span><a href="#">Mercado</a><span>›</span><span style="color:var(--cor-texto)">Relatório trimestral</span></nav>
+<span class="cat-chip c-mercado">Mercado</span>
+<h1>Preços em Luanda recuam 4% no 3.º trimestre</h1>
+<p class="meta" style="margin:0 0 16px">18 de outubro de 2026 · 6 min de leitura · Equipa casas.ao</p>
+<img class="bighero" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000&q=75&auto=format&fit=crop" alt="">
+<p class="body1">O segundo mercado <strong>flexibilizou</strong>: pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou — <strong>−4% entre julho e setembro</strong>. Vendedores tornaram-se mais flexíveis na negociação e os bairros do Eixo estão a devolver saldos ao mercado.</p>
+<p class="body1">A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito imobiliário. Para compradores, é a janela mais favorável em três anos.</p>
+<div class="aq">"É o primeiro trimestre em que o comprador dita o ritmo em Luanda."</div>
+<p class="body1">As quedas concentram-se em Maianga, Kilamba e Rangel; Talatona e a Ilha mantêm as taxas sobretudo para imóveis sem selo de verificação.</p>
+<div style="margin-top:26px"><b style="font-size:.8rem;display:block;margin-bottom:10px">Tags</b><div class="tags"><a href="#">Luanda</a><a href="#">Mercado</a><a href="#">Relatório</a></div></div>
+<h2 style="font-size:1.05rem;font-weight:700;margin:30px 0 14px">Artigos relacionados</h2>
+<div class="rel">
+<a href="#"><span class="cat-chip c-guias">Guias</span><b>Como comprar casa em Luanda passo a passo (2026)</b><small>15 Out · 12 min</small></a>
+<a href="#"><span class="cat-chip c-mercado">Mercado</span><b>Talatona vs. Viana: onde investir?</b><small>05 Out · 8 min</small></a>
+</div>
+</div>
+<aside class="aside">
+<div class="side-card"><h4>Mais lidos</h4>
+<div class="pop"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=200&q=60" alt=""><div><b><a href="#">Como comprar casa em Luanda passo a passo</a></b><small>15 Out · 12 min</small></div></div>
+<div class="pop"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=200&q=60" alt=""><div><b><a href="#">Crédito à habitação: como funciona</a></b><small>12 Out · 9 min</small></div></div>
+<div class="pop"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=200&q=60" alt=""><div><b><a href="#">Talatona vs. Viana</a></b><small>05 Out · 8 min</small></div></div>
+</div>
+<div class="side-card"><h4>Categorias</h4><div class="tags" style="flex-direction:column;gap:6px"><a href="#">Mercado (2)</a><a href="#">Guias (1)</a><a href="#">Financiamento (1)</a><a href="#">Legal (2)</a><a href="#">Dicas (1)</a></div></div>
+<div class="nwl"><b>Novo relatório por e-mail</b><p>Resumo semanal com novos imóveis e dados de mercado. Sem spam.</p><label style="position:absolute;left:-9999px" for="nl1">E-mail</label><input id="nl1" type="email" placeholder="o-teu@email.ao"><button class="btnw" type="button">Subscrever</button></div>
+</aside>
+</div>
+</div></section>
+
+<!-- ══════════ 03 MAGAZINE ══════════ -->
+<section class="var" id="v3"><p class="var-label">03 · Magazine <small>· título sobre a foto full-bleed, corpo estreito com capitular</small></p><div class="demo">
+<div class="mag"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=75&auto=format&fit=crop" alt=""><div class="shade"></div>
+<div class="magtxt"><span class="cat-chip">Mercado</span><h1>Preços em Luanda recuam 4% no 3.º trimestre</h1><p>Vendedores mais flexíveis, bairros do Eixo a devolver saldos. Os números por zona e o que significam para quem compra agora.</p><p class="meta">18 de outubro de 2026 · 6 min · Equipa casas.ao</p></div>
+</div>
+<article class="magbody">
+<p class="body1"><span class="drop">A</span> primeira queda desde 2022 chegou sem aviso: o preço médio dos anúncios da capital recuou — <strong>−4% entre julho e setembro de 2026</strong>. Vendedores tornaram-se mais flexíveis na negociação e os bairros do Eixo estão a devolver saldos.</p>
+<p class="body1">A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito. Para compradores, é a janela mais favorável em três anos: mais escolha, mais margem e menos pressão de tempo.</p>
+<div class="aq">"É o primeiro trimestre em que o comprador dita o ritmo em Luanda — e essa dinâmica tende a continuar até fevereiro."</div>
+<p class="body1">As quedas concentram-se nos bairros com mais anúncios novos. Já Talatona e a Ilha mantêm preços próximos ao pico, sobretudo nos imóveis verificados.</p>
+<div class="authorbox" style="max-width:520px;margin:28px auto 20px"><span class="avatar">EC</span><div><b>Equipa casas.ao</b><small>Relatórios trimestrais · casas.ao</small></div></div>
+</article>
+</div></section>
+
+<!-- ══════════ 04 EDITORIAL ══════════ -->
+<section class="var" id="v4"><p class="var-label">04 · Editorial <small>· sem fotos, tipografia grande, citação centrada (leitura lenta)</small></p><div class="demo">
+<div class="edwrap">
+<header class="edhead">
+<span class="cat-chip c-mercado">Mercado</span>
+<h1>Preços em Luanda recuam 4% no 3.º trimestre</h1>
+<p class="sub">Pela primeira vez desde 2022, o comprador dita o ritmo na capital. O que mudou — e até quando dura a janela</p>
+<p class="meta">Equipa casas.ao · 18 de outubro de 2026 · 6 min de leitura</p>
+</header>
+<article class="edcol">
+<p class="body1" style="margin-top:26px"><span class="drop">O</span> segundo mercado flexibilizou. Pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou — <strong>−4% entre julho e setembro</strong>. Vendedores mais flexíveis na negociação e os bairros do Eixo a devolver saldos ao mercado.</p>
+<p class="body1">A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito. Para compradores, é a janela mais favorável em três anos: mais escolha, mais margem de negociação e menos pressão de tempo.</p>
+<div class="aq">"É o primeiro trimestre em que o comprador dita o ritmo em Luanda".</div>
+<p class="body1">As quedas concentram-se nos bairros com mais anúncios novos. Já Talatona e a Ilha mantêm preços próximos ao pico, com descontos sobretudo nos imóveis sem selo de verificação. A leitura trimestral: negociação volta ao centro da transação, e quem entra agora com documentação pronta sai à frente.</p>
+<p class="meta" style="margin-top:24px;text-align:center">Tags: <a href="#" style="color:var(--cor-ligacao)">Luanda</a> · <a href="#" style="color:var(--cor-ligacao)">Mercado</a> · <a href="#" style="color:var(--cor-ligacao)">Relatório</a></p>
+</article>
+</div>
+</div></section>
+
+<!-- ══════════ 05 DADOS ══════════ -->
+<section class="var" id="v5"><p class="var-label">05 · Relatório de dados <small>· números em destaque, tabela por zona com barras, nota metodológica</small></p><div class="demo">
+<div class="abar"><a class="back" href="#">← Voltar ao blog</a><div class="acts"><button class="icbtn" type="button" aria-label="Partilhar">⇪</button></div></div>
+<article class="rshell"><div class="r2col">
+<div>
+<span class="cat-chip c-mercado">Mercado</span>
+<h1 style="font-size:1.85rem;font-weight:800;letter-spacing:-.5px;line-height:1.25;margin:10px 0 12px">Preços em Luanda recuam 4% no 3.º trimestre</h1>
+<p class="meta" style="margin:0 0 4px">18 de outubro de 2026 · 6 min · Equipa casas.ao</p>
+<div class="rstats">
+<div class="rstat"><b class="down">−4%</b><span>Preço médio</span></div>
+<div class="rstat"><b>1 240</b><span>Anúncios ativos</span></div>
+<div class="rstat"><b class="down">−6,2%</b><span>Zona com mais queda</span></div>
+<div class="rstat"><b>+11%</b><span>Oferta arrendamento</span></div>
+</div>
+<p class="body1">O segundo mercado <strong>flexibilizou</strong>: pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou — <strong>−4% no 3.º trimestre</strong>. A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito.</p>
+<h2 style="font-size:1rem;font-weight:700;margin:20px 0 6px">Variação por zona (jul → set)</h2>
+<table class="ztable">
+<thead><tr><th>Zona</th><th>Preço médio m²</th><th>Variação</th></tr></thead>
+<tbody>
+<tr><td>Talatona</td><td>145 000 Kz</td><td><span class="rbar" style="--w:16%"><i></i></span>−0,8%</td></tr>
+<tr><td>Ilha de Luanda</td><td>132 000 Kz</td><td><span class="rbar" style="--w:30%"><i style="background:var(--cor-texto-secundario)"></i></span>−1,5%</td></tr>
+<tr><td>Maianga</td><td>96 000 Kz</td><td><span class="rbar" style="--w:58%"><i></i></span>−4,1%</td></tr>
+<tr><td>Ingombota</td><td>88 000 Kz</td><td><span class="rbar" style="--w:72%"><i></i></span>−4,9%</td></tr>
+<tr><td>Kilamba</td><td>61 000 Kz</td><td><span class="rbar" style="--w:100%"><i style="background:var(--verde-sucesso)"></i></span>−6,2%</td></tr>
+</tbody>
+</table>
+<p class="body1" style="margin-top:14px">Para compradores, é a janela mais favorável em três anos. Os descontos tendem a aparecer sobretudo nos imóveis sem selo de verificação.</p>
+<div class="authorbox"><span class="avatar">EC</span><div><b>Equipa casas.ao</b><small>Base da análise · 1 240 anúncios · dados completos no relatório</small></div><a class="btnquote" href="#" style="margin-left:auto;flex-shrink:0;background:var(--cor-fundo-alternativo);color:var(--azul-principal)">Baixar PDF →</a></div>
+</div>
+<aside>
+<div class="method"><b style="font-size:.7rem;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:6px;color:var(--cor-texto);font-weight:700">Nota metodológica</b>Valores medianos dos anúncios ativos entre 1 jul e 30 set 2026. Zonas com n&lt;30 anúncios excluídas. Amostra: casas e apartamentos, venda e arrendamento.</div>
+</aside>
+</div></article>
+</div></section>
+
+<!-- ══════════ 06 GUIA + TOC ══════════ -->
+<section class="var" id="v6"><p class="var-label">06 · Guia com índice <small>· TOC sticky à esquerda, passos numerados, checklist (post tipo "Como comprar casa")</small></p><div class="demo">
+<div class="abar"><a class="back" href="#">← Voltar ao blog</a><div class="acts"><button class="icbtn" type="button" aria-label="Partilhar">⇪</button></div></div>
+<div class="gwrap">
+<nav class="toc" aria-label="Índice do guia"><b>Neste guia</b><a class="on" href="#v6">Antes de começar</a><a href="#v6">1. Definir orçamento</a><a href="#v6">2. Procurar e visitar</a><a href="#v6">3. Verificar documentos</a><a href="#v6">4. Negociar e sinal</a><a href="#v6">5. Caução e escritura</a><a href="#v6">Checklist final</a></nav>
+<article class="gmain">
+<nav class="crumb" style="margin-bottom:14px"><a href="#">Blog</a><span>›</span><a href="#">Guias</a><span>›</span><span style="color:var(--cor-texto)">Comprar em Luanda</span></nav>
+<span class="cat-chip c-guias">Guias</span>
+<h1>Como comprar casa em Luanda passo a passo (2026)</h1>
+<p class="meta" style="margin:0 0 20px">15 de outubro de 2026 · 12 min de leitura · Adrião M.</p>
+<p class="body1">Da procura à escritura: o erro mais comum não é pagar caro — é <strong>comprar sem verificar a documentação</strong>. Este guia ordena os passos na ordem certa para evitá-los.</p>
+<div class="step"><span class="n">1</span><div><h3>Definir orçamento real</h3><p>Soma entrada + custos notariais + registo + reserva para obras. Em Luanda, os custos transação somam tipicamente 3–5% do valor de compra.</p></div></div>
+<div class="step"><span class="n">2</span><div><h3>Procurar e visitar</h3><p>Filtra por zona e caução em <strong style="color:var(--azul-principal)">casas.ao</strong>. Visita em dia útil e ao sábado; compara 3–5 opções na mesma zona antes de negociar.</p></div></div>
+<div class="step"><span class="n">3</span><div><h3>Verificar documentos</h3><p>Certidão do registo predial, caderneta predial e fim de obra. Sem certidão, não avances — pede o número da matrícula e confere online.</p></div></div>
+<div class="step"><span class="n">4</span><div><h3>Negociar e sinal</h3><p>Em mercado vendedor, os danos de 3–6% sabem negociar. Fecha por escrito com prazo de saída e cláusula de indenização.</p></div></div>
+<div class="step" style="border-bottom:none"><span class="n">5</span><div><h3>Caução e escritura</h3><p>Caução 1–2 meses em arrendamento; na compra, escritura no notário com levantamento no dia. Nunca pagues sobre mão — usa depósito com recibo.</p></div></div>
+<div class="tipbox"><strong>Dica:</strong> usa o alertas do casas.ao para zonas específicas — os melhores preços aparecem nos primeiros 2 dias de anúncio.</div>
+<h2 style="font-size:1rem;font-weight:700;margin:24px 0 4px">Checklist antes de assinar</h2>
+<ul class="check"><li>Documentos todos confirmados (matrícula, caderneta, fim de obra)</li><li>Valores por escrito: sinal, caução, mensalidade, quem paga custos</li><li>Visita feita com água e luz ligadas</li><li>Acordos verbais levados ao contrato</li></ul>
+</article>
+</div>
+</div></section>
+
+<!-- ══════════ 07 ESCURO ══════════ -->
+<section class="var" id="v7"><p class="var-label">07 · Tema escuro <small>· fundo preto, acentos verde-claro e laranja</small></p><div class="demo vdark">
+<div class="abar"><a class="back" href="#">← Voltar ao blog</a><div class="acts"><button class="icbtn" type="button" aria-label="Partilhar">⇪</button><button class="icbtn" type="button" aria-label="Mais">⋯</button></div></div>
+<article class="dshell">
+<nav class="crumb" style="margin-bottom:14px"><a href="#">Blog</a><span>›</span><a href="#">Mercado</a><span>›</span><span style="color:var(--branco)">Relatório trimestral</span></nav>
+<div style="display:flex;align-items:center;gap:12px"><span class="cat-chip c-mercado">Mercado</span></div>
+<h1>Preços em Luanda recuam 4% no 3.º trimestre</h1>
+<p class="meta" style="margin:0 0 20px">18 de outubro de 2026 · 6 min de leitura · Equipa casas.ao</p>
+<img class="bighero" style="border-radius:var(--raio-l);width:100%;display:block;margin-bottom:24px" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1100&q=75&auto=format&fit=crop" alt="">
+<p class="body1">O segundo mercado <strong style="color:var(--verde-claro)">flexibilizou</strong>: pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou — <strong style="color:var(--verde-claro)">−4% entre julho e setembro</strong>. Vendedores mais flexíveis na negociação e os bairros do Eixo a devolver saldos.</p>
+<p class="body1">A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito. Para compradores, é a janela mais favorável em três anos.</p>
+<div class="aq">"É o primeiro trimestre em que o comprador dita o ritmo em Luanda."</div>
+<p class="body1">As quedas concentram-se em Maianga, Kilamba e Rangel; Talatona e a Ilha mantêm preços próximos ao pico nos imóveis verificados.</p>
+<div style="margin:24px 0 0"><b style="font-size:.8rem;display:block;margin-bottom:10px;color:var(--branco)">Tags</b><div class="tags"><a href="#">Luanda</a><a href="#">Mercado</a><a href="#">Relatório</a></div></div>
+<div class="authorbox" style="margin-top:26px"><span class="avatar" style="background:rgba(255,255,255,.1);color:var(--verde-claro)">EC</span><div><b>Equipa casas.ao</b><small>Relatórios trimestrais · casas.ao</small></div></div>
+<h2 style="color:var(--branco);font-size:1.05rem;font-weight:700;margin:30px 0 14px">Artigos relacionados</h2>
+<div class="rel">
+<a href="#"><span class="cat-chip c-guias">Guias</span><b>Como comprar casa em Luanda passo a passo (2026)</b><small>15 Out · 12 min</small></a>
+<a href="#"><span class="cat-chip c-mercado">Mercado</span><b>Talatona vs. Viana: onde investir?</b><small>05 Out · 8 min</small></a>
+</div>
+</article>
+</div></section>
+
+<!-- ══════════ 08 MODO LEITURA ══════════ -->
+<section class="var" id="v8"><p class="var-label">08 · Modo leitura <small>· barra de progresso no topo, sem barulho, só "Guardar" e "Partilhar" no fim</small></p><div class="demo">
+<div class="barprogress"><i></i></div>
+<article class="rmode">
+<nav class="crumb" style="justify-content:center;margin-bottom:10px"><a href="#">Blog</a><span>›</span><a href="#">Mercado</a></nav>
+<span class="cat-chip c-mercado" style="display:inline-block">Mercado</span>
+<h1 style="text-align:center">Preços em Luanda recuam 4% no 3.º trimestre</h1>
+<p style="text-align:center;color:var(--cor-texto-secundario);font-weight:300;font-size:.85rem;margin:0 0 26px">18 de outubro de 2026 · 6 min de leitura · Equipa casas.ao</p>
+<p class="body1">O segundo mercado <strong>flexibilizou</strong>: pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou — <strong>−4% entre julho e setembro</strong>. Vendedores tornaram-se mais flexíveis na negociação e os bairros do Eixo estão a devolver saldos ao mercado.</p>
+<p class="body1">A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito imobiliário. Para compradores, é a janela mais favorável em três anos: mais escolha, mais margem de negociação e menos pressão de tempo.</p>
+<p class="body1">As quedas concentram-se nos bairros com mais anúncios novos — Maianga, Kilamba e Rangel trazem entre −4% e −6%. Já Talatona e a Ilha mantêm preços próximos ao pico, com descontos sobretudo nos imóveis sem selo de verificação.</p>
+<p class="body1">A leitura trimestral: a negociação volta ao centro da transação, e quem entra agora com documentação pronta sai à frente. A tendência tem sustentação até fevereiro, com a nova onda de anúncios de arrendamento.</p>
+<div class="rmodeend"><button class="pillbtn" type="button">♡ Guardar</button><button class="pillbtn" type="button">⇪ Partilhar</button><button class="pillbtn" type="button">⧉ Copiar link</button></div>
+</article>
+</div></section>
+
+<!-- ══════════ 09 BRIEFING ÁUDIO ══════════ -->
+<section class="var" id="v9"><p class="var-label">09 · Briefing com áudio <small>· TL;DR em bullets + player "ouvir em 3 min" antes do corpo</small></p><div class="demo">
+<div class="abar"><a class="back" href="#">← Voltar ao blog</a><div class="acts"><button class="icbtn" type="button" aria-label="Partilhar">⇪</button></div></div>
+<article class="bshell">
+<nav class="crumb" style="margin-bottom:14px"><a href="#">Blog</a><span>›</span><a href="#">Mercado</a></nav>
+<span class="cat-chip c-mercado">Mercado</span>
+<h1 style="font-size:1.9rem;font-weight:800;letter-spacing:-.6px;line-height:1.22;margin:10px 0 10px">Preços em Luanda recuam 4% no 3.º trimestre</h1>
+<p class="meta" style="margin:0 0 18px">18 de outubro de 2026 · 6 min de leitura · 3 min de áudio · Equipa casas.ao</p>
+<div class="player"><button class="playbtn" type="button" aria-label="Tocar resumo de áudio">▶</button><div class="wave" aria-hidden="true"><i style="--h:.3" class="f"></i><i style="--h:.5" class="f"></i><i style="--h:.8" class="f"></i><i style="--h:.6" class="f"></i><i style="--h:.9" class="f"></i><i style="--h:.4" class="f"></i><i style="--h:.7" class="f"></i><i style="--h:.5"></i><i style="--h:.8"></i><i style="--h:.35"></i><i style="--h:.6"></i><i style="--h:.9"></i><i style="--h:.45"></i><i style="--h:.7"></i><i style="--h:.55"></i><i style="--h:.85"></i><i style="--h:.4"></i><i style="--h:.65"></i><i style="--h:.75"></i><i style="--h:.3"></i><i style="--h:.6"></i><i style="--h:.8"></i><i style="--h:.5"></i><i style="--h:.35"></i></div><span class="ptimes">0:00 / 3:12</span></div>
+<div class="tlbox"><b>⚡ Resumo — TL;DR</b><ul><li>Preço médio dos anúncios em Luanda <strong>caiu 4%</strong> no 3.º trimestre — primeira queda desde 2022.</li><li>Kilamba (−6,2%), Ingombota (−4,9%) e Maianga (−4,1%) lideram as quedas; Talatona recua só 0,8%.</li><li>Oferta de arrendamento <strong>subiu 11%</strong>, dando margem de negociação ao comprador.</li><li>Janela favorável até fevereiro — entre com documentação pronta e negocie 3–6%.</li></ul></div>
+<p class="body1">O segundo mercado <strong>flexibilizou</strong>: pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou. Vendedores mais flexíveis na negociação e os bairros do Eixo a devolver saldos ao mercado — os números completos por zona estão na tabela do relatório.</p>
+<p class="body1">A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito. Para compradores, é a janela mais favorável em três anos.</p>
+<div style="margin-top:22px"><b style="font-size:.8rem;display:block;margin-bottom:10px">Tags</b><div class="tags"><a href="#">Luanda</a><a href="#">Mercado</a><a href="#">Relatório</a></div></div>
+</article>
+</div></section>
+
+<!-- ══════════ 10 ONE-PAGE ══════════ -->
+<section class="var" id="v10"><p class="var-label">10 · Completa com comentários <small>· imagem inline com legenda, citação, tabela, comentários e newsletter</small></p><div class="demo">
+<div class="abar"><a class="back" href="#">← Voltar ao blog</a><div class="acts"><button class="icbtn fav" type="button" aria-label="Guardar">♡</button><button class="icbtn" type="button" aria-label="Partilhar">⇪</button><button class="icbtn" type="button" aria-label="Mais">⋯</button></div></div>
+<article class="opshell">
+<nav class="crumb" style="margin-bottom:14px"><a href="#">Blog</a><span>›</span><a href="#">Mercado</a><span>›</span><span style="color:var(--cor-texto)">Relatório 3.º trimestre</span></nav>
+<span class="cat-chip c-mercado">Mercado</span>
+<h1 style="font-size:2rem;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin:10px 0 12px">Preços em Luanda recuam 4% no 3.º trimestre</h1>
+<div style="display:flex;gap:12px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--cor-borda);margin-bottom:22px;flex-wrap:wrap"><span class="avatar" style="width:40px;height:40px;font-size:.7rem">EC</span><div><b style="font-size:.85rem">Equipa casas.ao</b><span class="meta" style="display:block">18 de outubro de 2026 · 6 min de leitura</span></div><div class="tags" style="margin-left:auto"><a href="#">Luanda</a><a href="#">Relatório</a></div></div>
+<p class="body1">O segundo mercado <strong>flexibilizou</strong>: pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou — <strong>−4% entre julho e setembro</strong>. Vendedores mais flexíveis na negociação e os bairros do Eixo a devolver saldos ao mercado.</p>
+<figure style="margin:0 0 20px"><img class="inline-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=70&auto=format&fit=crop" alt="Condomínio na Kilamba"><figcaption style="font-size:.72rem;color:var(--cor-texto-secundario);font-weight:300">Kilamba: mais oferta, aqui o desconto médio chega a −6,2%</figcaption></figure>
+<p class="body1">A progressão acompanha a entrada de maior oferta no arrendamento e um abrandamento no crédito. Para compradores, é a janela mais favorável em três anos: mais escolha, mais margem de negociação e menos pressão de tempo.</p>
+<div class="aq">"É o primeiro trimestre em que o comprador dita o ritmo em Luanda — e essa dinâmica tende a continuar até fevereiro."</div>
+<p class="body1">As quedas concentram-se nos bairros com mais anúncios novos. Já Talatona e a Ilha mantêm preços próximos ao pico, sobretudo imóveis com selo de verificação — o desconto médio entre verificado e não verificado passou de 4% para <strong>9%</strong> no trimestre.</p>
+<p class="body1">A leitura trimestral: negociação volta ao centro da transação. Quem entra agora com documentação pronta sai à frente; os restantes esperam contra-ofertas no início de 2027.</p>
+<div class="authorbox"><span class="avatar">EC</span><div><b>Equipa casas.ao</b><small>Análise de mercado · base de 1 240 anúncios ativos</small></div></div>
+<div class="comments">
+<h2>Comentários (3)</h2>
+<div class="cmt"><span class="avatar">JM</span><div style="flex:1"><b>João Mendes</b><span class="meta" style="display:block;float:right">há 2 h</span><p>Vendia um T2 na Rangel há 4 meses sem chamadas. Baixei 5% no sábado e tive duas visitas na segunda. O relatório reflete precisamente o que sinto no terreno.</p><a href="#" style="font-size:.76rem;font-weight:600;color:var(--cor-ligacao)">Responder</a></div></div>
+<div class="cmt"><span class="avatar">CF</span><div style="flex:1"><b>Cristina F.</b><span class="meta" style="display:block;float:right">há 5 h</span><p>Faltou falar do custo do registo — 1% do valor já pesa numa compra de 40M.</p><a href="#" style="font-size:.76rem;font-weight:600;color:var(--cor-ligacao)">Responder</a></div></div>
+<div class="cmt"><span class="avatar">AC</span><div style="flex:1"><b>Adrião C.</b><span class="meta" style="display:block;float:right">há 8 h</span><p>Tenho dúvidas: a queda de Talatona é só nos imóveis não verificados ou há casos verificados abaixo da média?</p><a href="#" style="font-size:.76rem;font-weight:600;color:var(--cor-ligacao)">Responder</a></div></div>
+<form class="cmtform" onsubmit="return false"><label style="position:absolute;left:-9999px" for="cmt1">Escrever comentário</label><textarea id="cmt1" placeholder="Escreve o teu comentário…"></textarea><button class="btnquote" type="submit">Publicar</button></form>
+</div>
+<div class="nwl" style="margin-top:30px"><b style="font-size:1rem">Novas oportunidades por e-mail</b><p style="font-size:.85rem">Um resumo semanal com novos imóveis, guias e relatórios. Sem spam.</p><form style="display:flex;gap:10px;width:100%;margin-top:12px"><input style="flex:1;height:46px" type="email" placeholder="o-teu@email.ao" aria-label="E-mail"><button class="btnw" type="button" style="width:auto;margin:0">Subscrever</button></form></div>
+</article>
+</div></section>
+
+</div><div class="floatbar" role="navigation" aria-label="Ir para variação"><button id="prevbtn" type="button" aria-label="Anterior (Alt+esquerda)">← Anterior</button><span class="cnt" id="cnt">1 / 10</span><button id="nextbtn" type="button" aria-label="Seguinte (Alt+direita)">Próxima →</button></div><script>var vs=[].slice.call(document.querySelectorAll("section.var")),i=0,c=document.getElementById("cnt");function show(k){i=Math.max(0,Math.min(vs.length-1,k));vs[i].scrollIntoView({behavior:"smooth",block:"start"});c.textContent=(i+1)+" / "+vs.length}document.getElementById("nextbtn").onclick=function(){show(i+1)};document.getElementById("prevbtn").onclick=function(){show(i-1)};var ob=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){i=vs.indexOf(x.target);c.textContent=(i+1)+" / "+vs.length}})},{rootMargin:"-40% 0px -55% 0px"});vs.forEach(function(s){ob.observe(s)});document.addEventListener("keydown",function(e){if(e.altKey&&e.key==="ArrowRight")show(i+1);if(e.altKey&&e.key==="ArrowLeft")show(i-1)});</script></body></html>

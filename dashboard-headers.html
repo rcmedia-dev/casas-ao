@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<!-- Mockups do header do dashboard casas.ao — 10 variações (tokens v1.1) -->
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header do dashboard — mockups casas.ao</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fonte-base);background:var(--cor-fundo-alternativo);color:var(--cor-texto)}
+a{color:var(--cor-ligacao);text-decoration:none}
+b{font-weight:600}
+
+/* ---- scaffolding ---- */
+.idx{background:var(--branco);border-bottom:var(--borda-fina);padding:14px 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.idx b{font-size:.9rem;margin-right:8px}
+.navpills{display:flex;gap:6px;flex-wrap:wrap}
+.navpills a{font-size:.75rem;font-weight:600;padding:6px 10px;border-radius:var(--raio-pill);color:var(--cor-texto-secundario)}
+.navpills a.on{background:var(--azul-principal);color:var(--branco)}
+.var{min-height:100vh;padding-bottom:120px}
+.varhero{max-width:1100px;margin:0 auto;padding:40px 24px 10px}
+.varhero h2{font-size:.8rem;color:var(--cor-texto-secundario);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.varhero p{font-weight:300;color:var(--cor-texto-secundario);font-size:.9rem}
+.floatbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--preto);color:var(--branco);display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--raio-pill);box-shadow:var(--sombra-lg);z-index:60}
+.floatbar button{border:none;background:var(--branco);color:var(--preto);font-family:var(--fonte-base);font-weight:700;font-size:.85rem;padding:9px 16px;border-radius:var(--raio-pill);cursor:pointer}
+.floatbar #cnt{font-size:.85rem;font-weight:600;letter-spacing:.5px}
+
+/* ---- moldura do mockup ---- */
+.mock{max-width:1240px;margin:24px auto 0;background:var(--branco);border:var(--borda-fina);border-radius:var(--raio-l);overflow:hidden;box-shadow:var(--sombra)}
+.body{padding:22px 24px;background:var(--cor-fundo-alternativo)}
+.body-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.body-ola{font-size:.72rem;color:var(--cor-texto-secundario);font-weight:300}
+.body h3{font-size:1.1rem;font-weight:700;letter-spacing:-.3px;margin:2px 0 0}
+.body-pill{display:inline-flex;align-items:center;font-size:.66rem;font-weight:600;border-radius:var(--raio-pill);padding:4px 10px;background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+.bstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.bstat{background:var(--branco);border:var(--borda-fina);border-radius:var(--raio-m);padding:12px 14px}
+.bstat strong{font-size:1.15rem;display:block;font-weight:700;letter-spacing:-.3px}
+.bstat span{font-size:.66rem;color:var(--cor-texto-secundario);font-weight:300}
+.brows{display:flex;flex-direction:column;gap:6px}
+.brow{display:flex;align-items:center;gap:10px;background:var(--branco);border:var(--borda-fina);border-radius:var(--raio-m);padding:10px 12px}
+.bchip{width:30px;height:30px;border-radius:var(--raio-s);background:var(--azul-principal);color:var(--branco);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+.binfo{flex:1;min-width:0}
+.binfo strong{display:block;font-size:.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.binfo span{font-size:.66rem;color:var(--cor-texto-secundario);font-weight:300}
+.bpill{font-size:.6rem;font-weight:600;border-radius:var(--raio-pill);padding:3px 8px;background:var(--cor-fundo-alternativo);color:var(--cor-texto-secundario);flex-shrink:0}
+.bpill.ok{background:var(--verde-claro);color:var(--cor-texto)}
+.bpill.rev{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+
+/* ---- base do header ---- */
+.hd{position:relative;display:flex;align-items:center;gap:16px;padding:0 22px;min-height:64px;background:var(--branco);border-bottom:var(--borda-fina);font-size:.8rem}
+.logo{font-weight:800;font-size:1.12rem;letter-spacing:-.3px;display:inline-flex;align-items:baseline;flex-shrink:0;color:var(--cor-texto)}
+.logo b{color:var(--laranja-destaque)}
+.logo .dot{width:6px;height:6px;border-radius:50%;background:var(--verde-claro);margin-left:3px;align-self:center}
+.nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-width:0}
+.nav a{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:var(--raio-m);color:var(--cor-texto-secundario);font-weight:600;font-size:.78rem;white-space:nowrap}
+.nav a.on{background:var(--cor-fundo-alternativo);color:var(--azul-principal)}
+.nav .n{font-size:.58rem;font-weight:700;line-height:1.5;background:var(--laranja-destaque);color:var(--branco);border-radius:var(--raio-pill);padding:0 6px}
+.acts{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ico{position:relative;width:38px;height:38px;border-radius:50%;border:var(--borda-fina);background:var(--branco);color:var(--cor-texto);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.ico svg{width:17px;height:17px}
+.ico .bdg{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:var(--raio-pill);background:var(--laranja-destaque);color:var(--branco);font-size:.56rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--branco)}
+.usr{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.76rem;color:var(--cor-texto);white-space:nowrap}
+.usr .caret{font-size:.55rem;opacity:.6}
+.ava{width:34px;height:34px;border-radius:50%;background:var(--azul-principal);color:var(--branco);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 16px;border-radius:var(--raio-m);background:var(--azul-principal);color:var(--branco);border:1px solid var(--azul-principal);font:inherit;font-weight:600;font-size:.76rem;white-space:nowrap;cursor:pointer}
+.cta.laranja{background:var(--laranja-destaque);border-color:var(--laranja-destaque)}
+.cta.ghost{background:transparent;color:var(--cor-texto);border-color:var(--cor-borda)}
+.search{display:flex;align-items:center;gap:8px;border:var(--borda-fina);background:var(--cor-fundo);border-radius:var(--raio-pill);padding:0 12px;height:38px;min-width:0;flex:1;max-width:320px}
+.search svg{width:16px;height:16px;color:var(--cor-texto-secundario);flex-shrink:0}
+.search input{border:none;outline:none;background:transparent;font:inherit;font-size:.76rem;color:var(--cor-texto);width:100%;min-width:0}
+.search .kbd{font-size:.58rem;border:var(--borda-fina);border-radius:var(--raio-s);padding:1px 5px;color:var(--cor-texto-secundario);background:var(--branco);flex-shrink:0}
+.tabs{display:flex;align-items:center;gap:2px;padding:0 22px;min-height:46px;background:var(--branco);border-bottom:var(--borda-fina);overflow:auto}
+.tabs a{padding:10px 12px;border-bottom:2px solid transparent;color:var(--cor-texto-secundario);font-weight:600;font-size:.76rem;white-space:nowrap}
+.tabs a.on{color:var(--cor-texto);border-color:var(--laranja-destaque)}
+.tabs .n{font-size:.58rem;font-weight:700;background:var(--laranja-destaque);color:var(--branco);border-radius:var(--raio-pill);padding:1px 6px;margin-left:5px}
+.burger{width:38px;height:38px;border-radius:var(--raio-m);border:var(--borda-fina);background:var(--branco);color:var(--cor-texto);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.burger svg{width:18px;height:18px}
+
+/* 01 — clássica azul */
+#h1 .hd{background:var(--azul-principal);border-color:transparent;color:var(--branco)}
+#h1 .logo{color:var(--branco)}
+#h1 .logo b{color:var(--verde-claro)}
+#h1 .logo .dot{background:var(--laranja-destaque)}
+#h1 .nav a{color:rgba(255,255,255,.78)}
+#h1 .nav a.on{background:rgba(255,255,255,.14);color:var(--branco)}
+#h1 .nav .n{background:var(--laranja-destaque)}
+#h1 .ico{background:transparent;border-color:rgba(255,255,255,.3);color:var(--branco)}
+#h1 .ico .bdg{border-color:var(--azul-principal)}
+#h1 .usr{color:var(--branco)}
+#h1 .ava{background:var(--laranja-destaque)}
+#h1 .cta{background:var(--laranja-destaque);border-color:var(--laranja-destaque)}
+
+/* 02 — branca com pesquisa + tabs */
+#h2 .search{max-width:380px}
+#h2 .tabs a.on{border-color:var(--azul-principal)}
+#h2 .hd{padding-right:16px}
+#h2 .cta.laranja{min-height:36px}
+
+/* 03 — duas linhas: topbar escura + barra principal */
+#h3 .hd3top{min-height:38px;padding:0 22px;background:var(--preto);color:rgba(255,255,255,.72);display:flex;align-items:center;gap:14px;font-size:.66rem;font-weight:500}
+#h3 .hd3top b{color:var(--branco);font-weight:600}
+#h3 .hd3top .sep{width:1px;height:12px;background:rgba(255,255,255,.22)}
+#h3 .hd3top .right{margin-left:auto;display:flex;gap:16px;align-items:center}
+#h3 .hd3top a{color:rgba(255,255,255,.72)}
+#h3 .hd3main{display:flex;align-items:center;gap:16px;padding:0 22px;min-height:60px;background:var(--branco);border-bottom:var(--borda-fina)}
+#h3 .hd3main .nav a.on{background:var(--azul-principal);color:var(--branco)}
+#h3 .hd3main .ava{background:var(--verde-claro);color:var(--cor-texto)}
+#h3 .hd3main .cta{background:var(--azul-principal);border-color:var(--azul-principal)}
+
+/* 04 — glass sobre gradiente */
+#h4 .hero4{background:linear-gradient(125deg,var(--azul-principal),var(--azul-vivo));padding:16px 22px 26px}
+#h4 .hd{min-height:58px;padding:0 16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:var(--raio-pill);backdrop-filter:blur(8px);color:var(--branco)}
+#h4 .logo{color:var(--branco)}
+#h4 .logo b{color:var(--verde-claro)}
+#h4 .logo .dot{background:var(--laranja-destaque)}
+#h4 .nav a{color:rgba(255,255,255,.82)}
+#h4 .nav a.on{background:rgba(255,255,255,.16);color:var(--branco)}
+#h4 .ico{background:transparent;border-color:rgba(255,255,255,.3);color:var(--branco)}
+#h4 .ico .bdg{border-color:var(--azul-vivo)}
+#h4 .usr{color:var(--branco)}
+#h4 .ava{background:var(--laranja-destaque)}
+#h4 .cta{background:var(--branco);border-color:var(--branco);color:var(--azul-principal)}
+#h4 .search{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:var(--branco)}
+#h4 .search input{color:var(--branco)}
+#h4 .search input::placeholder{color:rgba(255,255,255,.7)}
+#h4 .search svg{color:rgba(255,255,255,.8)}
+
+/* 05 — compacta com breadcrumb */
+#h5 .hd{min-height:52px;padding:0 20px;gap:12px;border-bottom:1px solid var(--cor-borda);box-shadow:0 1px 0 rgba(15,23,42,.03)}
+#h5 .logo{font-size:.98rem}
+#h5 .crumb{display:flex;align-items:center;gap:7px;font-size:.7rem;color:var(--cor-texto-secundario);font-weight:400;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#h5 .crumb b{color:var(--cor-texto);font-weight:600}
+#h5 .crumb i{font-style:normal;opacity:.45}
+#h5 .hint{font-size:.66rem;font-weight:400;color:var(--cor-texto-secundario);white-space:nowrap}
+#h5 .ico{width:34px;height:34px}
+#h5 .ico svg{width:15px;height:15px}
+#h5 .ava{width:30px;height:30px;font-size:.64rem}
+#h5 .usr{font-size:.72rem}
+#h5 .usr>span:not(.ava):not(.caret){line-height:1.15}
+#h5 .usr small{font-size:.58rem;font-weight:400;color:var(--cor-texto-secundario);display:block;line-height:1.1;margin-top:1px}
+
+/* 06 — escura */
+#h6 .hd{background:var(--preto);border-color:transparent;color:var(--branco)}
+#h6 .logo{color:var(--branco)}
+#h6 .logo b{color:var(--verde-claro)}
+#h6 .logo .dot{background:var(--laranja-destaque)}
+#h6 .nav a{color:rgba(255,255,255,.68)}
+#h6 .nav a.on{background:rgba(255,255,255,.08);color:var(--verde-claro)}
+#h6 .nav .n{background:var(--verde-claro);color:var(--preto)}
+#h6 .ico{background:transparent;border-color:rgba(255,255,255,.2);color:var(--branco)}
+#h6 .ico .bdg{border-color:var(--preto);background:var(--verde-claro);color:var(--preto)}
+#h6 .usr{color:var(--branco)}
+#h6 .usr .caret{opacity:.5}
+#h6 .ava{background:var(--verde-claro);color:var(--preto)}
+#h6 .cta{background:var(--laranja-destaque);border-color:var(--laranja-destaque)}
+
+/* 07 — pesquisa dominante */
+#h7 .hd{gap:14px;min-height:68px}
+#h7 .bigsearch{display:flex;align-items:center;gap:6px;flex:1;max-width:560px;margin:0 auto;border:var(--borda-fina);border-radius:var(--raio-pill);padding:4px 4px 4px 6px;background:var(--branco);box-shadow:var(--sombra)}
+#h7 .bs-seg{display:flex;background:var(--cor-fundo-alternativo);border-radius:var(--raio-pill);padding:2px;flex-shrink:0}
+#h7 .bs-seg span{font-size:.66rem;font-weight:600;padding:5px 10px;border-radius:var(--raio-pill);color:var(--cor-texto-secundario)}
+#h7 .bs-seg span.on{background:var(--branco);color:var(--cor-texto);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+#h7 .bigsearch input{border:none;outline:none;background:transparent;font:inherit;font-size:.76rem;flex:1;min-width:0;color:var(--cor-texto);padding:0 4px}
+#h7 .bigsearch .cta{min-height:30px;border-radius:var(--raio-pill);padding:0 14px;font-size:.7rem}
+#h7 .nav a.on{background:transparent;color:var(--cor-texto);font-weight:700}
+#h7 .usr .caret{display:none}
+
+/* 08 — minimalista sublinhado */
+#h8 .hd{min-height:68px;gap:26px;border-bottom:1px solid var(--cor-borda);box-shadow:none}
+#h8 .logo{font-size:1.02rem}
+#h8 .nav{gap:16px}
+#h8 .nav a{padding:7px 0;border-radius:0;border-bottom:2px solid transparent;font-size:.76rem;font-weight:500}
+#h8 .nav a.on{background:transparent;color:var(--cor-texto);font-weight:600;border-color:var(--laranja-destaque)}
+#h8 .nav .n{background:var(--cor-fundo-alternativo);color:var(--cor-texto-secundario)}
+#h8 .acts{gap:12px}
+#h8 .ico{border:none;background:transparent;width:32px;height:32px}
+#h8 .ava{width:30px;height:30px;font-size:.64rem}
+#h8 .usr{font-size:.74rem;font-weight:500}
+#h8 .usr .caret{display:none}
+
+/* 09 — segmentada + CTA */
+#h9 .hd{gap:12px;min-height:64px;border-bottom:none;box-shadow:0 1px 0 var(--cor-borda)}
+#h9 .hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--azul-principal),var(--verde-claro),var(--laranja-destaque))}
+#h9 .seg{display:flex;background:var(--cor-fundo-alternativo);border:var(--borda-fina);border-radius:var(--raio-pill);padding:3px;margin-left:2px}
+#h9 .seg a{padding:6px 12px;border-radius:var(--raio-pill);font-size:.72rem;font-weight:600;color:var(--cor-texto-secundario);white-space:nowrap}
+#h9 .seg a.on{background:var(--branco);color:var(--cor-texto);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+#h9 .seg a .n{font-size:.56rem;background:var(--laranja-destaque);color:var(--branco);border-radius:var(--raio-pill);padding:1px 5px;margin-left:4px}
+#h9 .cta.laranja{margin-left:auto}
+#h9 .acts{margin-left:0}
+#h9 .ava{background:var(--azul-principal)}
+#h9 .hint{font-size:.64rem;color:var(--cor-texto-secundario);font-weight:400;white-space:nowrap}
+
+/* 10 — mobile-first */
+#h10 .mock{max-width:390px}
+#h10 .hd{padding:0 14px;min-height:56px;gap:10px}
+#h10 .logo{font-size:1rem}
+#h10 .burger{width:34px;height:34px}
+#h10 .ico{width:34px;height:34px}
+#h10 .ico svg{width:16px;height:16px}
+#h10 .ava{width:30px;height:30px;font-size:.64rem}
+#h10 .usr .uname{display:none}
+#h10 .tabs{padding:0 14px;min-height:42px}
+#h10 .tabs a{font-size:.7rem;padding:9px 10px}
+#h10 .body{padding:16px 14px}
+#h10 .body h3{font-size:1rem}
+#h10 .bstats{grid-template-columns:repeat(2,1fr)}
+#h10 .brow .bpill{display:none}
+#h10 .brow .binfo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+
+@media(max-width:900px){
+  .hd{flex-wrap:wrap;padding:10px 16px;min-height:0}
+  .nav{order:4;width:100%}
+  .search{max-width:none}
+  #h7 .bigsearch{max-width:none;order:4;width:100%;margin:4px 0 0}
+  #h9 .seg{order:4;width:100%;overflow:auto;margin:2px 0 0}
+  #h9 .hint{display:none}
+  .bstats{grid-template-columns:repeat(2,1fr)}
+  #h8 .hd{gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="idx">
+  <b>Header do dashboard · 10 mockups</b>
+  <div class="navpills" id="pills">
+    <a href="#h1" class="on">01</a><a href="#h2">02</a><a href="#h3">03</a><a href="#h4">04</a><a href="#h5">05</a>
+    <a href="#h6">06</a><a href="#h7">07</a><a href="#h8">08</a><a href="#h9">09</a><a href="#h10">10</a>
+  </div>
+</div>
+
+<!-- ======================== 01 · clássica azul ======================== -->
+<section class="var" id="h1">
+  <div class="varhero"><h2>01 · Clássica azul</h2><p>Barra sólida da marca, navegação horizontal com estado ativo e CTA em laranja.</p></div>
+  <div class="mock">
+    <header class="hd">
+      <a class="logo" href="#h1">casas<b>.ao</b><span class="dot"></span></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="on" href="#h1">Hoje</a>
+        <a href="#h1">Anúncios</a>
+        <a href="#h1">Conversas<span class="n">3</span></a>
+        <a href="#h1">Visitas</a>
+        <a href="#h1">Plano</a>
+        <a href="#h1">Conta</a>
+      </nav>
+      <div class="acts">
+        <button class="ico" type="button" aria-label="Notificações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bdg">2</span>
+        </button>
+        <span class="usr"><span class="ava">AS</span>Ana E. Simão<span class="caret">▾</span></span>
+        <a class="cta laranja" href="#h1">+ Anunciar</a>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 02 · branca + pesquisa + tabs ======================== -->
+<section class="var" id="h2">
+  <div class="varhero"><h2>02 · Branca com pesquisa</h2><p>Fundo branco, pesquisa central e segunda linha de tabs — referência de marketplace.</p></div>
+  <div class="mock">
+    <header>
+      <div class="hd">
+        <a class="logo" href="#h2">casas<b>.ao</b><span class="dot"></span></a>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="Pesquisar anúncios, zonas, referências…" aria-label="Pesquisar no painel">
+          <span class="kbd">⌘K</span>
+        </label>
+        <div class="acts">
+          <button class="ico" type="button" aria-label="Notificações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="bdg">3</span>
+          </button>
+          <span class="usr"><span class="ava">AS</span>Ana E. Simão<span class="caret">▾</span></span>
+          <a class="cta laranja" href="#h2">+ Anunciar</a>
+        </div>
+      </div>
+      <div class="tabs">
+        <a class="on" href="#h2">Hoje</a>
+        <a href="#h2">Os meus anúncios</a>
+        <a href="#h2">Conversas<span class="n">3</span></a>
+        <a href="#h2">Visitas</a>
+        <a href="#h2">Plano</a>
+        <a href="#h2">Conta</a>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 03 · duas linhas ======================== -->
+<section class="var" id="h3">
+  <div class="varhero"><h2>03 · Duas linhas</h2><p>Topbar escura fina com contexto da conta + barra principal branca com marca, nav e CTA.</p></div>
+  <div class="mock">
+    <header>
+      <div class="hd3top">
+        <b>Painel do anunciante</b>
+        <span class="sep"></span>
+        <span>Plano Particular · 4 anúncios ativos</span>
+        <div class="right"><a href="#h3">Ajuda</a><a href="#h3">Sair</a></div>
+      </div>
+      <div class="hd3main">
+        <a class="logo" href="#h3">casas<b>.ao</b><span class="dot"></span></a>
+        <nav class="nav" aria-label="Navegação do painel">
+          <a class="on" href="#h3">Hoje</a>
+          <a href="#h3">Anúncios</a>
+          <a href="#h3">Conversas<span class="n">3</span></a>
+          <a href="#h3">Visitas</a>
+          <a href="#h3">Plano</a>
+          <a href="#h3">Conta</a>
+        </nav>
+        <div class="acts">
+          <button class="ico" type="button" aria-label="Notificações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="bdg">2</span>
+          </button>
+          <span class="usr"><span class="ava">AS</span>Ana E. Simão<span class="caret">▾</span></span>
+          <a class="cta" href="#h3">+ Anunciar</a>
+        </div>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 04 · glass ======================== -->
+<section class="var" id="h4">
+  <div class="varhero"><h2>04 · Glass sobre gradiente</h2><p>Header translúcido em pílula sobre um fundo azul — moderno, mas exige cuidado com contraste.</p></div>
+  <div class="mock">
+    <div class="hero4">
+      <header class="hd">
+        <a class="logo" href="#h4">casas<b>.ao</b><span class="dot"></span></a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a class="on" href="#h4">Hoje</a>
+          <a href="#h4">Anúncios</a>
+          <a href="#h4">Conversas<span class="n">3</span></a>
+          <a href="#h4">Visitas</a>
+          <a href="#h4">Plano</a>
+          <a href="#h4">Conta</a>
+        </nav>
+        <div class="acts">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" placeholder="Pesquisar…" aria-label="Pesquisar no painel">
+          </label>
+          <button class="ico" type="button" aria-label="Notificações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="bdg">2</span>
+          </button>
+          <span class="usr"><span class="ava">AS</span>Ana E. Simão</span>
+          <a class="cta" href="#h4">+ Anunciar</a>
+        </div>
+      </header>
+    </div>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 05 · compacta com breadcrumb ======================== -->
+<section class="var" id="h5">
+  <div class="varhero"><h2>05 · Compacta com breadcrumb</h2><p>Altura reduzida, marca pequena, caminho de navegação e ações discretas — ecrãs operacionais.</p></div>
+  <div class="mock">
+    <header class="hd">
+      <a class="logo" href="#h5">casas<b>.ao</b><span class="dot"></span></a>
+      <span class="crumb">Painel <i>/</i> <b>Hoje</b></span>
+      <div class="acts">
+        <span class="hint">Atualizado às 10:12</span>
+        <button class="ico" type="button" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="ico" type="button" aria-label="Notificações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bdg">2</span>
+        </button>
+        <span class="usr"><span class="ava">AS</span><span>Ana E. Simão<small>Anunciante</small></span><span class="caret">▾</span></span>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 06 · escura ======================== -->
+<section class="var" id="h6">
+  <div class="varhero"><h2>06 · Escura</h2><p>Preto com acentos verde e laranja — contraste alto e ar de ferramenta profissional.</p></div>
+  <div class="mock">
+    <header class="hd">
+      <a class="logo" href="#h6">casas<b>.ao</b><span class="dot"></span></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="on" href="#h6">Hoje</a>
+        <a href="#h6">Anúncios</a>
+        <a href="#h6">Conversas<span class="n">3</span></a>
+        <a href="#h6">Visitas</a>
+        <a href="#h6">Plano</a>
+        <a href="#h6">Conta</a>
+      </nav>
+      <div class="acts">
+        <button class="ico" type="button" aria-label="Notificações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bdg">2</span>
+        </button>
+        <span class="usr"><span class="ava">AS</span>Ana E. Simão<span class="caret">▾</span></span>
+        <a class="cta" href="#h6">+ Anunciar</a>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 07 · pesquisa dominante ======================== -->
+<section class="var" id="h7">
+  <div class="varhero"><h2>07 · Pesquisa dominante</h2><p>A busca ocupa o centro com segmento Comprar/Arrendar — header de ferramenta de procura.</p></div>
+  <div class="mock">
+    <header class="hd">
+      <a class="logo" href="#h7">casas<b>.ao</b><span class="dot"></span></a>
+      <form class="bigsearch" role="search" onsubmit="return false">
+        <div class="bs-seg" role="group" aria-label="Tipo de operação">
+          <span class="on">Comprar</span>
+          <span>Arrendar</span>
+        </div>
+        <input type="search" placeholder="Zona, tipologia, referência…" aria-label="Pesquisar imóveis">
+        <button class="cta" type="submit">Pesquisar</button>
+      </form>
+      <div class="acts">
+        <button class="ico" type="button" aria-label="Notificações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bdg">2</span>
+        </button>
+        <span class="usr"><span class="ava">AS</span>Ana E. Simão</span>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 08 · minimalista ======================== -->
+<section class="var" id="h8">
+  <div class="varhero"><h2>08 · Minimalista</h2><p>Sem CTA nem caixas: nav sublinhada, ícones sem moldura e avatar compacto.</p></div>
+  <div class="mock">
+    <header class="hd">
+      <a class="logo" href="#h8">casas<b>.ao</b><span class="dot"></span></a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="on" href="#h8">Hoje</a>
+        <a href="#h8">Anúncios</a>
+        <a href="#h8">Conversas<span class="n">3</span></a>
+        <a href="#h8">Visitas</a>
+        <a href="#h8">Plano</a>
+        <a href="#h8">Conta</a>
+      </nav>
+      <div class="acts">
+        <button class="ico" type="button" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="ico" type="button" aria-label="Notificações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bdg">2</span>
+        </button>
+        <span class="usr"><span class="ava">AS</span>Ana E. Simão<span class="caret">▾</span></span>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 09 · segmentada + CTA ======================== -->
+<section class="var" id="h9">
+  <div class="varhero"><h2>09 · Segmentada com CTA</h2><p>Hambúrguer, nav em segmento de pílulas e CTA laranja em destaque, com linha de marca no fundo.</p></div>
+  <div class="mock">
+    <header class="hd">
+      <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="logo" href="#h9">casas<b>.ao</b><span class="dot"></span></a>
+      <nav class="seg" aria-label="Navegação segmentada">
+        <a class="on" href="#h9">Hoje</a>
+        <a href="#h9">Anúncios</a>
+        <a href="#h9">Conversas<span class="n">3</span></a>
+        <a href="#h9">Visitas</a>
+      </nav>
+      <span class="hint">Plano Particular</span>
+      <a class="cta laranja" href="#h9">+ Anunciar</a>
+      <div class="acts">
+        <button class="ico" type="button" aria-label="Notificações">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bdg">2</span>
+        </button>
+        <span class="usr"><span class="ava">AS</span>Ana E. Simão<span class="caret">▾</span></span>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, ana@email.ao</span><h3>Hoje no teu negócio</h3></div>
+        <span class="body-pill">Plano Particular</span>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos recebidos</span></div>
+        <div class="bstat"><strong>487</strong><span>visitas (7 dias)</span></div>
+        <div class="bstat"><strong>2</strong><span>por responder</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div><span class="bpill ok">Publicado</span></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div><span class="bpill rev">Em revisão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 10 · mobile-first ======================== -->
+<section class="var" id="h10">
+  <div class="varhero"><h2>10 · Mobile-first</h2><p>Frame 390px: menu, marca, notificações e avatar numa linha; tabs com scroll por baixo.</p></div>
+  <div class="mock">
+    <header>
+      <div class="hd">
+        <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="logo" href="#h10">casas<b>.ao</b><span class="dot"></span></a>
+        <div class="acts">
+          <button class="ico" type="button" aria-label="Notificações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="bdg">2</span>
+          </button>
+          <span class="usr"><span class="ava">AS</span><span class="uname">Ana</span></span>
+        </div>
+      </div>
+      <div class="tabs">
+        <a class="on" href="#h10">Hoje</a>
+        <a href="#h10">Anúncios</a>
+        <a href="#h10">Conversas<span class="n">3</span></a>
+        <a href="#h10">Visitas</a>
+        <a href="#h10">Conta</a>
+      </div>
+    </header>
+    <div class="body">
+      <div class="body-top">
+        <div><span class="body-ola">Bem-vindo, Ana</span><h3>Hoje no teu negócio</h3></div>
+      </div>
+      <div class="bstats">
+        <div class="bstat"><strong>4</strong><span>anúncios ativos</span></div>
+        <div class="bstat"><strong>12</strong><span>contactos</span></div>
+      </div>
+      <div class="brows">
+        <div class="brow"><span class="bchip">A</span><div class="binfo"><strong>T3 Miramar</strong><span>85 000 000 Kz</span></div></div>
+        <div class="brow"><span class="bchip">V</span><div class="binfo"><strong>V5 Samba</strong><span>210 000 000 Kz</span></div></div>
+        <div class="brow"><span class="bchip">T</span><div class="binfo"><strong>Terreno Talatona</strong><span>em revisão</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="floatbar">
+  <button id="prevbtn" aria-label="Variação anterior">← Anterior</button>
+  <span id="cnt">1 / 10</span>
+  <button id="nextbtn" aria-label="Próxima variação">Próxima →</button>
+</div>
+
+<script>
+(function () {
+  var vars = [].slice.call(document.querySelectorAll("section.var"));
+  var i = 0;
+  var pills = [].slice.call(document.querySelectorAll("#pills a"));
+
+  function number() {
+    document.getElementById("cnt").textContent = (i + 1) + " / " + vars.length;
+    pills.forEach(function (a, k) {
+      a.classList.toggle("on", k === i);
+      if (k === i) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function go(k) {
+    i = Math.max(0, Math.min(vars.length - 1, k));
+    window.scrollTo({ top: vars[i].offsetTop - 60, behavior: "smooth" });
+    number();
+  }
+
+  document.getElementById("nextbtn").addEventListener("click", function () { go(i + 1); });
+  document.getElementById("prevbtn").addEventListener("click", function () { go(i - 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+    if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+  });
+  pills.forEach(function (a, k) {
+    a.addEventListener("click", function () { go(k); });
+  });
+
+  document.querySelectorAll(".burger").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var aberto = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!aberto));
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) {
+          var k = vars.indexOf(en.target);
+          if (k > -1) { i = k; number(); }
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    vars.forEach(function (s) { obs.observe(s); });
+  }
+  number();
+})();
+</script>
+</body>
+</html>

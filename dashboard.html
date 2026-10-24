@@ -1,0 +1,803 @@
+﻿<!DOCTYPE html>
+<!-- Mockups do dashboard casas.ao — 10 variações completas (tokens v1.1, P5: hex só em tokens.css) -->
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — mockups casas.ao</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fonte-base);background:var(--cor-fundo-alternativo);color:var(--cor-texto)}
+a{color:var(--cor-ligacao);text-decoration:none}
+b{font-weight:600}
+
+/* ---- scaffolding dos mockups ---- */
+.idx{background:var(--branco);border-bottom:var(--borda-fina);padding:14px 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.idx b{font-size:.9rem;margin-right:8px}
+.navpills{display:flex;gap:6px;flex-wrap:wrap}
+.navpills a{font-size:.75rem;font-weight:600;padding:6px 10px;border-radius:var(--raio-pill);color:var(--cor-texto-secundario)}
+.navpills a.on{background:var(--azul-principal);color:var(--branco)}
+.var{min-height:100vh;padding-bottom:120px}
+.varhero{max-width:1100px;margin:0 auto;padding:40px 24px 10px}
+.varhero h2{font-size:.8rem;color:var(--cor-texto-secundario);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.varhero p{font-weight:300;color:var(--cor-texto-secundario);font-size:.9rem}
+.floatbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--preto);color:var(--branco);display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--raio-pill);box-shadow:var(--sombra-lg);z-index:60}
+.floatbar button{border:none;background:var(--branco);color:var(--preto);font-family:var(--fonte-base);font-weight:700;font-size:.85rem;padding:9px 16px;border-radius:var(--raio-pill);cursor:pointer}
+.floatbar #cnt{font-size:.85rem;font-weight:600;letter-spacing:.5px}
+
+/* ---- módulos base do dashboard (mock) ---- */
+.dm{display:grid;grid-template-columns:230px 1fr;min-height:78vh;max-width:1240px;margin:24px auto 0;background:var(--branco);border:var(--borda-fina);border-radius:var(--raio-l);overflow:hidden}
+.dm-top{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:var(--borda-fina);background:var(--branco)}
+.dm-logo{font-weight:800;font-size:1.1rem;letter-spacing:-.3px;display:inline-flex;align-items:baseline;color:var(--cor-texto)}
+.dm-logo b{color:var(--laranja-destaque)}
+.dm-logo .dot{width:6px;height:6px;border-radius:50%;background:var(--verde-claro);margin-left:3px;align-self:center}
+.dm-sino{position:relative;width:36px;height:36px;border:var(--borda-fina);border-radius:50%;background:var(--branco);display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer}
+.dm-sino i{position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;border-radius:var(--raio-pill);background:var(--laranja-destaque);color:var(--branco);font-style:normal;font-size:.62rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 3px}
+.dm-sair{margin-left:auto;border:var(--borda-fina);background:var(--branco);border-radius:var(--raio-m);padding:8px 14px;font:inherit;font-weight:600;font-size:.78rem;cursor:pointer;color:var(--cor-texto)}
+.dm-user{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600}
+.dm-avatar{width:32px;height:32px;border-radius:50%;background:var(--azul-principal);color:var(--branco);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700}
+.dm-side{border-right:var(--borda-fina);padding:18px 12px;display:flex;flex-direction:column;gap:4px;background:var(--cor-fundo);}
+.dm-side .lbl{font-size:.62rem;letter-spacing:.6px;text-transform:uppercase;color:var(--cor-texto-secundario);font-weight:600;padding:10px 10px 4px}
+.dm-side a{display:flex;gap:10px;align-items:center;font-size:.82rem;font-weight:500;padding:9px 12px;border-radius:var(--raio-m);color:var(--cor-texto-secundario)}
+.dm-side a.on{background:var(--azul-principal);color:var(--branco);font-weight:600}
+.dm-side a.n{position:relative}
+.dm-side a.n::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--laranja-destaque);margin-left:auto}
+.dm-main{padding:24px;min-width:0}
+.dm-hola{font-size:.78rem;color:var(--cor-texto-secundario);font-weight:300}
+.dm-h1{font-size:1.35rem;font-weight:700;letter-spacing:-.3px;margin:3px 0 4px}
+.dm-sub{font-size:.8rem;color:var(--cor-texto-secundario);font-weight:300}
+.dm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 22px}
+.dm-stat{border:var(--borda-fina);border-radius:var(--raio-l);padding:16px 18px;background:var(--branco)}
+.dm-stat strong{font-size:1.35rem;display:block;letter-spacing:-.3px}
+.dm-stat span{font-size:.72rem;color:var(--cor-texto-secundario);font-weight:300}
+.dm-pill{display:inline-flex;align-items:center;font-size:.66rem;font-weight:600;border-radius:var(--raio-pill);padding:3px 9px;background:var(--cor-fundo-alternativo);color:var(--cor-texto-secundario)}
+.dm-pill.ok{background:var(--verde-claro);color:var(--cor-texto)}
+.dm-pill.rev{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+.dm-pill.alert{background:var(--laranja-destaque);color:var(--branco)}
+.dm-h2{font-size:.95rem;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.dm-h2 .lblmini{font-size:.62rem;font-weight:600;color:var(--cor-texto-secundario);background:var(--cor-fundo-alternativo);border-radius:var(--raio-pill);padding:3px 9px}
+.dm-row{display:flex;align-items:center;gap:12px;border:var(--borda-fina);border-radius:var(--raio-m);padding:12px 14px;background:var(--branco);margin-bottom:8px;flex-wrap:wrap}
+.dm-chip{width:38px;height:38px;border-radius:var(--raio-m);background:var(--azul-principal);color:var(--branco);font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.dm-chip.alt{background:var(--verde-claro);color:var(--cor-texto)}
+.dm-info{min-width:0;flex:1}
+.dm-info strong{font-size:.85rem;display:block}
+.dm-info span{font-size:.72rem;color:var(--cor-texto-secundario);font-weight:300}
+.dm-dir{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dm-preco{font-weight:700;font-size:.85rem}
+.dm-acoes{display:flex;gap:2px;flex-wrap:wrap}
+.dm-mini{border:none;background:none;font:inherit;font-size:.72rem;font-weight:600;color:var(--cor-ligacao);text-decoration:underline;cursor:pointer}
+.dm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:var(--borda-fina);background:var(--branco);color:var(--cor-texto);border-radius:var(--raio-m);padding:10px 18px;min-height:42px;font:inherit;font-weight:600;font-size:.82rem;cursor:pointer}
+.dm-btn.prim{background:var(--azul-principal);color:var(--branco);border-color:var(--azul-principal)}
+.dm-msgs{display:flex;flex-direction:column;gap:8px}
+.dm-msg{max-width:70%;border:var(--borda-fina);background:var(--branco);border-radius:var(--raio-m);padding:9px 12px;font-size:.8rem}
+.dm-msg.meu{margin-left:auto;background:var(--azul-principal);color:var(--branco);border-color:var(--azul-principal)}
+.dm-msg small{display:block;font-size:.62rem;opacity:.7;margin-bottom:3px}
+.dm-envia{display:flex;gap:8px;margin-top:10px}
+.dm-envia input{flex:1;border:var(--borda-fina);border-radius:var(--raio-m);padding:10px 12px;font:inherit;font-size:.8rem;min-height:40px}
+.dm-col2{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}
+.dm-card{border:var(--borda-fina);border-radius:var(--raio-l);padding:18px;background:var(--branco)}
+.dm-plano{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.dm-plano .p{border:var(--borda-fina);border-radius:var(--raio-l);padding:16px;background:var(--branco);display:flex;flex-direction:column;gap:8px}
+.dm-plano .p b{font-size:.9rem}
+.dm-plano .p em{font-style:normal;font-weight:700;color:var(--azul-principal);font-size:1.05rem}
+.dm-plano .p span{font-size:.7rem;color:var(--cor-texto-secundario);font-weight:300}
+.dm-tabbed{display:flex;gap:6px;border-bottom:var(--borda-fina);padding:0 22px;background:var(--branco);overflow:auto}
+.dm-tabbed button{border:none;background:none;padding:10px 14px;font:inherit;font-size:.78rem;font-weight:600;color:var(--cor-texto-secundario);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.dm-tabbed button.on{color:var(--cor-texto);border-color:var(--laranja-destaque)}
+.dm-foot{padding:12px 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-top:var(--borda-fina)}
+
+/* v1 clássica (base) */
+#v1 .dm-stat strong{color:var(--azul-principal)}
+
+/* v2 topbar escura + tabs */
+#v2 .dm-top{background:var(--azul-principal);border-color:transparent}
+#v2 .dm-top .dm-logo,#v2 .dm-top .dm-logo b{color:var(--branco)}
+#v2 .dm-logo b{color:var(--verde-claro)}
+#v2 .dm-sino{background:transparent;border-color:rgba(255,255,255,.3);color:var(--branco)}
+#v2 .dm-sair{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.3)}
+#v2 .dm-user{color:var(--branco)}
+#v2 .dm-avatar{background:var(--laranja-destaque)}
+#v2 .dm{display:block}
+#v2 .dm-stats{grid-template-columns:repeat(4,1fr)}
+#v2 .dm-stat{background:var(--cor-fundo)}
+#v2 .dm-stat strong{color:var(--azul-vivo)}
+
+/* v3 duas colunas */
+#v3 .dm{grid-template-columns:230px 1.55fr .95fr}
+#v3 .dm-duty{border-left:var(--borda-fina);padding:20px;background:var(--cor-fundo);display:flex;flex-direction:column;gap:12px}
+#v3 .dm-duty .dm-msg{max-width:none}
+#v3 .dm-stats{grid-template-columns:repeat(3,1fr)}
+#v3 .dm-main{min-width:0}
+
+/* v4 escuro */
+#v4 .dm{background:var(--preto);border-color:var(--preto);color:var(--branco)}
+#v4 .dm-top,#v4 .dm-side,#v4 .dm-stat,#v4 .dm-row,#v4 .dm-card,#v4 .dm-plano .p{background:var(--azul-principal);border-color:transparent}
+#v4 .dm-side{background:var(--preto)}
+#v4 .dm-side a{color:var(--verde-claro)}
+#v4 .dm-side a.on{background:var(--azul-vivo);color:var(--branco)}
+#v4 .dm-stat span,#v4 .dm-info span,#v4 .dm-sub,#v4 .dm-hola{color:rgba(255,255,255,.65)}
+#v4 .dm-stat strong{color:var(--verde-claro)}
+#v4 .dm-pill{background:rgba(255,255,255,.12);color:var(--branco)}
+#v4 .dm-pill.ok{background:var(--verde-sucesso);color:var(--branco)}
+#v4 .dm-pill.alert{background:var(--laranja-destaque);color:var(--branco)}
+#v4 .dm-btn{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.3)}
+#v4 .dm-btn.prim{background:var(--laranja-destaque);border-color:var(--laranja-destaque)}
+#v4 .dm-msg{background:rgba(255,255,255,.06);border-color:transparent;color:var(--branco)}
+#v4 .dm-msg.meu{background:var(--azul-vivo)}
+#v4 .dm-envia input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:var(--branco)}
+#v4 .dm-chip{background:var(--azul-vivo)}
+#v4 .dm-chip.alt{background:var(--verde-sucesso);color:var(--branco)}
+#v4 .dm-sino{background:transparent;border-color:rgba(255,255,255,.25)}
+#v4 .dm-sair{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.25)}
+#v4 .dm-mini{color:var(--verde-claro)}
+#v4 .dm-plano .p{color:var(--branco)}
+#v4 .dm-plano .p em{color:var(--verde-claro)}
+#v4 .dm-plano .p span{color:rgba(255,255,255,.65)}
+#v4 .dm-row{margin-bottom:8px}
+
+/* v5 comprador */
+#v5 .dm-side a.dv{background:var(--azul-vivo);color:var(--branco)}
+#v5 .fav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#v5 .fav{border:var(--borda-fina);border-radius:var(--raio-m);overflow:hidden;background:var(--branco)}
+#v5 .fav .ph{height:110px;background:var(--cor-fundo-alternativo);display:flex;align-items:center;justify-content:center;color:var(--cor-texto-secundario);font-size:.68rem;position:relative}
+#v5 .fav .ph b{position:absolute;top:8px;left:8px;font-size:.62rem;background:var(--branco);border-radius:var(--raio-pill);padding:3px 8px}
+#v5 .fav .cta{padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+#v5 .fav .cta strong{font-size:.8rem}
+#v5 .fav .cta span{font-size:.68rem;color:var(--cor-texto-secundario);font-weight:300}
+#v5 .dm-stats strong{color:var(--verde-sucesso)}
+
+/* v6 pro tabela */
+#v6 .dm-side .lbl{color:var(--laranja-destaque)}
+#v6 table{width:100%;border-collapse:collapse;font-size:.78rem}
+#v6 th{text-align:left;font-size:.64rem;text-transform:uppercase;letter-spacing:.5px;color:var(--cor-texto-secundario);border-bottom:2px solid var(--cor-borda);padding:8px 10px}
+#v6 td{border-bottom:var(--borda-fina);padding:9px 10px}
+#v6 td.n{font-weight:700}
+#v6 .bar{height:6px;background:var(--cor-fundo-alternativo);border-radius:var(--raio-pill);overflow:hidden;min-width:80px}
+#v6 .bar i{display:block;height:100%;background:var(--azul-vivo);border-radius:var(--raio-pill)}
+#v6 .bar i.laranja{background:var(--laranja-destaque)}
+
+/* v7 minimalista */
+#v7 .dm{border:none;box-shadow:var(--sombra)}
+#v7 .dm-side{background:var(--branco)}
+#v7 .dm-side a{color:var(--cor-texto-secundario);font-weight:300}
+#v7 .dm-side a.on{background:transparent;color:var(--cor-texto);font-weight:600;position:relative}
+#v7 .dm-side a.on::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--laranja-destaque)}
+#v7 .dm-stat,#v7 .dm-row,#v7 .dm-card{border:none;border-bottom:var(--borda-fina);border-radius:0;padding:14px 4px}
+#v7 .dm-stats{gap:0;border-bottom:var(--borda-fina)}
+#v7 .dm-stat{border:none}
+#v7 .dm-h2{border-top:var(--borda-fina);padding-top:18px}
+#v7 .dm-h1{font-weight:600;letter-spacing:-.5px}
+
+/* v8 cards coloridos */
+#v8 .dm-stats .dm-stat:nth-child(1){background:var(--azul-principal);color:var(--branco)}
+#v8 .dm-stats .dm-stat:nth-child(1) span{color:rgba(255,255,255,.7)}
+#v8 .dm-stats .dm-stat:nth-child(2){background:var(--verde-claro);color:var(--cor-texto)}
+#v8 .dm-stats .dm-stat:nth-child(2) span{color:var(--cor-texto);opacity:.7}
+#v8 .dm-stats .dm-stat:nth-child(3){background:var(--cor-patrocinado-fundo);color:var(--cor-patrocinado-texto)}
+#v8 .dm-stats .dm-stat:nth-child(3) span{color:var(--cor-patrocinado-texto);opacity:.7}
+#v8 .dm-chip{border-radius:50%}
+#v8 .dm-h2 b::before{content:"— ";color:var(--laranja-destaque)}
+
+/* v9 inbox integrado */
+#v9 .dm-col2{grid-template-columns:1fr 1fr}
+#v9 .dm-msg{max-width:80%}
+#v9 .dm-chip{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+
+/* v11 gestor: topbar escura + tabs + inbox/alertas harmonizados */
+#v11 .dm{display:block}
+#v11 .dm-top{background:var(--azul-principal);border-color:transparent}
+#v11 .dm-top .dm-logo{color:var(--branco)}
+#v11 .dm-top .dm-logo b{color:var(--verde-claro)}
+#v11 .dm-sino{background:transparent;border-color:rgba(255,255,255,.3);color:var(--branco)}
+#v11 .dm-sair{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.3)}
+#v11 .dm-user{color:var(--branco)}
+#v11 .dm-avatar{background:var(--laranja-destaque)}
+#v11 .dm-tabbed{padding:0 18px}
+#v11 .dm-main{padding-top:18px}
+#v11 .dm-stats{grid-template-columns:repeat(4,1fr)}
+#v11 .dm-stat{background:var(--cor-fundo)}
+#v11 .dm-stat strong{color:var(--azul-vivo)}
+#v11 .dm-col2{grid-template-columns:1fr 1fr}
+#v11 .dm-msg{max-width:85%}
+#v11 .dm-chip{background:var(--cor-selo-verificado-fundo);color:var(--cor-selo-verificado-texto)}
+#v11 .dm-pill.alert{background:var(--laranja-destaque);color:var(--branco)}
+#v11 .alerta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#v11 .alerta .sw{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:600;color:var(--verde-sucesso);flex-shrink:0}
+#v11 .alerta .sw i{font-style:normal;width:26px;height:15px;border-radius:var(--raio-pill);background:var(--verde-sucesso);display:inline-block;position:relative}
+#v11 .alerta .sw i::after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:var(--branco)}
+#v11 .rec{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#v11 .rec .dm-chip{background:var(--azul-vivo);color:var(--branco);border-radius:50%}
+
+/* v10 mobile frame */
+#v10 .dm{display:block;max-width:390px;border-radius:var(--raio-l)}
+#v10 .dm-side{flex-direction:row;overflow:auto;border-right:none;border-bottom:var(--borda-fina);padding:10px}
+#v10 .dm-side .lbl{display:none}
+#v10 .dm-side a{padding:8px 12px;white-space:nowrap}
+#v10 .dm-top{padding:12px 16px}
+#v10 .dm-main{padding:18px 16px 24px}
+#v10 .dm-stats{grid-template-columns:repeat(2,1fr)}
+#v10 .dm-stats .dm-stat:last-child{grid-column:span 2;}
+#v10 .dm.envia,.dm-envia{flex-wrap:wrap}
+#v10 .dm-plano{grid-template-columns:1fr}
+
+@media(max-width:1100px){
+  .dm{grid-template-columns:1fr}
+  .dm-side{flex-direction:row;overflow:auto;border-right:none;border-bottom:var(--borda-fina)}
+  .dm-side .lbl{display:none}
+  .dm-col2,#v3 .dm{grid-template-columns:1fr}
+  .dm-duty{border-left:none}
+  .dm-stats{grid-template-columns:repeat(2,1fr)}
+  .dm-plano{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="idx">
+  <b>Dashboard · 11 mockups</b>
+  <div class="navpills" id="pills">
+    <a href="#v1" class="on">01</a><a href="#v2">02</a><a href="#v3">03</a><a href="#v4">04</a><a href="#v5">05</a>
+    <a href="#v6">06</a><a href="#v7">07</a><a href="#v8">08</a><a href="#v9">09</a><a href="#v10">10</a><a href="#v11">11</a>
+  </div>
+</div>
+
+<!-- ======================== 01 · clássica (sidebar + stats + lista) ======================== -->
+<section class="var" id="v1">
+  <div class="varhero"><h2>01 · Clássica</h2><p>Base do app atual: sidebar esquerda, stats azuis, lista de anúncios com estado e mensagens.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Painel</span>
+      <a class="on" href="#v1">Resumo</a><a href="#v1">Os meus anúncios</a><a class="n" href="#v1">Mensagens</a><a href="#v1">Visitas</a><a href="#v1">Plano</a>
+      <span class="lbl">Portal</span>
+      <a href="#v1">Ver imóveis</a><a href="#v1">Planos</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <span class="dm-hola">Bem-vindo, ana@email.ao · plano Particular</span>
+        <h1 class="dm-h1">O teu painel casas.ao</h1>
+        <span class="dm-sub">Gera anúncios, responde a compradores e acompanha visitas.</span>
+        <div class="dm-stats">
+          <div class="dm-stat"><strong>4</strong><span>anúncios publicados</span></div>
+          <div class="dm-stat"><strong>1</strong><span>em revisão pela equipa</span></div>
+          <div class="dm-stat"><strong>487</strong><span>visitas nos teus imóveis</span></div>
+        </div>
+        <div class="dm-btn prim" style="width:max-content;margin-bottom:20px">Anunciar novo imóvel</div>
+        <h2 class="dm-h2">Os meus anúncios</h2>
+        <div class="dm-row">
+          <span class="dm-chip">A</span>
+          <div class="dm-info"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 3 quartos · 210 m²</span></div>
+          <div class="dm-dir"><span class="dm-preco">85 000 000 Kz</span><span class="dm-pill ok">Publicado</span><span class="dm-pill">★ Destacado</span></div>
+        </div>
+        <div class="dm-row">
+          <span class="dm-chip">V</span>
+          <div class="dm-info"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 5 quartos · 430 m²</span></div>
+          <div class="dm-dir"><span class="dm-preco">210 000 000 Kz</span><span class="dm-pill ok">Publicado</span></div>
+        </div>
+        <div class="dm-row">
+          <span class="dm-chip">T</span>
+          <div class="dm-info"><strong>Terreno murado Talatona</strong><span>Luanda · Talatona · venda · 800 m²</span></div>
+          <div class="dm-dir"><span class="dm-preco">95 000 000 Kz</span><span class="dm-pill rev">Pendente de revisão</span></div>
+        </div>
+        <h2 class="dm-h2">Mensagens <span class="lblmini">2 novas</span></h2>
+        <div class="dm-msgs">
+          <div class="dm-msg"><small>João M. · Apartamento T3 Miramar</small>Bom dia, o condomínio inclui estacionamento?</div>
+          <div class="dm-msg meu"><small>Você</small>Inclui 2 lugares cobertos e 1 para visitas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 02 · topbar escura + tabs horizontais ======================== -->
+<section class="var" id="v2">
+  <div class="varhero"><h2>02 · Topbar escura + tabs</h2><p>Navegação horizontal, marca em fundo azul, 4 stats — típica de SaaS pro.</p></div>
+  <div class="dm">
+    <div class="dm-top">
+      <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+      <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+      <span class="dm-sino">•<i>3</i></span>
+      <button class="dm-sair">Sair</button>
+    </div>
+    <div class="dm-tabbed">
+      <button class="on">Resumo</button><button>Os meus anúncios</button><button>Mensagens · 2</button><button>Visitas</button><button>Plano</button><button>Conta</button>
+    </div>
+    <div class="dm-main">
+      <div class="dm-col2">
+        <div>
+          <span class="dm-hola">Bem-vindo, ana@email.ao · plano Particular</span>
+          <h1 class="dm-h1">Hoje no teu negócio</h1>
+          <div class="dm-stats">
+            <div class="dm-stat"><strong>4</strong><span>ativos</span></div>
+            <div class="dm-stat"><strong>1</strong><span>em revisão</span></div>
+            <div class="dm-stat"><strong>487</strong><span>visitas (7 dias)</span></div>
+            <div class="dm-stat"><strong>12</strong><span>contactos</span></div>
+          </div>
+          <h2 class="dm-h2">Desempenho rápido</h2>
+          <div class="dm-row"><div class="dm-info"><strong>Apartamento T3 Miramar</strong><span>Kz/m² 405 · pos. 3 na procura</span></div><span class="dm-pill ok">↑ 12%</span></div>
+          <div class="dm-row"><div class="dm-info"><strong>Vivenda V5 Samba</strong><span>Kz/m² 488 · pos. 7</span></div><span class="dm-pill">→ estável</span></div>
+          <div class="dm-row"><div class="dm-info"><strong>Terreno Talatona</strong><span>em revisão — sem dados</span></div><span class="dm-pill rev">breve</span></div>
+        </div>
+        <div class="dm-card">
+          <h2 class="dm-h2" style="margin-top:0">Inbox</h2>
+          <div class="dm-msgs">
+            <div class="dm-msg"><small>João M. · T3 Miramar</small>O condomínio inclui estacionamento?</div>
+            <div class="dm-msg meu"><small>Você</small>Inclui 2 lugares cobertos.</div>
+            <div class="dm-msg"><small>Marta R. · Vivenda Samba</small>Pode enviar plantas?</div>
+          </div>
+          <div class="dm-envia"><input aria-label="Responder" placeholder="Escreve a resposta…"><button class="dm-btn prim">Enviar</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 03 · três colunas (feed + deveres) ======================== -->
+<section class="var" id="v3">
+  <div class="varhero"><h2>03 · Duas colunas + painel de deveres</h2><p>Conteúdo ao centro e coluna de tarefas/mensagens fixa à direita — operação intensiva.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Painel</span>
+      <a href="#v3">Resumo</a><a class="on" href="#v3">Os meus anúncios</a><a class="n" href="#v3">Mensagens</a><a href="#v3">Visitas</a><a href="#v3">Plano</a>
+    </aside>
+    <div class="dm-main">
+      <div class="dm-top" style="padding:0;border:none;margin-bottom:14px">
+        <h1 class="dm-h1">Os meus anúncios</h1>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-stats">
+        <div class="dm-stat"><strong>4</strong><span>ativos</span></div>
+        <div class="dm-stat"><strong>1</strong><span>revisão</span></div>
+        <div class="dm-stat"><strong>487</strong><span>visitas</span></div>
+      </div>
+      <div class="dm-row">
+        <span class="dm-chip">A</span>
+        <div class="dm-info"><strong>Apartamento T3 mobilado no Miramar</strong><span>Luanda · Miramar · venda · 210 m²</span></div>
+        <div class="dm-dir"><span class="dm-preco">85 000 000 Kz</span><span class="dm-pill ok">Publicado</span></div>
+      </div>
+      <div class="dm-row">
+        <span class="dm-chip">V</span>
+        <div class="dm-info"><strong>Vivenda V5 na Samba</strong><span>Luanda · Samba · venda · 430 m²</span></div>
+        <div class="dm-dir"><span class="dm-preco">210 000 000 Kz</span><span class="dm-pill ok">Publicado</span></div>
+      </div>
+      <div class="dm-row">
+        <span class="dm-chip">L</span>
+        <div class="dm-info"><strong>Loja na Avenida Deolinda</strong><span>Luanda · Ingombota · arrendamento</span></div>
+        <div class="dm-dir"><span class="dm-preco">850 000 Kz/mês</span><span class="dm-pill ok">Publicado</span></div>
+      </div>
+    </div>
+    <aside class="dm-duty">
+      <b style="font-size:.9rem">Deveres de hoje</b>
+      <span class="dm-pill">3 por responder</span>
+      <div class="dm-msg"><small>João M. · T3 Miramar</small>Podemos ver o apartamento quinta?</div>
+      <div class="dm-msg"><small>Marta R. · V5 Samba</small>Aceitam proposta abaixo do pedido?</div>
+      <div class="dm-msg"><small>Agência Beta · Loja Ingombota</small>Temos cliente para 1º de novembro.</div>
+      <button class="dm-btn prim">Abrir inbox</button>
+      <div style="border-top:var(--borda-fina);padding-top:10px">
+        <b style="font-size:.85rem">Visitas pendentes</b>
+        <div class="dm-row" style="margin-top:8px"><div class="dm-info"><strong>Quinta · 10:00</strong><span>João M. — T3 Miramar</span></div><span class="dm-pill rev">pedida</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================== 04 · escuro ======================== -->
+<section class="var" id="v4">
+  <div class="varhero"><h2>04 · Escuro</h2><p>Dark mode completo: painel preto com cards azuis e acentos verdes/laranja.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Painel</span>
+      <a class="on" href="#v4">Resumo</a><a href="#v4">Anúncios</a><a class="n" href="#v4">Mensagens</a><a href="#v4">Visitas</a><a href="#v4">Plano</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <span class="dm-hola">Bem-vindo, ana@email.ao · plano Particular</span>
+        <h1 class="dm-h1">O teu painel casas.ao</h1>
+        <div class="dm-stats">
+          <div class="dm-stat"><strong>4</strong><span>ativos</span></div>
+          <div class="dm-stat"><strong>487</strong><span>visitas (7 dias)</span></div>
+          <div class="dm-stat"><strong>12</strong><span>contactos</span></div>
+        </div>
+        <div class="dm-col2">
+          <div>
+            <h2 class="dm-h2">Anúncios</h2>
+            <div class="dm-row">
+              <span class="dm-chip">A</span>
+              <div class="dm-info"><strong>T3 Miramar · venda</strong><span>405 Kz/m² · pos. 3</span></div>
+              <div class="dm-dir"><span class="dm-preco">85 000 000 Kz</span><span class="dm-pill ok">Publicado</span></div>
+            </div>
+            <div class="dm-row">
+              <span class="dm-chip">V</span>
+              <div class="dm-info"><strong>V5 Samba · venda</strong><span>488 Kz/m² · pos. 7</span></div>
+              <div class="dm-dir"><span class="dm-preco">210 000 000 Kz</span><span class="dm-pill ok">Publicado</span></div>
+            </div>
+            <h2 class="dm-h2">Resposta à equipa</h2>
+            <button class="dm-btn prim">Publicar novo anúncio</button>
+          </div>
+          <div class="dm-card">
+            <h2 class="dm-h2" style="margin-top:0">Conversa com João M.</h2>
+            <div class="dm-msgs">
+              <div class="dm-msg"><small>João M.</small>Boa tarde, visita quinta às 10:00?</div>
+              <div class="dm-msg meu"><small>Você</small>Confirmadíssimo. Levo as chaves e a caderneta.</div>
+            </div>
+            <div class="dm-envia"><input aria-label="Resposta" placeholder="Responde…"><button class="dm-btn prim">Enviar</button></div>
+            <h2 class="dm-h2">Plano atual</h2>
+            <span class="dm-pill alert">Particular · 49 000 Kz/mês</span>
+            <div style="margin-top:10px"><button class="dm-btn">Atualizar para Profissional</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 05 · comprador com favoritos grandes ======================== -->
+<section class="var" id="v5">
+  <div class="varhero"><h2>05 · Modo comprador</h2><p>Favoritos em imagens grandes, pesquisas com alerta e recomendações.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Painel</span>
+      <a href="#v5">Resumo</a><a class="on dv" href="#v5">Meus imóveis</a><a class="n" href="#v5">Mensagens</a><a href="#v5">Visitas</a><a href="#v5">Conta</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>1</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <span class="dm-hola">Bem-vindo, ana@email.ao · comprador</span>
+        <h1 class="dm-h1">A tua procura</h1>
+        <div class="dm-stats">
+          <div class="dm-stat"><strong>3</strong><span>favoritos</span></div>
+          <div class="dm-stat"><strong>2</strong><span>pesquisas com alerta</span></div>
+          <div class="dm-stat"><strong>1</strong><span>visita agendada</span></div>
+        </div>
+        <h2 class="dm-h2">Favoritos</h2>
+        <div class="fav-grid">
+          <article class="fav">
+            <div class="ph"><b>Arrendamento</b>T3 Miramar</div>
+            <div class="cta"><strong>45 000 000 Kz</strong><span>T3 · 210 m² · Miramar, Luanda</span></div>
+          </article>
+          <article class="fav">
+            <div class="ph"><b>Venda</b>V5 Benguela</div>
+            <div class="cta"><strong>112 000 000 Kz</strong><span>V5 · 380 m² · Baía Azul, Benguela</span></div>
+          </article>
+          <article class="fav">
+            <div class="ph"><b>Arrendamento</b>T2 Ilha</div>
+            <div class="cta"><strong>950 000 Kz/mês</strong><span>T2 · 120 m² · Ilha do Cabo, Luanda</span></div>
+          </article>
+        </div>
+        <h2 class="dm-h2">Pesquisas com alerta <span class="lblmini">alerta por e-mail</span></h2>
+        <div class="dm-row"><div class="dm-info"><strong>Luanda · apartamento · até 60 000 000 Kz</strong><span>18 resultados atuais hoje</span></div><span class="dm-btn">Ver</span><button class="dm-mini">Apagar</button></div>
+        <div class="dm-row"><div class="dm-info"><strong>Benguela · vivenda · desde 80 000 000 Kz</strong><span>6 resultados hoje</span></div><span class="dm-btn">Ver</span><button class="dm-mini">Apagar</button></div>
+        <h2 class="dm-h2">Recomendações <span class="lblmini">equipa casas.ao</span></h2>
+        <div class="dm-row"><span class="dm-chip alt">•</span><div class="dm-info"><strong>T4 na Samba com vista</strong><span>Porque procuras T3+ em Luanda</span></div><span class="dm-btn">Ver imóvel</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 06 · profissional, tabela densa ======================== -->
+<section class="var" id="v6">
+  <div class="varhero"><h2>06 · Profissional com tabela</h2><p>Densidade para agência: tabela de portfolios com métricas por linha e barra de desempenho.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Agência</span>
+      <a class="on" href="#v6">Portfólio</a><a class="n" href="#v6">Inbox</a><a href="#v6">Equipa</a><a href="#v6">Faturação</a><span class="lbl">Conteúdo</span><a href="#v6">Novo imóvel</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">BI</span> Barra Imobiliária</span>
+        <span class="dm-sino">•<i>6</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <span class="dm-hola">Bem-vindo, equipa Barra · plano Profissional (149 000 Kz/mês)</span>
+        <h1 class="dm-h1">Portfólio Barra Imobiliária</h1>
+        <div class="dm-stats">
+          <div class="dm-stat"><strong>32</strong><span>anúncios ativos</span></div>
+          <div class="dm-stat"><strong>1.9 M</strong><span>visitas (30 dias)</span></div>
+          <div class="dm-stat"><strong>4.8 ★</strong><span>tempos de resposta</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Imóvel</th><th>Estado</th><th>Preço</th><th>Visitas (30d)</th><th>Contactos</th><th>Desempenho</th></tr></thead>
+          <tbody>
+            <tr><td class="n">T3 Miramar · mobilado</td><td><span class="dm-pill ok">Publicado</span></td><td class="n">85 000 000 Kz</td><td>14 210</td><td>86</td><td><span class="bar"><i style="width:82%"></i></span></td></tr>
+            <tr><td class="n">V5 Samba · com anexo</td><td><span class="dm-pill ok">Publicado</span></td><td class="n">210 000 000 Kz</td><td>9 312</td><td>51</td><td><span class="bar"><i style="width:64%"></i></span></td></tr>
+            <tr><td class="n">Loja Ingombota · pé-direito alto</td><td><span class="dm-pill ok">Publicado</span></td><td class="n">850 000 Kz/mês</td><td>6 540</td><td>39</td><td><span class="bar"><i style="width:47%"></i></span></td></tr>
+            <tr><td class="n">Terreno Talatona · murado</td><td><span class="dm-pill rev">Em revisão</span></td><td class="n">95 000 000 Kz</td><td>—</td><td>—</td><td><span class="bar"><i class="laranja" style="width:18%"></i></span></td></tr>
+          </tbody>
+        </table>
+        <div class="dm-acoes" style="margin-top:14px">
+          <button class="dm-btn prim">Importar em lote (CSV)</button>
+          <button class="dm-btn">Relatório mensal (PDF)</button>
+          <button class="dm-btn">Gerir equipa (5)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 07 · minimalista tipográfico ======================== -->
+<section class="var" id="v7">
+  <div class="varhero"><h2>07 · Minimalista</h2><p>Sem cartões: listas com hairlines, tipografia calma, um só acento laranja.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Painel</span>
+      <a class="on" href="#v7">Resumo</a><a href="#v7">Anúncios</a><a href="#v7">Mensagens</a><a href="#v7">Visitas</a><a href="#v7">Conta</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user">Ana E. Simão</span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <span class="dm-hola">Sexta-feira · Luanda</span>
+        <h1 class="dm-h1">Bom dia, Ana</h1>
+        <div class="dm-stats">
+          <div class="dm-stat"><strong>4</strong><span>anúncios ativos</span></div>
+          <div class="dm-stat"><strong>2</strong><span>mensagens por ler</span></div>
+          <div class="dm-stat"><strong>1</strong><span>visita a confirmar</span></div>
+        </div>
+        <h2 class="dm-h2">Precisas da tua atenção</h2>
+        <div class="dm-row"><div class="dm-info"><strong>Confirma a visita do João M.</strong><span>Quinta · 10:00 · T3 Miramar</span></div><button class="dm-mini">Confirmar</button></div>
+        <div class="dm-row"><div class="dm-info"><strong>Terreno Talatona voltou para revisão</strong><span>Faltam fotos do muro norte</span></div><button class="dm-mini">Editar anúncio</button></div>
+        <div class="dm-row"><div class="dm-info"><strong>Responde a Marta R.</strong><span>espera desde ontem · V5 Samba</span></div><button class="dm-mini">Abrir conversa</button></div>
+        <h2 class="dm-h2">Últimos contactos</h2>
+        <div class="dm-row"><div class="dm-info"><strong>João M.</strong><span>ligou para +244 9XX XXX XXX</span></div><span class="dm-pill">2 min</span></div>
+        <div class="dm-row"><div class="dm-info"><strong>Anônimo (e-mail)</strong><span>pediu ficha técnica do T3</span></div><span class="dm-pill">1 h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 08 · cartões vibrantes ======================== -->
+<section class="var" id="v8">
+  <div class="varhero"><h2>08 · Cartões coloridos</h2><p>Stats vibrantes (azul/verde/licitação), chips redondos — energia, foco no funil.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Painel</span>
+      <a class="on" href="#v8">Resumo</a><a href="#v8">Anúncios</a><a class="n" href="#v8">Mensagens</a><a href="#v8">Visitas</a><a href="#v8">Plano</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <span class="dm-hola">Bem-vindo de volta,Ana</span>
+        <h1 class="dm-h1">O teu funil esta semana</h1>
+        <div class="dm-stats">
+          <div class="dm-stat"><strong>487</strong><span>visitas aos imóveis</span></div>
+          <div class="dm-stat"><strong>29</strong><span>contactos recebidos</span></div>
+          <div class="dm-stat"><strong>6</strong><span>visitas pedidas</span></div>
+        </div>
+        <h2 class="dm-h2"><b>Próximas visitas</b></h2>
+        <div class="dm-row"><span class="dm-chip alt">Q</span><div class="dm-info"><strong>Quinta · 10:00</strong><span>João M. · T3 Miramar</span></div><span class="dm-pill rev">pedida</span><span class="dm-btn prim">Confirmar</span></div>
+        <div class="dm-row"><span class="dm-chip alt">S</span><div class="dm-info"><strong>Sábado · 10:00</strong><span>Marta R. · V5 Samba</span></div><span class="dm-pill">aguardar</span></div>
+        <h2 class="dm-h2"><b>Contactos por anúncio</b></h2>
+        <div class="dm-row"><div class="dm-info"><strong>T3 Miramar</strong><span>14/contactos</span></div><span class="dm-pill alert">responde depressa</span></div>
+        <div class="dm-row"><div class="dm-info"><strong>V5 Samba</strong><span>8 contactos</span></div><span class="dm-pill">boa cadência</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 09 · inbox integrado lado a lado ======================== -->
+<section class="var" id="v9">
+  <div class="varhero"><h2>09 · Inbox integrado</h2><p>Conversas e visitas em duas colunas iguais — modo gestor de chamadas.</p></div>
+  <div class="dm">
+    <aside class="dm-side">
+      <span class="lbl">Painel</span>
+      <a href="#v9">Resumo</a><a href="#v9">Anúncios</a><a class="on n" href="#v9">Mensagens</a><a href="#v9">Visitas</a><a href="#v9">Plano</a>
+    </aside>
+    <div>
+      <div class="dm-top">
+        <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+        <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+        <span class="dm-sino">•<i>3</i></span>
+        <button class="dm-sair">Sair</button>
+      </div>
+      <div class="dm-main">
+        <div class="dm-col2">
+          <div>
+            <h1 class="dm-h1">Mensagens</h1>
+            <div class="dm-row"><span class="dm-chip">J</span><div class="dm-info"><strong>João M.</strong><span>T3 Miramar · espera resposta</span></div><span class="dm-pill alert">nova</span></div>
+            <div class="dm-row"><span class="dm-chip">M</span><div class="dm-info"><strong>Marta R.</strong><span>V5 Samba · respondida ontem</span></div><span class="dm-pill ok">lida</span></div>
+            <h2 class="dm-h2">Conversa — João M.</h2>
+            <div class="dm-msgs">
+              <div class="dm-msg"><small>João M.</small>Boa tarde!Aceita visita quinta às 10:00?</div>
+              <div class="dm-msg meu"><small>Você</small>Confirmo. Encontro-te no portão 2, bloco B.</div>
+              <div class="dm-msg"><small>João M.</small>Perfeito. Levo documento para proposta.</div>
+            </div>
+            <div class="dm-envia"><input aria-label="Resposta" placeholder="Escreve…"><button class="dm-btn prim">Enviar</button></div>
+          </div>
+          <div>
+            <h1 class="dm-h1">Visitas</h1>
+            <div class="dm-row"><div class="dm-info"><strong>Quinta · 10:00</strong><span>João M. · T3 Miramar</span></div><span class="dm-pill ok">confirmada</span></div>
+            <div class="dm-row"><div class="dm-info"><strong>Sábado · 10:00</strong><span>Marta R. · V5 Samba</span></div><span class="dm-pill rev">pedida</span></div>
+            <h2 class="dm-h2">Tarefas rápidas</h2>
+            <div class="dm-row"><div class="dm-info"><strong>Atualizar fotos do terreno</strong><span>em revisão desde segunda</span></div><button class="dm-mini">Editar</button></div>
+            <div class="dm-row"><div class="dm-info"><strong>Destacar T3 (restam 12 dias)</strong><span>aparece 3× mais nas buscas</span></div><span class="dm-pill alert">★ ativo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 10 · mobile first ======================== -->
+<section class="var" id="v10">
+  <div class="varhero"><h2>10 · Mobile-first</h2><p>Frame 390px centrado — como o painel fica no smartphone do anunciante/comprador.</p></div>
+  <div class="dm">
+    <div class="dm-top">
+      <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+      <span class="dm-sino">•<i>3</i></span>
+      <button class="dm-sair">Sair</button>
+    </div>
+    <aside class="dm-side">
+      <a class="on" href="#v10">Resumo</a><a href="#v10">Anúncios</a><a href="#v10">Mensagens</a><a href="#v10">Visitas</a>
+    </aside>
+    <div class="dm-main">
+      <span class="dm-hola">Bem-vindo, ana@email.ao</span>
+      <h1 class="dm-h1">Teu painel</h1>
+      <div class="dm-stats">
+        <div class="dm-stat"><strong>4</strong><span>ativos</span></div>
+        <div class="dm-stat"><strong>487</strong><span>visitas</span></div>
+        <div class="dm-stat"><strong>2</strong><span>por responder · 1 visita a confirmar</span></div>
+      </div>
+      <h2 class="dm-h2">Destaques</h2>
+      <div class="dm-row"><span class="dm-chip">A</span><div class="dm-info"><strong>T3 Miramar</strong><span>85 000 000 Kz</span></div><span class="dm-pill ok">Publicado</span></div>
+      <div class="dm-row"><span class="dm-chip">T</span><div class="dm-info"><strong>Terreno Talatona</strong><span>faltam fotos do muro</span></div><span class="dm-pill rev">revisão</span></div>
+      <div class="dm-row"><span class="dm-chip alt">✉</span><div class="dm-info"><strong>João M. perguntou</strong><span>estacionamento incluído?</span></div><span class="dm-btn prim">Responder</span></div>
+      <div class="dm-btn prim" style="width:100%;justify-content:center">Anunciar imóvel</div>
+      <div class="dm-plano">
+        <div class="p"><b>Particular</b><em>49 000 Kz/mês</em><span>destaque 1×/mês · telefone visível</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== 11 · gestor de conversas harmonizado ======================== -->
+<section class="var" id="v11">
+  <div class="varhero"><h2>11 · Gestor harmonizado</h2><p>Navegação horizontal da 02 + gestão de conversas da 09 + alertas e recomendações — o painel de operação diária.</p></div>
+  <div class="dm">
+    <div class="dm-top">
+      <span class="dm-logo">casas<b>.ao</b><span class="dot"></span></span>
+      <span class="dm-user"><span class="dm-avatar">AS</span> Ana E. Simão</span>
+      <span class="dm-sino">•<i>5</i></span>
+      <button class="dm-sair">Sair</button>
+    </div>
+    <div class="dm-tabbed">
+      <button class="on">Hoje</button><button>Os meus anúncios</button><button>Conversas · 3</button><button>Visitas</button><button>Alertas · 2</button><button>Plano</button><button>Conta</button>
+    </div>
+    <div class="dm-main">
+      <span class="dm-hola">Bem-vindo, ana@email.ao · plano Particular</span>
+      <h1 class="dm-h1">Teu dia no casas.ao</h1>
+      <div class="dm-stats">
+        <div class="dm-stat"><strong>4</strong><span>ativos</span></div>
+        <div class="dm-stat"><strong>3</strong><span>por responder</span></div>
+        <div class="dm-stat"><strong>1</strong><span>visita a confirmar</span></div>
+        <div class="dm-stat"><strong>18</strong><span>novos matches</span></div>
+      </div>
+
+      <div class="dm-col2">
+        <div>
+          <h2 class="dm-h2">Conversas <span class="lblmini">gestor de conversas</span></h2>
+          <div class="dm-row"><span class="dm-chip">J</span><div class="dm-info"><strong>João M.</strong><span>T3 Miramar · espera resposta há 2 h</span></div><span class="dm-pill alert">responde</span></div>
+          <div class="dm-row"><span class="dm-chip">M</span><div class="dm-info"><strong>Marta R.</strong><span>V5 Samba · quer proposta de visita</span></div><span class="dm-pill alert">agenda</span></div>
+          <div class="dm-row"><span class="dm-chip">B</span><div class="dm-info"><strong>Agência Beta</strong><span>Loja Ingombota · cliente para 1 nov</span></div><span class="dm-pill">sem urgência</span></div>
+          <h2 class="dm-h2">Conversa — João M.</h2>
+          <div class="dm-msgs">
+            <div class="dm-msg"><small>João M. · 10:12</small>O condomínio inclui estacionamento?</div>
+            <div class="dm-msg meu"><small>Você · 10:20</small>Inclui 2 lugares cobertos e 1 para visitas.</div>
+            <div class="dm-msg"><small>João M. · 10:24</small>Perfeito. Podemos ver quinta às 10:00?</div>
+          </div>
+          <div class="dm-envia"><input aria-label="Responder" placeholder="Responde ao João…"><button class="dm-btn prim">Enviar</button></div>
+        </div>
+
+        <div>
+          <h2 class="dm-h2">Visitas <span class="lblmini">1 a confirmar</span></h2>
+          <div class="dm-row"><div class="dm-info"><strong>Quinta · 10:00</strong><span>João M. · T3 Miramar</span></div><span class="dm-pill rev">pedida</span><span class="dm-btn prim">Confirmar</span></div>
+          <div class="dm-row"><div class="dm-info"><strong>Sábado · 10:00</strong><span>Marta R. · V5 Samba</span></div><span class="dm-pill">aguardar</span></div>
+
+          <h2 class="dm-h2">Alertas automáticos <span class="lblmini">por e-mail</span></h2>
+          <div class="dm-row alerta">
+            <div class="dm-info"><strong>Luanda · T3+ · até 90 000 000 Kz</strong><span>+7 novos compatíveis na semana</span></div>
+            <span class="sw"><i></i>ativo</span>
+          </div>
+          <div class="dm-row alerta">
+            <div class="dm-info"><strong>Talatona · terreno murado</strong><span>+2 novos compatíveis</span></div>
+            <span class="sw"><i></i>ativo</span>
+          </div>
+
+          <h2 class="dm-h2">Recomendações para ti <span class="lblmini">equipa casas.ao</span></h2>
+          <div class="dm-row rec"><span class="dm-chip">A</span><div class="dm-info"><strong>T4 na Samba com vista mar</strong><span>porque os teus T3 têm 78% mais visitas</span></div><span class="dm-btn">Ver</span></div>
+          <div class="dm-row rec"><span class="dm-chip">T</span><div class="dm-info"><strong>Terreno no Cacuaco · 600 m²</strong><span>frequentemente comprado junto de Murados</span></div><span class="dm-btn">Ver</span></div>
+          <div class="dm-row rec"><span class="dm-chip">E</span><div class="dm-info"><strong>Escritório Belas Business Park</strong><span>demanda alta na tua zona</span></div><span class="dm-btn">Ver</span></div>
+        </div>
+      </div>
+
+      <div class="dm-foot">
+        <button class="dm-btn prim">Anunciar novo imóvel</button>
+        <span class="dm-sub">Contacto verificado · responde em média em 2 h</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="floatbar">
+  <button id="prevbtn" aria-label="Variação anterior">← Anterior</button>
+  <span id="cnt">1 / 10</span>
+  <button id="nextbtn" aria-label="Próxima variação">Próxima →</button>
+</div>
+
+<script>
+(function () {
+  var vars = [].slice.call(document.querySelectorAll("section.var"));
+  var i = 0;
+  var pills = [].slice.call(document.querySelectorAll("#pills a"));
+
+  function number() {
+    document.getElementById("cnt").textContent = (i + 1) + " / " + vars.length;
+    pills.forEach(function (a, k) {
+      a.classList.toggle("on", k === i);
+      if (k === i) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function go(k, scroll) {
+    i = Math.max(0, Math.min(vars.length - 1, k));
+    if (scroll !== false) var famous = vars[i];
+    if (scroll !== false) window.scrollTo({ top: vars[i].offsetTop - 60, behavior: "smooth" });
+    number();
+  }
+
+  document.getElementById("nextbtn").addEventListener("click", function () { go(i + 1); });
+  document.getElementById("prevbtn").addEventListener("click", function () { go(i - 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+    if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+  });
+  pills.forEach(function (a, k) {
+    a.addEventListener("click", function () { go(k); });
+  });
+
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) {
+          var k = vars.indexOf(en.target);
+          if (k > -1) { i = k; number(); }
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    vars.forEach(function (s) { obs.observe(s); });
+  }
+  number();
+})();
+</script>
+</body>
+</html>

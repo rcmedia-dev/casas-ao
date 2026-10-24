@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://casas.ao/contracts/listings.schema.json",
+  "title": "ListingCard",
+  "description": "Contrato mínimo do cartão de imóvel — v1.1 §9 / HOME-07",
+  "type": "object",
+  "required": ["id", "title", "price", "location", "cover_image", "verification", "sponsored", "is_favorite"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^lst_[A-Za-z0-9]+$" },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "price": {
+      "type": "object",
+      "required": ["amount", "currency", "period"],
+      "additionalProperties": false,
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "const": "AOA" },
+        "period": { "enum": ["total", "month"] }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["label"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "id": { "type": "string" }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bedrooms": { "type": ["integer", "null"], "minimum": 0 },
+        "bathrooms": { "type": ["integer", "null"], "minimum": 0 },
+        "area_m2": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "cover_image": {
+      "type": "object",
+      "required": ["url", "alt", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "alt": { "type": "string" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["badge"],
+      "additionalProperties": false,
+      "properties": {
+        "badge": { "type": "boolean" },
+        "level": { "type": ["string", "null"], "enum": [null, "contact_verified", "document_verified"] },
+        "checked_at": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "sponsored": { "type": "boolean" },
+    "is_favorite": { "type": "boolean" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "verification": { "properties": { "badge": { "const": true } } } } },
+      "then": { "properties": { "verification": { "required": ["badge", "level"] } } }
+    }
+  ]
+}

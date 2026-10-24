@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>conversas — 10 variações | casas.ao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens/tokens.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{font-family:var(--fonte-base);color:var(--cor-texto);background:var(--cor-fundo-alternativo)}
+  a{color:var(--cor-ligacao)}
+  .rotulo{font-weight:700;margin-bottom:8px}
+  .chip-idx{border:1px solid var(--cor-borda);background:var(--branco);border-radius:var(--raio-pill);padding:8px 14px;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:border-color .2s}
+  .chip-idx:hover{border-color:var(--cor-texto-secundario)}
+  .chip-idx.on{background:var(--azul-principal);border-color:var(--azul-principal);color:var(--branco)}
+  .demo{border:1px solid var(--cor-borda);border-radius:var(--raio-l);overflow:hidden;background:var(--branco);box-shadow:var(--sombra)}
+
+  /* ---- Split-screen base ---- */
+  .split{display:grid;grid-template-columns:340px 1fr;height:640px}
+  .ls{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--cor-borda);background:var(--branco)}
+  .ls-busca{padding:12px 12px 8px;display:flex;gap:8px}
+  .ls-busca input{flex:1;min-width:0;min-height:40px;border:1px solid var(--cor-borda);border-radius:var(--raio-pill);padding:0 14px;font:inherit;font-size:.85rem;background:var(--branco);color:var(--cor-texto)}
+  .ls-abas{display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap}
+  .ls-abas b{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:var(--raio-pill);border:1px solid var(--cor-borda);font-size:.7rem;font-weight:600;color:var(--cor-texto-secundario);cursor:pointer}
+  .ls-abas b.on{background:var(--azul-principal);border-color:var(--azul-principal);color:var(--branco)}
+  .ls-lista{flex:1;min-height:0;overflow:auto}
+  .th{position:relative;display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 16px;border:0;border-bottom:1px solid var(--cor-borda);border-left:3px solid transparent;background:transparent;font:inherit;cursor:pointer}
+  .th:hover{background:var(--cor-fundo-alternativo)}
+  .th.on{background:var(--cor-fundo-alternativo);border-left-color:var(--azul-principal)}
+  .av{display:inline-flex;width:42px;height:42px;flex:none;border-radius:50%;background:var(--azul-principal);color:var(--branco);font-size:.8rem;font-weight:700;align-items:center;justify-content:center}
+  .th.corpo{min-width:0;flex:1}
+  .th-nome{font-weight:600;font-size:.9rem;display:block}
+  .th-msg{font-size:.78rem;color:var(--cor-texto-secundario);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+  .th-lado{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+  .th-time{font-size:.66rem;color:var(--cor-texto-secundario)}
+  .badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;border-radius:var(--raio-pill);background:var(--laranja-destaque);color:var(--branco);font-size:.66rem;font-weight:700;padding:0 5px}
+
+  .ch{display:flex;flex-direction:column;min-width:0;background:var(--cor-fundo-alternativo)}
+  .ch-topo{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--branco);border-bottom:1px solid var(--cor-borda)}
+  .ch-topo b{font-size:.95rem;display:block}
+  .ch-topo span{display:block;font-size:.72rem;color:var(--verde-sucesso);font-weight:500}
+  .ch-topo acoes{margin-left:auto;display:flex;gap:8px}
+  .ch-topo .bot-ico{width:38px;height:38px;border-radius:50%;border:1px solid var(--cor-borda);background:var(--branco);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;color:var(--cor-texto-secundario)}
+  .ch-msgs{flex:1;min-height:0;overflow:auto;padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+  .b{max-width:70%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.45;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+  .b.in{align-self:flex-start;background:var(--branco);border:1px solid var(--cor-borda);border-end-start-radius:4px}
+  .b.out{align-self:flex-end;background:var(--azul-principal);color:var(--branco);border-end-end-radius:4px}
+  .b time{display:block;font-size:.64rem;opacity:.7;margin-top:4px;text-align:right;font-weight:500}
+  .b .anexo{display:flex;align-items:center;gap:8px;margin-top:6px;background:rgba(15,23,42,.06);border-radius:var(--raio-m);padding:7px 10px;font-size:.74rem;font-weight:600}
+  .b.dig{padding:12px 16px;letter-spacing:3px;font-weight:800;color:var(--cor-texto-secundario)}
+  .ch-comp{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--branco);border-top:1px solid var(--cor-borda)}
+  .ch-comp input{flex:1;min-width:0;min-height:44px;border:1px solid var(--cor-borda);border-radius:var(--raio-pill);padding:0 16px;font:inherit;font-size:.85rem}
+  .ch-comp .clip{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--cor-borda);background:var(--branco);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--cor-texto-secundario);font-size:1rem}
+  .ch-comp .enviar{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--laranja-destaque);color:var(--branco);font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .ficha{display:flex;gap:12px;align-items:center;background:var(--branco);border:1px solid var(--cor-borda);border-radius:var(--raio-m);padding:10px;box-shadow:var(--sombra)}
+  .ficha .foto{width:96px;height:64px;flex:none;border-radius:var(--raio-s);background-size:cover;background-position:center}
+  .ficha b{display:block;font-size:.85rem}
+  .ficha span{display:block;font-size:.73rem;color:var(--cor-texto-secundario)}
+  .ficha strong{font-size:.85rem;color:var(--azul-principal)}
+
+  /* ---- Modificadores ---- */
+  /* 03 Compacta */
+  .m-compact .split{grid-template-columns:300px 1fr}
+  .m-compact .th{padding:8px 12px}
+  .m-compact .av{width:32px;height:32px;font-size:.68rem}
+  .m-compact .th-nome{font-size:.8rem}
+  .m-compact .th-msg{font-size:.72rem}
+  .m-compact .b{font-size:.8rem;padding:8px 12px}
+  /* 05 Papel */
+  .m-papel .b.in{background:var(--cor-fundo-alternativo);border:0;box-shadow:none}
+  .m-papel .b.out{background:var(--branco);color:var(--cor-texto);border:1px solid var(--cor-borda);box-shadow:none}
+  .m-papel .av{border-radius:var(--raio-m)}
+  .m-papel .th.on{border-left-color:var(--cor-texto-secundario)}
+  /* 08 Acento laranja */
+  .m-laranja .th.on{background:var(--cor-patrocinado-fundo);border-left-color:var(--laranja-destaque)}
+  .m-laranja .b.out{background:var(--laranja-destaque)}
+  .m-laranja .enviar{background:var(--azul-principal)}
+  .m-laranja .badge{background:var(--azul-principal)}
+  /* 07 Verde */
+  .m-verde .b.out{background:var(--verde-sucesso)}
+  .m-verde .th.on{border-left-color:var(--verde-sucesso)}
+  .m-verde .av{background:var(--verde-sucesso)}
+  .m-verde .enviar{background:var(--verde-sucesso)}
+  /* 10 Terracota aplastado */
+  .m-minimal .split{grid-template-columns:320px 1fr}
+  .m-minimal .ls-busca{border-bottom:0;padding-bottom:0}
+  .m-minimal .ls-busca input{border:0;background:var(--cor-fundo-alternativo)}
+  .m-minimal .th{width:auto;border-bottom:0;border-radius:var(--raio-m);margin:2px 10px}
+  .m-minimal .th.on{box-shadow:0 0 0 1px var(--cor-borda) inset;background:var(--cor-fundo-alternativo)}
+  .m-minimal .b.in{background:var(--cor-fundo-alternativo);border:0;box-shadow:none}
+  .m-minimal .b.out{background:var(--preto);border:0}
+  .m-minimal .ch-topo,.m-minimal .ch-comp{border:0}
+  .m-minimal .enviar{border-radius:var(--raio-pill);width:auto;padding:0 22px;font-size:.85rem;font-weight:600}
+
+  /* 02 Escuro */
+  .m-dark{background:var(--preto)}
+  .m-dark .ls{background:var(--preto);border-right-color:rgba(255,255,255,.12)}
+  .m-dark .ls-busca input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:var(--branco)}
+  .m-dark .ls-busca input::placeholder{color:rgba(255,255,255,.45)}
+  .m-dark .ls-abas b{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.6)}
+  .m-dark .ls-abas b.on{background:var(--branco);border-color:var(--branco);color:var(--preto)}
+  .m-dark .th{border-bottom-color:rgba(255,255,255,.08)}
+  .m-dark .th:hover{background:rgba(255,255,255,.05)}
+  .m-dark .th.on{background:rgba(255,255,255,.08);border-left-color:var(--laranja-destaque)}
+  .m-dark .th-nome{color:var(--branco)}
+  .m-dark .th-msg,.m-dark .th-time{color:rgba(255,255,255,.5)}
+  .m-dark .av{background:var(--laranja-destaque)}
+  .m-dark .ch{background:var(--cor-texto)}
+  .m-dark .ch-topo{background:var(--cor-texto);border-bottom-color:rgba(255,255,255,.12)}
+  .m-dark .ch-topo b{color:var(--branco)}
+  .m-dark .ch-topo .bot-ico{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7)}
+  .m-dark .b.in{background:rgba(255,255,255,.08);border-color:transparent;color:var(--branco);box-shadow:none}
+  .m-dark .b.out{background:var(--laranja-destaque)}
+  .m-dark .ch-comp{background:var(--cor-texto);border-top-color:rgba(255,255,255,.12)}
+  .m-dark .ch-comp input{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:var(--branco)}
+  .m-dark .ch-comp input::placeholder{color:rgba(255,255,255,.45)}
+  .m-dark .ch-comp .clip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7)}
+  /* 09 Cartões */
+  .m-cards .ls-lista{padding:12px;display:flex;flex-direction:column;gap:10px}
+  .m-cards .th{display:block;border:1px solid var(--cor-borda);border-radius:var(--raio-l);padding:0;overflow:hidden;border-left:none}
+  .m-cards .th:hover{transform:translateY(-1px);box-shadow:var(--sombra)}
+  .m-cards .th.on{border-color:var(--laranja-destaque);background:var(--branco);box-shadow:0 2px 10px rgba(232,100,27,.16)}
+  .m-cards .th .foto{display:block;width:100%;height:64px;background-size:cover;background-position:center}
+  .m-cards .th-corpo{display:flex;gap:10px;align-items:center;padding:10px 12px}
+  /* 06 Tipográfica */
+  .m-tipo .av,.m-tipo .th-lado .badge{display:none}
+  .m-tipo .th{padding:14px 20px}
+  .m-tipo .th-nome{font-weight:700;font-size:.95rem}
+  .m-tipo .b{border-radius:4px;box-shadow:none;max-width:78%}
+  .m-tipo .b.out{background:var(--azul-vivo)}
+  .m-tipo .ficha strong{font-size:.9rem}
+
+  /* next */
+  #barraNext{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:12px;background:var(--preto);color:var(--branco);border-radius:var(--raio-pill);padding:10px 12px 10px 20px;box-shadow:var(--sombra-lg)}
+  #barraNext small{font-weight:600;color:rgba(255,255,255,.6)}
+  #btnNext{border:0;background:var(--laranja-destaque);color:var(--branco);font:inherit;font-weight:700;font-size:.85rem;padding:10px 18px;border-radius:var(--raio-pill);cursor:pointer}
+  #btnNext:hover{filter:brightness(1.08)}
+  @media(max-width:760px){.split{grid-template-columns:280px 1fr;height:560px}}
+</style>
+</head>
+<body class="pb-28">
+<div class="max-w-site mx-auto px-4 py-8">
+  <h1 class="text-3xl font-extrabold">10 variações do ecrã de conversas (split-screen)</h1>
+  <p class="text-secund">Lista de conversas à esquerda · chat à direita · <code>tokens.css</code> em todas. Usa o botão <b>Seguinte</b> (canto inferior direito) para navegar, ou os atalhos abaixo.</p>
+  <nav id="indice" class="flex flex-wrap gap-2 mt-4" aria-label="Índice"></nav>
+</div>
+<main id="Variacoes" class="max-w-site mx-auto px-4 flex flex-col gap-12"></main>
+
+<div id="barraNext">
+  <small id="contador">1/10</small>
+  <button id="btnNext" type="button">Seguinte →</button>
+</div>
+
+<script>
+var FOTOS = {
+  apartamento: "https://images.unsplash.com/photo-1545324418-cc1e3ff10e5e?w=400&q=60&auto=format&fit=crop",
+  moradia: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=60&auto=format&fit=crop",
+  terreno: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=60&auto=format&fit=crop",
+  quarto: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&q=60&auto=format&fit=crop",
+  escritorio: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&q=60&auto=format&fit=crop"
+};
+
+var THREADS = [
+  { nome: "Joana Domingos", iniciais: "JD", msg: "Perfeito. Quinta às 15:00 serve?", hora: "10:32", novas: 2 },
+  { nome: "Pedro Kali", iniciais: "PK", msg: "Recebeu as fotos da moradia em Talatona?", hora: "09:58" },
+  { nome: "Ana Miguel", iniciais: "AM", msg: "O terreno em Viana aceita 9.500.000 Kz?", hora: "Ontem", novas: 3 },
+  { nome: "Carlos Lima", iniciais: "CL", msg: "Obrigado, já recebi o contrato assinado.", hora: "Ontem" },
+  { nome: "Imobiliária Kianda", iniciais: "IK", msg: "A visita de sexta-feira foi reagendada.", hora: "22/10" }
+];
+
+var MSGS = [
+  { de: "in",  txt: "Boa tarde! O apartamento ainda está disponível para venda?", h: "10:24" },
+  { de: "out", txt: "Boa tarde, Joana. Sim, ainda está — pode marcar uma visita quando quiser.", h: "10:31" },
+  { de: "in",  txt: "Perfeito. Quinta às 15:00 serve?", h: "10:32" },
+  { de: "out", txt: "Confirmo quinta às 15:00 e envio a morada por aqui.", h: "10:40" },
+  { de: "in",  txt: "Aqui vai o formulário do crédito pré-aprovado:", h: "10:58", anexo: "credito-bai.pdf · 412 KB" },
+  { de: "in",  txt: "Obrigada pela disponibilidade!", h: "10:59" }
+];
+
+var VARIACOES = [
+  { nome: "Clássica azul", cls: "m-classica", nota: "lista branca · bolhas azul-principal · ativo com barra azul" },
+  { nome: "Escuro", cls: "m-dark", nota: "modo escuro completo · bolhas laranja · bom para gestão noturna" },
+  { nome: "Compacta", cls: "m-compact", nota: "linhas densas · mais conversas visíveis sem scroll" },
+  { nome: "Ficha do imóvel fixa", cls: "m-ficha", nota: "contexto do imóvel em cima do chat · ideal para vendas" },
+  { nome: "Papel tom-sobre-tom", cls: "m-papel", nota: "bolhas neutras · o foco é o texto, não a cor" },
+  { nome: "Acento laranja", cls: "m-laranja", nota: "ativas e envios em laranja · energia de marca forte" },
+  { nome: "Verde suave", cls: "m-verde", nota: "verde confirmação · transmite negócio fechado" },
+  { nome: "Cartões com foto", cls: "m-cards", nota: "conversas mini-card com foto do imóvel · visual de catálogo" },
+  { nome: "Tipográfica", cls: "m-tipo", nota: "sem avatares · nomes fortes · ferramenta de trabalho" },
+  { nome: "Minimal clara", cls: "m-minimal", nota: "sem bordas · silêncio visual · botões pretos" }
+];
+
+function esc(s){ return s; }
+
+function thHTML(t, sel, v){
+  var lado = '<span class="th-lado"><span class="th-time">' + t.hora + '</span>' +
+    (t.novas ? '<span class="badge">' + t.novas + '</span>' : '') + '</span>';
+  var avatar = '<span class="av" aria-hidden="true">' + t.iniciais + '</span>';
+  var corpo = '<span class="corpo"><span class="th-nome">' + t.nome + '</span><span class="th-msg">' + t.msg + '</span></span>';
+  if (v.cls === "m-cards") {
+    return '<button class="th' + (sel ? ' on' : '') + '" type="button"><span class="foto" style="background-image:url(' + FOTOS.apartamento + ')"></span><span class="th-corpo">' + avatar + corpo + lado + '</span></button>';
+  }
+  return '<button class="th' + (sel ? ' on' : '') + '" type="button">' + avatar + corpo + lado + '</button>';
+}
+
+function msgsHTML(v){
+  var out = "";
+  if (v.cls === "m-ficha") {
+    out += '<div class="ficha"><span class="foto" style="background-image:url(' + FOTOS.apartamento + ')"></span>' +
+      '<span><b>Apartamento T3 · Kilamba</b><span>118 m² · 3 quartos · 2 wc · venda</span><strong>78.500.000 Kz</strong></span>' +
+      '<span class="bot-ico" style="align-self:center;border-radius:var(--raio-m);width:auto;padding:0 14px;height:38px;font-size:.8rem">Abrir</span></div>';
+  }
+  MSGS.forEach(function(m){
+    out += '<div class="b ' + m.de + '">' + m.txt +
+      (m.anexo ? '<span class="anexo">📄 ' + m.anexo + '</span>' : '') +
+      '<time>' + m.h + '</time></div>';
+  });
+  return out;
+}
+
+function splitHTML(v){
+  var threads = THREADS.map(function(t, i){ return thHTML(t, i === 0, v); }).join("");
+  return '<div class="split ' + v.cls + '">' +
+    '<aside class="ls" aria-label="Lista de conversas">' +
+      '<div class="ls-busca"><input type="search" placeholder="Procurar conversa…" aria-label="Procurar conversa"></div>' +
+      '<div class="ls-abas"><b class="on">Todas</b><b>Não lidas</b><b>Visitas</b><b>Arquivadas</b></div>' +
+      '<div class="ls-lista">' + threads + '</div>' +
+    '</aside>' +
+    '<section class="ch" aria-label="Conversa com Joana Domingos">' +
+      '<div class="ch-topo">' +
+        '<span class="av">JD</span>' +
+        '<span><b>Joana Domingos</b><span>● online</span></span>' +
+        '<span class="ml-auto flex gap-2"><span class="bot-ico" title="Ver imóvel">⌂</span><span class="bot-ico" title="Marcar visita">✓</span><span class="bot-ico" title="Mais">⋯</span></span>' +
+      '</div>' +
+      '<div class="ch-msgs">' + msgsHTML(v) + '</div>' +
+      '<div class="ch-comp">' +
+        '<span class="clip" title="Anexar">📎</span>' +
+        '<input type="text" placeholder="Escreva a mensagem…" aria-label="Escreva a mensagem">' +
+        '<button class="enviar" type="button" aria-label="Enviar">➤</button>' +
+      '</div>' +
+    '</section>' +
+  '</div>';
+}
+
+var main = document.getElementById("Variacoes");
+var indice = document.getElementById("indice");
+
+VARIACOES.forEach(function(v, i){
+  var id = "v" + (i + 1);
+  var num = ("0" + (i + 1)).slice(-2);
+  var sec = document.createElement("section");
+  sec.className = "secao";
+  sec.id = id;
+  sec.innerHTML = '<div class="mb-2 flex items-baseline justify-between flex-wrap gap-2">' +
+    '<p class="rotulo">' + num + ' — ' + v.nome + '</p>' +
+    '<p class="text-secund" style="font-size:.8rem;margin:0">' + esc(v.nota) + '</p></div>' +
+    '<div class="demo">' + splitHTML(v) + '</div>';
+  main.appendChild(sec);
+
+  var a = document.createElement("a");
+  a.href = "#" + id;
+  a.className = "chip-idx";
+  a.textContent = num + " " + v.nome;
+  indice.appendChild(a);
+});
+
+/* Navegação "Seguinte" */
+var secoes = Array.prototype.slice.call(document.querySelectorAll("section.secao"));
+var chips = Array.prototype.slice.call(indice.querySelectorAll("a"));
+var atual = 0;
+
+function marcar(){
+  chips.forEach(function(c, i){ c.classList.toggle("on", i === atual); });
+  document.getElementById("contador").textContent = (atual + 1) + "/" + secoes.length;
+  var prox = VARIACOES[(atual + 1) % secoes.length];
+  document.getElementById("btnNext").textContent = "Seguinte · " + prox.nome + " →";
+}
+marcar();
+
+document.getElementById("btnNext").addEventListener("click", function(){
+  atual = (atual + 1) % secoes.length;
+  secoes[atual].scrollIntoView({ behavior: "smooth", block: "start" });
+  marcar();
+});
+chips.forEach(function(c, i){
+  c.addEventListener("click", function(){ setTimeout(function(){ atual = i; marcar(); }, 350); });
+});
+window.addEventListener("scroll", function(){
+  var meio = window.innerHeight / 2;
+  secoes.forEach(function(s, i){
+    var r = s.getBoundingClientRect();
+    if (r.top <= meio && r.bottom > meio && atual !== i){ atual = i; marcar(); }
+  });
+}, { passive: true });
+document.addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight"){ document.getElementById("btnNext").click(); }
+  if (e.key === "ArrowLeft"){ atual = (atual - 1 + secoes.length) % secoes.length; secoes[atual].scrollIntoView({ behavior: "smooth" }); marcar(); }
+});
+</script>
+</body>
+</html>
