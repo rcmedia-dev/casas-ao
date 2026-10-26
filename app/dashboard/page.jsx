@@ -6,7 +6,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { fakerPT_PT as faker } from "@faker-js/faker";
 import { readLocalUser, clearLocalUser, saveLocalUser, tipoNormalizado } from "../../src/auth";
 import { readMeusAnuncios, removerAnuncio, duplicarAnuncio, setDestaque, destaqueAtivo } from "../../src/anuncios";
@@ -19,6 +19,7 @@ import { notificacoesDe, naoLidasConta, marcarTodasLidas, addNotificacao } from 
 import { equipaDe, addMembro, removerMembro } from "../../src/equipa";
 import { PLANOS, planoPorId, definirPlano, faturasDemo } from "../../src/planos";
 import { idsVistos } from "../../src/historico";
+import { lerCrm, guardarCrm } from "../../src/crm";
 import ListingGrid from "../../src/components/ListingGrid";
 import { BellIcon, ClockIcon, PlusIcon, CheckIcon, XMarkIcon } from "../../src/components/icons";
 import { listings } from "../../src/data.js";
@@ -260,8 +261,8 @@ function TabHoje({ user, irPara }) {
             <span className="dash-badge">equipa casas.ao</span>
           </h2>
           {recs.map(({ l }) => (
-            <Link className="dash-row rec-row clicavel" key={l.id} href={`/imovel/${l.id}`} aria-label={`${l.title} — abrir detalhes do imóvel`}>
-              <div className="dash-ischip rec-chip" aria-hidden="true">{l.title.slice(0, 1)}</div>
+            <Link className="dash-row rec-row clicavel" key={l.id} href={`/app?imovel=${l.id}`} aria-label={`${l.title} — abrir detalhes do imóvel`}>
+              <img className="rec-foto" src={l.cover_image?.url || ""} alt={l.cover_image?.alt || l.title} loading="lazy" />
               <div className="dash-info">
                 <strong>{l.title}</strong>
                 <span>{l.location.label} · o teu bairro tem procura</span>
@@ -287,7 +288,7 @@ function TabAlertas({ user }) {
         <div className="dash-vazio">
           <strong>Nenhuma pesquisa guardada.</strong>
           <span>Nos resultados com filtros ativos usa o botão "Guardar pesquisa".</span>
-          <Link className="dash-btn prim" href="/imoveis">Ir aos imóveis</Link>
+          <Link className="dash-btn prim" href="/app">Ir aos imóveis</Link>
         </div>
       ) : (
         <div className="dash-lista">
@@ -303,7 +304,7 @@ function TabAlertas({ user }) {
                   <i aria-hidden="true"></i>
                   {p.alerta ? "ativo" : "desligado"}
                 </button>
-                <Link className="dash-btn" href={"/imoveis" + (p.params ? "?" + p.params : "")}>Ver</Link>
+                <Link className="dash-btn" href="/app">Ver</Link>
                 <button className="dash-mini" type="button" onClick={() => { removerPesquisa(p.id); atualiza(); }}>Apagar</button>
               </div>
             </article>
@@ -314,11 +315,23 @@ function TabAlertas({ user }) {
   );
 }
 
-/* ---------- Tab Conversas (completa) ---------- */
+/* ---------- Tab Conversas — Assistente de Vendas (estilo WhatsApp + CRM) ---------- */
+const FASES_CONVERSA = ["1. Novo Contacto", "2. A Conversar", "3. Visita Marcada", "4. Proposta", "5. Fechado"];
+const TEMP_ICONS = { quente: "ph-fire", morno: "ph-sun", frio: "ph-snowflake" };
+const SUGESTOES = [
+  "Podemos marcar uma visita ao imóvel no sábado às 10:00, serve-te?",
+  "Consigo organizar mais fotos e vídeos ainda hoje. Queres ver?",
+  "O preço está aberto a negociação. Enviei a proposta ao proprietário.",
+];
+
 function TabMensagens({ user, foco }) {
+  const eAnunciante = tipoNormalizado(user.tipo) === "anunciante";
   const [threads, setThreads] = useState(threadsDe(user.email));
   const [aberta, setAberta] = useState(null);
   const [texto, setTexto] = useState("");
+  const [busca, setBusca] = useState("");
+  const [crm, setCrm] = useState(null);
+  const [crmAberta, setCrmAberta] = useState(false);
 
   useEffect(() => {
     if (!foco) return;
@@ -328,6 +341,11 @@ function TabMensagens({ user, foco }) {
     setAberta(foco);
     setThreads(threadsDe(user.email));
   }, [foco, user.email]);
+
+  useEffect(() => {
+    if (!aberta) { setCrm(null); return; }
+    setCrm(lerCrm(aberta));
+  }, [aberta]);
 
   const abrir = (t) => {
     marcarLida(t.id, user.email);
@@ -365,12 +383,41 @@ function TabMensagens({ user, foco }) {
 
   const tAbrir = threads.find((x) => x.id === aberta);
 
+  const atCrm = (patch) => {
+    if (!aberta) return;
+    setCrm((prev) => {
+      const nx = { ...prev, ...patch };
+      guardarCrm(aberta, nx);
+      return nx;
+    });
+  };
+  const atPerfil = (patch) => {
+    if (!aberta) return;
+    setCrm((prev) => {
+      const nx = { ...prev, perfil: { ...prev.perfil, ...patch } };
+      guardarCrm(aberta, nx);
+      return nx;
+    });
+  };
+  const concluirProx = () => { if (crm?.prox) { atCrm({ prox: null }); setTexto(""); } };
+
+  const agendarVisita = () => {
+    if (!tAbrir) return;
+    const imv = listings.find((x) => x.id === tAbrir.imovel?.id) || listings.find((x) => `user-${x.id}` === tAbrir.imovel?.id) || tAbrir.imovel || { id: "", titulo: "Imóvel em conversa" };
+    const souComprador = papelUser(tAbrir) === "comprador";
+    pedirVisita({
+      imovel: imv,
+      comprador: souComprador ? { email: user.email, nome: user.nome || "Comprador" } : tAbrir.comprador || { email: user.email, nome: user.nome || "Comprador" },
+      anuncianteEmail: souComprador ? (tAbrir.anunciante?.email || user.email) : user.email,
+      slot: "a combinar",
+    });
+    addNotificacao(user.email, `Visita a combinar com ${outraParte(tAbrir)} (${tAbrir.imovel?.titulo || "imóvel"}).`, "✓");
+  };
+
+  const visiveis = threads.filter((t) => !busca || outraParte(t).toLowerCase().includes(busca.toLowerCase()) || (t.imovel?.titulo || "").toLowerCase().includes(busca.toLowerCase()));
+
   return (
     <>
-      <div className="dsub linha">
-        <p className="dash-sub">Conversas por imóvel. A 1.ª resposta chega automática (demo); no real, é o anunciante que responde.</p>
-        {threads.length > 0 && <button className="dash-mini" type="button" onClick={carregarDemo}>Adicionar exemplo (demo)</button>}
-      </div>
       {threads.length === 0 ? (
         <div className="dash-vazio">
           <strong>Sem conversas ainda.</strong>
@@ -378,55 +425,212 @@ function TabMensagens({ user, foco }) {
           <button className="dash-btn prim" type="button" onClick={carregarDemo}>Carregar conversas de exemplo</button>
         </div>
       ) : (
-        <div className="dtsplit">
-          <div className="dt-lista" aria-label="Lista de conversas">
-            {threads.map((t) => {
-              const nova = threadsNaoLidasDe(user.email).some((x) => x.id === t.id);
-              const ultima = t.msgs[t.msgs.length - 1];
-              const snip = (ultima?.texto || "").slice(0, 46) + ((ultima?.texto || "").length > 46 ? "…" : "");
-              return (
-                <button className={`dt-row${aberta === t.id ? " on" : ""}${nova ? " nova" : ""}`} type="button" key={t.id} onClick={() => abrir(t)} aria-current={aberta === t.id ? "true" : undefined}>
-                  <span className="dt-topo">
-                    <strong>{t.imovel?.titulo}</strong>
-                    <time>{new Date(ultima?.ts || Date.now()).toLocaleDateString("pt-AO", { day: "2-digit", month: "short" })}</time>
-                  </span>
-                  <span className="dt-msg">{outraParte(t)} — {snip}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div className={"cm-shell" + (crmAberta ? " crm-aberta" : "") + (eAnunciante ? "" : " sem-crm")}>
+          {/* LISTA */}
+          <section className="cm-lista" aria-label="Lista de conversas">
+            <div className="cm-lb-head">
+              <h3>{eAnunciante ? "Clientes" : "Conversas"} <span>{visiveis.length}</span></h3>
+              <div className="cm-busca">
+                <i className="ph ph-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" placeholder="Procurar cliente ou imóvel..." aria-label="Procurar conversa" value={busca} onChange={(e) => setBusca(e.target.value)} />
+              </div>
+            </div>
+            <div className="cm-itens" role="list">
+              {visiveis.map((t) => {
+                const nova = threadsNaoLidasDe(user.email).some((x) => x.id === t.id);
+                const cr = lerCrm(t.id);
+                const ultima = t.msgs[t.msgs.length - 1];
+                const txt = ultima?.texto || "";
+                const snip = (papelUser(t) === (ultima?.de || "") ? "Tu: " : "") + txt.slice(0, 46) + (txt.length > 46 ? "…" : "");
+                return (
+                  <button className={"cm-conv" + (aberta === t.id ? " on" : "")} type="button" key={t.id} onClick={() => abrir(t)} aria-current={aberta === t.id ? "true" : undefined}>
+                    <span className={"cm-avatar " + (cr.temp || "morno")}>{iniciais(outraParte(t))}</span>
+                    <span className="cm-tudo">
+                      <span className="cm-l1">
+                        <b>{outraParte(t)}</b>
+                        <time>{new Date(ultima?.ts || Date.now()).toLocaleDateString("pt-AO", { day: "2-digit", month: "short" })}</time>
+                      </span>
+                      <span className="cm-l2">
+                        <span className="cm-snip">{t.imovel?.titulo} — {snip}</span>
+                        {nova && <span className="cm-badge" aria-label="Não lida">●</span>}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+              {visiveis.length === 0 && <p className="cm-sem">Nenhuma conversa corresponde à procura.</p>}
+            </div>
+          </section>
 
-          <div className="dt-chat">
+          {/* CHAT */}
+          <section className="cm-chat" aria-label="Conversa">
+            <div className="cm-progresso" role="tablist" aria-label="Fases da conversa">
+              {eAnunciante && FASES_CONVERSA.map((f, i) => (
+                <button key={f} type="button" className={"cm-passo" + (crm && i < crm.fase ? " done" : "") + (crm && i === crm.fase ? " atual" : "")} onClick={() => atCrm({ fase: i })} aria-pressed={crm?.fase === i}>
+                  <span className="cm-passo-bar"></span>
+                  <span className="cm-passo-txt"><i className="ph ph-check-circle" aria-hidden="true"></i>{f}</span>
+                </button>
+              ))}
+            </div>
+
             {tAbrir ? (
               <>
-                <div className="dt-chat-topo">
-                  <div>
-                    <b>{tAbrir.imovel?.titulo}</b>
-                    <span>com {outraParte(tAbrir)}</span>
+                <div className="cm-chat-topo">
+                  <span className={"cm-avatar " + (crm?.temp || "morno")}>{iniciais(outraParte(tAbrir))}</span>
+                  <div className="cm-quemo">
+                    <b>{outraParte(tAbrir)}</b>
+                    <small><i className="ph ph-house-line" aria-hidden="true"></i>{tAbrir.imovel?.titulo}</small>
                   </div>
-                  <button className="dash-mini" type="button" onClick={() => setAberta(null)}>← Lista</button>
+                  <div className="cm-acoes">
+                    {eAnunciante && <span className={"cm-pill " + (crm?.temp || "morno")}><i className={"ph " + TEMP_ICONS[crm?.temp || "morno"]} aria-hidden="true"></i>{crm?.temp || "morno"}</span>}
+                    <button className="dash-btn mini verde" type="button" onClick={agendarVisita}><i className="ph ph-calendar-plus" aria-hidden="true"></i>Agendar</button>
+                    {eAnunciante && <button className="dash-btn mini" type="button" onClick={() => setCrmAberta(!crmAberta)} aria-expanded={crmAberta}><i className="ph ph-magic-wand" aria-hidden="true"></i>Assistente</button>}
+                  </div>
                 </div>
-                <div className="dmsgs">
-                  {tAbrir.msgs.map((m, i) => (
-                    <div className={`dmsg ${m.de === papelUser(tAbrir) ? "meu" : ""}`} key={i}>
-                      {m.auto ? <small>Resposta automática (demo)</small> : <small>{m.de === "comprador" ? tAbrir.comprador?.nome : tAbrir.anunciante?.nome}</small>}
-                      <p>{m.texto}</p>
-                      <time>{new Date(m.ts).toLocaleString("pt-AO", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</time>
-                    </div>
-                  ))}
+
+                <div className="cm-fundo">
+                  {/* resumo — onde ficámos (apenas anunciante) */}
+                  {eAnunciante && (
+                    <aside className="cm-resumo">
+                      <h4><i className="ph ph-info" aria-hidden="true"></i>Onde ficámos</h4>
+                      {(crm?.resumo || []).length === 0 && <p className="cm-resumo-vazio">Sem anotações — usa o assistente à direita.</p>}
+                      <ul>{(crm?.resumo || []).map((r) => (
+                        <li key={r.txt}><i className="ph ph-record" aria-hidden="true"></i>{r.txt}</li>
+                      ))}</ul>
+                      {crm?.prox ? (
+                        <div className="cm-proximo">
+                          <i className="ph ph-flag-fill" aria-hidden="true"></i>
+                          <b>{crm.prox.dia}</b>
+                          <span>{crm.prox.txt}</span>
+                          <button type="button" onClick={concluirProx} title="Marcar como feito" aria-label="Marcar próximo passo como feito"><i className="ph ph-check" aria-hidden="true"></i></button>
+                        </div>
+                      ) : (
+                        <p className="cm-proximo-vazio"><i className="ph ph-check-circle" aria-hidden="true"></i>Nenhuma ação pendente.</p>
+                      )}
+                    </aside>
+                  )}
+                  <div className="cm-msgs">
+                    {tAbrir.msgs.map((m, i) => (
+                      <div className={"cm-fila " + (m.de === papelUser(tAbrir) ? "pra" : "")} key={i}>
+                        <div className="cm-bub">
+                          {m.auto ? <small>Resposta automática (demo)</small> : m.de !== papelUser(tAbrir) && <small>{m.de === "comprador" ? tAbrir.comprador?.nome : tAbrir.anunciante?.nome}</small>}
+                          <p>{m.texto}</p>
+                          <time>{new Date(m.ts).toLocaleTimeString("pt-AO", { hour: "2-digit", minute: "2-digit" })}<i className="ph ph-check-all" aria-hidden="true"></i></time>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="denviar">
-                  <input className="dfield" type="text" placeholder="Escreve a resposta…" value={texto} maxLength="600" onChange={(e) => setTexto(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") enviar(); }} />
-                  <button className="dash-btn prim" type="button" onClick={enviar}>Enviar</button>
-                </div>
+
+                <footer className="cm-composer">
+                  <div className="cm-sugestoes">
+                    {SUGESTOES.map((s) => (
+                      <button key={s} type="button" onClick={() => { setTexto(s); }}><i className="ph ph-chats-circle" aria-hidden="true"></i>{s.slice(0, 22)}…</button>
+                    ))}
+                  </div>
+                  <div className="cm-envio">
+                    <input className="dfield" type="text" placeholder="Escreve a tua mensagem..." value={texto} maxLength="600" onChange={(e) => setTexto(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") enviar(); }} aria-label="Mensagem" />
+                    <button className="dash-btn prim" type="button" onClick={enviar} disabled={!texto.trim()}><i className="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i>Enviar</button>
+                  </div>
+                </footer>
               </>
             ) : (
-              <div className="dt-chat-vazio">
+              <div className="cm-chat-vazio">
                 <b>Escolhe uma conversa</b>
                 <span>Toca numa conversa na lista para leres e responderes.</span>
               </div>
             )}
-          </div>
+          </section>
+
+          {/* ASSISTENTE / CRM — apenas para anunciante */}
+          {eAnunciante && (
+            <aside className={"cm-crm" + (crmAberta ? " aberta" : "")} aria-label="Assistente de negócio">
+            <div className="cm-crm-head">
+              <h3><i className="ph ph-magic-wand" aria-hidden="true"></i>Assistente de Negócio</h3>
+              <p>Sigue os passos para qualificar o cliente e fechar a venda.</p>
+              <div className="cm-temps" role="group" aria-label="Temperatura do lead">
+                {[["quente", "ph-fire"], ["morno", "ph-sun"], ["frio", "ph-snowflake"]].map(([t, ic]) => (
+                  <button key={t} type="button" className={"cm-tchip" + (crm?.temp === t ? " on" : "")} data-t={t} onClick={() => atCrm({ temp: t })}>
+                    <i className={"ph " + ic} aria-hidden="true"></i>{t}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="cm-block">
+              <h4><i className="ph ph-flag-checkered" aria-hidden="true"></i>O que fazer agora</h4>
+              {crm?.prox ? (
+                <div className="cm-prox-atual">
+                  <i className="ph ph-flag-fill" aria-hidden="true"></i>
+                  <span><b>{crm.prox.dia}</b>{crm.prox.txt}</span>
+                  <button type="button" onClick={concluirProx} aria-label="Concluir passo"><i className="ph ph-check" aria-hidden="true"></i></button>
+                </div>
+              ) : (
+                <p className="cm-prox-empty"><i className="ph ph-check-circle" aria-hidden="true"></i>Tudo em dia</p>
+              )}
+              <div className="cm-add">
+                <input type="text" placeholder="Adicionar nova tarefa..." onKeyDown={(e) => { if (e.key === "Enter" && e.target.value.trim()) { atCrm({ prox: { dia: "Por marcar", txt: e.target.value.trim() } }); e.target.value = ""; } }} aria-label="Nova tarefa" />
+                <button type="button" onClick={(e) => { const inp = e.target.closest(".cm-add").querySelector("input"); if (inp.value.trim()) { atCrm({ prox: { dia: "Por marcar", txt: inp.value.trim() } }); inp.value = ""; } }} aria-label="Criar passo"><i className="ph ph-plus" aria-hidden="true"></i></button>
+              </div>
+            </div>
+
+            <div className="cm-block">
+              <h4><i className="ph ph-check-square-offset" aria-hidden="true"></i>Qualificação do cliente</h4>
+              {(crm?.resumo || []).length === 0 && <p className="cm-vazio-nota">Sem notas de qualificação.</p>}
+              <ul className="cm-checklist">
+                {(crm?.resumo || []).map((r, i) => (
+                  <li key={i} className={r.done ? "done" : ""}>
+                    <button type="button" onClick={() => { const nx = [...crm.resumo]; nx[i] = { ...r, done: !r.done }; atCrm({ resumo: nx }); }} aria-label={r.done ? "Desmarcar" : "Marcar"}>
+                      <i className={"ph " + (r.done ? "ph-check-circle-fill" : "ph-circle")} aria-hidden="true"></i>
+                    </button>
+                    <span>{r.txt}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="cm-add">
+                <input type="text" placeholder="Adicionar nota de qualificação..." onKeyDown={(e) => { if (e.key === "Enter" && e.target.value.trim()) { atCrm({ resumo: [...(crm?.resumo || []), { txt: e.target.value.trim(), done: false }] }); e.target.value = ""; } }} aria-label="Nova nota de qualificação" />
+                <button type="button" onClick={(e) => { const inp = e.target.closest(".cm-add").querySelector("input"); if (inp.value.trim()) { atCrm({ resumo: [...(crm?.resumo || []), { txt: inp.value.trim(), done: false }] }); inp.value = ""; } }} aria-label="Acrescentar nota"><i className="ph ph-plus" aria-hidden="true"></i></button>
+              </div>
+            </div>
+
+            <div className="cm-block">
+              <h4><i className="ph ph-user-focus" aria-hidden="true"></i>Perfil do cliente</h4>
+              <dl className="cm-perfil">
+                <div><dt>Procura</dt><dd>{crm?.perfil?.procura || "—"}</dd></div>
+                <div><dt>Orçamento</dt><dd>{crm?.perfil?.orcamento || "—"}</dd></div>
+              </dl>
+              <div className="cm-add">
+                <input type="text" placeholder="Procura: comprar · moradia..." onKeyDown={(e) => { if (e.key === "Enter" && e.target.value.trim()) { atPerfil({ procura: e.target.value.trim() }); e.target.value = ""; } }} aria-label="Procura do cliente" />
+                <button type="button" aria-label="Gravar procura"><i className="ph ph-plus" aria-hidden="true"></i></button>
+              </div>
+              <div className="cm-add" style={{ marginTop: 8 }}>
+                <input type="text" placeholder="Orçamento: Kz 25–30 M..." onKeyDown={(e) => { if (e.key === "Enter" && e.target.value.trim()) { atPerfil({ orcamento: e.target.value.trim() }); e.target.value = ""; } }} aria-label="Orçamento do cliente" />
+                <button type="button" aria-label="Gravar orçamento"><i className="ph ph-plus" aria-hidden="true"></i></button>
+              </div>
+              {(crm?.perfil?.bairros || []).length > 0 && (
+                <div className="cm-bairros">
+                  {crm.perfil.bairros.map((b) => <span key={b} className="cm-bchip"><i className="ph ph-map-pin" aria-hidden="true"></i>{b}</span>)}
+                </div>
+              )}
+              <div className="cm-add" style={{ marginTop: 8 }}>
+                <input type="text" placeholder="Bairros de interesse..." onKeyDown={(e) => { if (e.key === "Enter" && e.target.value.trim()) { atPerfil({ bairros: [...(crm?.perfil?.bairros || []), e.target.value.trim()] }); e.target.value = ""; } }} aria-label="Bairros de interesse" />
+                <button type="button" aria-label="Gravar bairro"><i className="ph ph-plus" aria-hidden="true"></i></button>
+              </div>
+            </div>
+
+            <div className="cm-block">
+              <h4><i className="ph ph-tag" aria-hidden="true"></i>Etiquetas</h4>
+              <div className="cm-tags">
+                {(crm?.tags || []).map((t) => <span key={t} className="cm-tag">#{t}</span>)}
+                {(crm?.tags || []).length === 0 && <span className="cm-vazio-nota">Sem etiquetas ainda.</span>}
+              </div>
+              <div className="cm-add">
+                <input type="text" placeholder="Nova etiqueta..." onKeyDown={(e) => { if (e.key === "Enter" && e.target.value.trim()) { atCrm({ tags: [...(crm?.tags || []), e.target.value.trim().toLowerCase()] }); e.target.value = ""; } }} aria-label="Nova etiqueta" />
+                <button type="button" onClick={(e) => { const inp = e.target.closest(".cm-add").querySelector("input"); if (inp.value.trim()) { atCrm({ tags: [...(crm?.tags || []), inp.value.trim().toLowerCase()] }); inp.value = ""; } }} aria-label="Adicionar etiqueta"><i className="ph ph-plus" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </aside>
+          )}
         </div>
       )}
     </>
@@ -585,7 +789,7 @@ function TabVisitas({ user, foco }) {
                                 </button>
                               )}
                               {v.estado !== "pedida" && (
-                                <Link className="dash-btn mini" href={`/imovel/${v.imovel?.id}`}>Ver imóvel</Link>
+                                <Link className="dash-btn mini" href={v.imovel ? `/app?imovel=${v.imovel.id}` : "/app"}>Ver imóvel</Link>
                               )}
                             </div>
                           </div>
@@ -662,28 +866,20 @@ function TabAnuncios({ user }) {
 
 /* ---------- Tab Meus imóveis (comprador) ---------- */
 function TabComprador() {
-  const [favs, setFavs] = useState(() => listings.filter((l) => idsFavoritos().includes(l.id)));
-  const [hist, setHist] = useState(() => listings.filter((l) => idsVistos().includes(l.id)).slice(0, 3));
+  const [hist] = useState(() => listings.filter((l) => idsVistos().includes(l.id)).slice(0, 3));
   const [recs] = useState(() => faker.helpers.shuffle(listings).slice(0, 3));
 
   return (
     <>
-      <h2 className="dash-h2">Favoritos</h2>
-      {favs.length === 0 ? (
+      <h2 className="dash-h2">Vistos recentemente</h2>
+      {hist.length === 0 ? (
         <div className="dash-vazio">
-          <strong>Sem favoritos ainda.</strong>
-          <span>Toca no coração nos imóveis que gostares — aparecem aqui para não perderes.</span>
-          <Link className="dash-btn prim" href="/imoveis">Explorar imóveis</Link>
+          <strong>Ainda não viste imóveis.</strong>
+          <span>Abre imóveis na aplicação — o histórico dos últimos que viste fica aqui.</span>
+          <Link className="dash-btn prim" href="/app">Explorar imóveis</Link>
         </div>
       ) : (
-        <ListingGrid listings={favs} />
-      )}
-
-      {hist.length > 0 && (
-        <>
-          <h2 className="dash-h2">Vistos recentemente</h2>
-          <ListingGrid listings={hist} />
-        </>
+        <ListingGrid listings={hist} />
       )}
 
       <h2 className="dash-h2">
@@ -891,8 +1087,34 @@ function TabConta({ user, onUser, irPara }) {
     router.push("/");
   };
 
+  const tornarAnunciante = () => {
+    const novo = { ...user, tipo: "anunciante" };
+    saveLocalUser(novo);
+    onUser(novo);
+    setNota({ txt: "Com conta anunciante: já podes anunciar e gerir imóveis.", erro: false });
+    irPara && irPara("anuncios");
+  };
+
   return (
     <div className="dconta">
+      {modo !== "anunciante" && (
+        <section className="dconta-promo">
+          <div className="dconta-promo-txt">
+            <h2><i className="ph ph-storefront" aria-hidden="true"></i>Torna-te anunciante</h2>
+            <p>Com a conta anunciante desbloqueia tudo o que serve para vender e arrendar imóveis:</p>
+            <ul>
+              <li><i className="ph ph-house-line" aria-hidden="true"></i>Anunciar moradias, apartamentos, terrenos e quartos — com fotos, preço e localização</li>
+              <li><i className="ph ph-users-three" aria-hidden="true"></i>Assistente de conversas para qualificar os interessados e nunca perder um lead</li>
+              <li><i className="ph ph-calendar-check" aria-hidden="true"></i>Organizar visitas e acompanhar o estado de cada negócio (Novo → Fechado)</li>
+              <li><i className="ph ph-chart-bar" aria-hidden="true"></i>Estatísticas de contactos por anúncio e planos para dar destaque</li>
+            </ul>
+          </div>
+          <div className="dconta-promo-cta">
+            <button className="dash-btn prim" type="button" onClick={tornarAnunciante}>Tornar-me anunciante</button>
+            <small>Podes continuar a usar a conta para procurar imóveis como até agora.</small>
+          </div>
+        </section>
+      )}
       <aside className="dconta-perfil">
         <span className="dconta-avatar" aria-hidden="true">{(nome || user.nome || "U").trim()[0].toUpperCase()}</span>
         <strong className="dconta-nome">{nome || user.nome || "Utilizador"}</strong>
@@ -1046,8 +1268,8 @@ function OnboardResumo({ user }) {
         ["Escolhe um plano", Boolean(user.plano && user.plano !== "gratuito"), "/planos"],
       ]
     : [
-        ["Guarda 1 favorito", idsFavoritos().length > 0, "/imoveis"],
-        ["Guarda 1 pesquisa", readPesquisas().length > 0, "/imoveis"],
+        ["Guarda 1 favorito", idsFavoritos().length > 0, "/app"],
+        ["Guarda 1 pesquisa", readPesquisas().length > 0, "/app"],
         ["Fala com 1 anunciante", threadsDe(user.email).length > 0, null],
       ];
   return (
@@ -1064,10 +1286,12 @@ function OnboardResumo({ user }) {
 
 /* ---------- Página ---------- */
 const TABS_M = [["hoje", "Hoje"], ["anuncios", "Anúncios"], ["mensagens", "Conversas"], ["visitas", "Visitas"], ["plano", "Plano"], ["conta", "Conta"]];
-const TABS_C = [["hoje", "Hoje"], ["imoveis", "Imóveis"], ["mensagens", "Conversas"], ["visitas", "Visitas"], ["conta", "Conta"]];
+const TABS_C = [["hoje", "Hoje"], ["vistos", "Vistos"], ["mensagens", "Conversas"], ["visitas", "Visitas"], ["conta", "Conta"]];
+const TAB_ICONS = { hoje: "ph-sun-horizon", vistos: "ph-eye", anuncios: "ph-storefront", imoveis: "ph-house", mensagens: "ph-chats", visitas: "ph-calendar-check", plano: "ph-credit-card", conta: "ph-user-gear", alertas: "ph-bell-ringing", favoritos: "ph-heart" };
 
 export default function DashboardPage() {
   const router = useRouter();
+  const paramsBusca = useSearchParams();
   const [user, setUser] = useState(null);
   const [tab, setTab] = useState("hoje");
   const [foco, setFoco] = useState(null);
@@ -1087,6 +1311,13 @@ export default function DashboardPage() {
     setUser(u);
   }, [router]);
 
+  /* /dashboard?tab=conta — reativo a cliques no avatar/perfil em qualquer ecrã */
+  useEffect(() => {
+    const t = paramsBusca.get("tab");
+    const VALID = new Set(["hoje", "anuncios", "vistos", "mensagens", "visitas", "alertas", "plano", "conta"]);
+    if (t && VALID.has(t)) { setFoco(null); setTab(t); }
+  }, [paramsBusca]);
+
   useEffect(() => {
     setTick((t) => t + 1);
   }, [tab]);
@@ -1098,31 +1329,28 @@ export default function DashboardPage() {
 
   return (
     <section className="dash" id="dashboard">
-      <header className="dash-top">
-        <div className="dash-top-inner">
-          <Link href="/" className="dash-logo" aria-label="casas.ao — página inicial">casas<b>.ao</b><span className="dot" aria-hidden="true"></span></Link>
-          <nav className="dash-tabs" aria-label="Secções do painel">
-            {tabs.map(([id, label]) => (
-              <button key={id} type="button" className={tab === id ? "on" : ""} onClick={() => ir(id)} aria-current={tab === id ? "true" : undefined}>
-                {label}
-                {id === "mensagens" && naoLidasMsgs > 0 && <span className="dsino-badge">{naoLidasMsgs}</span>}
-              </button>
-            ))}
-          </nav>
-          <div className="dash-topo-acoes">
-            <Sino email={user.email} />
-            <MenuUser user={user} />
-            <Link className="dash-btn prim" href="/anunciar">+ Anunciar</Link>
-          </div>
-        </div>
-      </header>
-
+      <nav className="dash-sidenav" aria-label="Secções do painel">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" className={tab === id ? "on" : ""} onClick={() => ir(id)} aria-current={tab === id ? "true" : undefined}>
+            <i className={"ph " + (TAB_ICONS[id] || "ph-pulse")} aria-hidden="true"></i>
+            <span>{label}</span>
+            {id === "mensagens" && naoLidasMsgs > 0 && <span className="dsino-badge">{naoLidasMsgs}</span>}
+          </button>
+        ))}
+      </nav>
       <div className="container dash-main">
-        <p className="dash-ola">Bem-vindo, {user.nome || "utilizador"} · {user.email} · plano {planoPorId(user.plano)?.nome || "Gratuito"}</p>
+        {(tab !== "mensagens" && tab !== "visitas" && tab !== "conta") && (
+          <div className="dash-bem">
+            <h2>
+              Olá, {(user.nome || user.email || "Utilizador").split(/\s+/)[0]}
+              <small>{user.email} · plano {planoPorId(user.plano)?.nome || "Gratuito"}</small>
+            </h2>
+          </div>
+        )}
 
         {tab === "hoje" && <TabHoje user={user} irPara={ir} key={`hj-${tick}`} />}
         {tab === "anuncios" && modo === "anunciante" && <TabAnuncios user={user} key={`ans-${tick}`} />}
-        {(tab === "imoveis" || tab === "favoritos") && <TabComprador key={`favs-${tick}`} />}
+        {(tab === "vistos" || tab === "imoveis" || tab === "favoritos") && <TabComprador key={`favs-${tick}`} />}
         {tab === "mensagens" && <TabMensagens user={user} foco={foco} key={`msg-${tick}`} />}
         {tab === "visitas" && <TabVisitas user={user} foco={foco} key={`vis-${tick}`} />}
         {tab === "alertas" && <TabAlertas user={user} key={`alt-${tick}`} />}
@@ -1132,3 +1360,4 @@ export default function DashboardPage() {
     </section>
   );
 }
+

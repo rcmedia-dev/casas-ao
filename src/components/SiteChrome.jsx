@@ -6,7 +6,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import CookieConsent from "./CookieConsent";
 
-const SEM_CHROME = ["/entrar", "/criar-conta", "/dashboard"];
+const SEM_CHROME = ["/entrar", "/criar-conta", "/dashboard", "/app", "/blog"];
 
 function AnnounceBar() {
   const [closed, setClosed] = useState(true);
@@ -24,7 +24,7 @@ function AnnounceBar() {
         <strong>Casas novas todas as semanas.</strong>{" "}
         A tua próxima casa pode chegar aqui amanhã — descobre primeiro.
       </span>{" "}
-      <a href="/imoveis">Ver as estreias desta semana →</a>
+      <a href="/app">Ver as estreias desta semana →</a>
       <button type="button" className="announce-x" aria-label="Fechar aviso" onClick={close}>✕</button>
     </div>
   );
@@ -43,3 +43,4 @@ export default function SiteChrome({ children }) {
     </>
   );
 }
+

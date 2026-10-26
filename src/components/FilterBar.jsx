@@ -49,12 +49,12 @@ export default function FilterBar() {
     else p.delete(key);
     for (const k of extra) p.delete(k);
     track("filters_applied", { field: key, value: value === EMPTY[key] ? "" : value });
-    router.push("/imoveis" + (p.toString() ? "?" + p.toString() : ""));
+    router.push("/app" + (p.toString() ? "?" + p.toString() : ""));
   }
 
   function clear() {
     track("filters_cleared", {});
-    router.push("/imoveis");
+    router.push("/app");
   }
 
   return (
@@ -128,3 +128,4 @@ export default function FilterBar() {
     </div>
   );
 }
+

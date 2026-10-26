@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 import SiteChrome from "../src/components/SiteChrome";
 
 const SITE = "https://casas.ao";
@@ -35,12 +36,13 @@ export default function RootLayout({ children }) {
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
         rel="stylesheet"
         precedence="default"
       />
       <body>
         <script>{`window.dataLayer=window.dataLayer||[];`}</script>
+        <Script src="https://unpkg.com/@phosphor-icons/web" strategy="afterInteractive" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a className="skip" href="#conteudo">Saltar para o conteúdo</a>
         <SiteChrome>{children}</SiteChrome>

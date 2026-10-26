@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>casas.ao — 10 variações do redesign /app (Descobrir)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+:root{
+  --prim:rgb(7 149 214);
+  --prim-esc:rgb(6 122 175);
+  --prim-suave:rgb(234 243 250);
+  --am:rgb(246 189 5);
+  --lar:rgb(245 112 37);
+  --ver:rgb(26 127 77);
+  --ver-suave:rgb(230 242 236);
+  --txt:rgb(23 34 46);
+  --txt2:rgb(74 90 109);
+  --bord:rgb(223 229 236);
+  --fundo:rgb(242 245 249);
+  --branco:rgb(255 255 255);
+  --r-l:24px;
+  --r-m:16px;
+  --r-s:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--txt);background:var(--fundo);overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select{font-family:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ---------- shell ---------- */
+.demo{display:flex;flex-direction:column;height:100vh}
+.shake{display:flex;flex:1;min-height:0}
+.side{width:80px;background:var(--branco);border-right:1px solid var(--bord);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:26px;flex-shrink:0}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--prim);color:var(--branco);display:flex;align-items:center;justify-content:center;font-size:1.45rem;position:relative}
+.logo::after{content:"";position:absolute;bottom:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--am)}
+.side .navitem{width:56px;height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--txt2);font-size:.62rem;font-weight:600;transition:background .15s,color .15s}
+.side .navitem i{font-size:1.25rem}
+.side .navitem.on{background:var(--prim-suave);color:var(--prim-esc)}
+.avatar{width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--prim) 16%,var(--branco));color:var(--prim-esc);border:2px solid var(--prim);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;margin-top:auto}
+.topo{background:var(--branco);border-bottom:1px solid var(--bord);padding:12px 24px;display:flex;align-items:center;gap:16px;flex-shrink:0;min-height:49px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:10px;background:var(--prim);color:var(--branco);padding:8px 14px;border-radius:8px;z-index:99}
+.skipv{font-size:.72rem;color:var(--txt2);border:1px dashed var(--bord);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.skipv b{color:var(--prim-esc)}
+.content{flex:1;overflow-y:auto;min-width:0;scroll-behavior:smooth}
+
+/* ---------- busca (movida da tela de explorar) ---------- */
+.bsc{display:flex;align-items:center;gap:10px;background:var(--fundo);border:1px solid var(--bord);border-radius:999px;padding:10px 18px;min-width:0;flex:1}
+.bsc i{color:var(--txt2);font-size:1.1rem;flex-shrink:0}
+.bsc input{border:none;background:none;outline:none;flex:1;min-width:120px;font-size:.9rem;color:var(--txt)}
+.bsc input::placeholder{color:var(--txt2)}
+.btnseta{display:flex;align-items:center;gap:8px;background:var(--prim);color:var(--branco);font-weight:600;font-size:.85rem;padding:10px 18px;border-radius:12px;white-space:nowrap;transition:background .15s}
+.btnseta:hover{background:var(--prim-esc)}
+
+/* ---------- cabeçalho de secção ---------- */
+.sech{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sech h2{font-size:1.15rem;font-weight:700;letter-spacing:-.3px}
+.sech p{font-size:.85rem;color:var(--txt2);margin-top:2px}
+.liga{font-size:.85rem;font-weight:600;color:var(--prim);display:inline-flex;align-items:center;gap:5px}
+
+/* ---------- filtros ---------- */
+.fchips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{border:1px solid var(--bord);background:var(--branco);color:var(--txt2);font-size:.82rem;font-weight:600;padding:8px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.fchip i{font-size:.9rem}
+.fchip.on{background:var(--prim);border-color:var(--prim);color:var(--branco)}
+.fchip:hover{border-color:var(--prim)}
+.fgrupo{margin-bottom:18px}
+.fgrupo h5{font-size:.72rem;text-transform:uppercase;letter-spacing:.7px;color:var(--txt2);margin-bottom:9px;font-weight:700}
+.fpreco{display:flex;gap:8px}
+.fpreco input{width:100%;border:1px solid var(--bord);border-radius:var(--r-s);padding:9px 11px;font-size:.83rem;color:var(--txt);background:var(--branco);outline:none}
+.fpreco input:focus{border-color:var(--prim)}
+.ford{border:1px solid var(--bord);border-radius:999px;padding:8px 12px;font-size:.82rem;font-weight:600;color:var(--txt2);background:var(--branco);outline:none;cursor:pointer}
+.btnaplicar{width:100%;background:var(--prim);color:var(--branco);font-weight:700;font-size:.88rem;padding:12px;border-radius:12px;transition:background .15s}
+.btnaplicar:hover{background:var(--prim-esc)}
+.btnlimpar{width:100%;margin-top:8px;color:var(--txt2);font-size:.82rem;font-weight:600;padding:8px}
+.btnlimpar:hover{color:var(--lar)}
+.fcirc{flex-direction:column;gap:6px;background:var(--branco);border:1.5px solid var(--bord);color:var(--txt2);font-size:.78rem;font-weight:600;border-radius:18px;padding:14px 0;width:96px;display:flex;align-items:center;transition:all .15s}
+.fcirc i{font-size:1.35rem;color:var(--prim)}
+.fcirc.on{border-color:var(--prim);color:var(--prim-esc);background:var(--prim-suave)}
+.fcirc:hover{border-color:var(--prim)}
+.sheet{position:fixed;z-index:60;inset:auto 0 0 0;background:var(--branco);border-top:1px solid var(--bord);border-radius:22px 22px 0 0;box-shadow:0 -18px 46px rgb(23 34 46 / .20);padding:22px 30px 26px;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.9,.3,1);max-height:82vh;overflow:auto}
+.sheet.ab{transform:translateY(0)}
+.sheet .peg{width:44px;height:5px;border-radius:99px;background:var(--bord);margin:0 auto 16px}
+
+/* ---------- cards ---------- */
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f-grid .card{display:flex;flex-direction:column;cursor:pointer}
+.f-grid .card[hidden]{display:none}
+.card{background:var(--branco);border:1px solid var(--bord);border-radius:var(--r-m);overflow:hidden;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgb(23 34 46 / .1)}
+.card .cimg{height:150px;position:relative;display:flex;align-items:center;justify-content:center;color:var(--branco);font-size:2.6rem}
+.card .cimg.t-high{height:190px}
+.he{position:absolute;inset:0}
+.he-1{background:linear-gradient(135deg,var(--prim),color-mix(in srgb,var(--prim) 55%,var(--txt)))}
+.he-2{background:linear-gradient(135deg,var(--lar),var(--am))}
+.he-3{background:linear-gradient(150deg,var(--prim-esc),var(--txt))}
+.he-4{background:linear-gradient(135deg,var(--am),color-mix(in srgb,var(--am) 55%,var(--lar)))}
+.he-ic{position:relative;z-index:1;opacity:.9}
+.badge{position:absolute;top:10px;left:10px;font-size:.62rem;font-weight:700;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px;z-index:2}
+.b-ver{background:var(--ver-suave);color:var(--ver)}
+.b-pat{background:color-mix(in srgb,var(--prim) 18%,var(--branco));color:var(--prim-esc)}
+.b-nv{background:color-mix(in srgb,var(--lar) 15%,var(--branco));color:var(--lar)}
+.heart{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:var(--branco);display:flex;align-items:center;justify-content:center;color:var(--txt2);z-index:2;transition:color .15s,transform .15s}
+.heart:hover{transform:scale(1.1)}
+.heart.on{color:var(--lar)}
+.heart i{font-size:1.05rem}
+.cbody{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cprice{display:flex;align-items:center;justify-content:space-between}
+.cprice b{font-size:1.02rem;font-weight:800;color:var(--txt)}
+.cprice small{font-weight:600;color:var(--txt2);font-size:.72rem}
+.cprice i{color:var(--prim);font-size:1.05rem}
+.cbody h3{font-size:.92rem;font-weight:700;line-height:1.35}
+.cbody .z{font-size:.78rem;color:var(--txt2);display:flex;align-items:center;gap:5px}
+.cfeat{display:flex;gap:14px;margin-top:6px;padding-top:10px;border-top:1px solid var(--bord);flex-wrap:wrap}
+.cfeat span{font-size:.74rem;color:var(--txt2);display:flex;align-items:center;gap:5px;font-weight:500}
+.cfeat i{color:var(--prim);font-size:.95rem}
+.rosort{display:flex;align-items:center;gap:10px;margin-left:auto}
+.vempty{display:flex;flex-direction:column;align-items:center;gap:6px;grid-column:1/-1;padding:46px 12px;color:var(--txt2);border:1.5px dashed var(--bord);border-radius:var(--r-m);text-align:center}
+.vempty i{font-size:2rem;color:var(--prim)}
+.vempty b{color:var(--txt)}
+input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none}
+
+/* ---------- pager ---------- */
+.pager{position:fixed;bottom:18px;right:18px;z-index:80;display:flex;align-items:center;gap:8px;background:var(--branco);border:1px solid var(--bord);box-shadow:0 10px 30px rgb(23 34 46 / .14);border-radius:999px;padding:8px 12px}
+.pager button{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--txt2);font-size:1rem}
+.pager button:hover{background:var(--prim-suave);color:var(--prim-esc)}
+.pager .num{font-size:.8rem;font-weight:700;min-width:44px;text-align:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+<div class="demo">
+  <div class="shake">
+    <aside class="side">
+      <a class="logo" href="#" title="casas.ao"><i class="ph-fill ph-house-line"></i></a>
+      <a class="navitem on" href="#"><i class="ph ph-compass"></i>Descobrir</a>
+      <a class="navitem" href="#"><i class="ph ph-magnifying-glass"></i>Buscar</a>
+      <a class="navitem" href="#"><i class="ph ph-heart"></i>Favoritos</a>
+      <a class="navitem" href="#"><i class="ph ph-plus-circle"></i>Anunciar</a>
+      <a class="avatar" href="#" title="Configurações">CT</a>
+    </aside>
+    <div style="display:flex;flex-direction:column;flex:1;min-width:0">
+      <header class="topo" id="topo"></header>
+      <main class="content" id="conteudo"></main>
+    </div>
+  </div>
+</div>
+
+<nav class="pager" aria-label="Navegar variações">
+  <button id="prev" title="Variação anterior" aria-label="Variação anterior"><i class="ph ph-caret-left"></i></button>
+  <span class="num" id="pagnum">1/10</span>
+  <button id="next" title="Próxima" aria-label="Próxima"><i class="ph ph-caret-right"></i></button>
+</nav>
+
+<script>
+"use strict";
+var LISTA = [
+  {t:"Villa T4 c/ piscina", z:"Talatona, Luanda", per:"venda", tipo:"moradia", q:4, wc:4, area:420, preco:185000000, b:"ver", he:"he-1", ic:"ph-house-line"},
+  {t:"Apartamento T3 moderno", z:"Ingombotas, Luanda", per:"venda", tipo:"apartamento", q:3, wc:2, area:145, preco:92500000, b:"pat", he:"he-2", ic:"ph-buildings"},
+  {t:"T2 equipado c/ vista mar", z:"Baía Azul, Benguela", per:"mes", tipo:"apartamento", q:2, wc:2, area:110, preco:480000, b:"ver", he:"he-3", ic:"ph-buildings"},
+  {t:"Terreno murado 800 m²", z:"Viana, Luanda", per:"venda", tipo:"terreno", q:0, wc:0, area:800, preco:28000000, b:"nv", he:"he-4", ic:"ph-tree"},
+  {t:"Moradia V4 c/ quintal", z:"Cavaco, Benguela", per:"venda", tipo:"moradia", q:4, wc:3, area:310, preco:64000000, b:"ver", he:"he-1", ic:"ph-house-line"},
+  {t:"Escritório andar inteiro", z:"Ingombota, Luanda", per:"mes", tipo:"escritorio", q:0, wc:2, area:260, preco:750000, b:"pat", he:"he-3", ic:"ph-briefcase"},
+  {t:"Quarto mobilado", z:"Maianga, Luanda", per:"mes", tipo:"quarto", q:1, wc:1, area:18, preco:85000, b:"nv", he:"he-2", ic:"ph-armchair"},
+  {t:"Apartamento T2 renovado", z:"Lubango centro, Huíla", per:"venda", tipo:"apartamento", q:2, wc:1, area:88, preco:41500000, b:"ver", he:"he-4", ic:"ph-buildings"},
+  {t:"Villa dupla T5, condomínio", z:"Talatona Sul, Luanda", per:"mes", tipo:"moradia", q:5, wc:5, area:520, preco:78000, b:"ver", he:"he-1", ic:"ph-house-line"},
+  {t:"Loft no centro de Luanda", z:"Ingombota, Luanda", per:"mes", tipo:"apartamento", q:1, wc:1, area:62, preco:380000, b:"pat", he:"he-3", ic:"ph-buildings"},
+  {t:"Moradia T3, Mutyalambumba", z:"Cacuaco, Luanda", per:"venda", tipo:"moradia", q:3, wc:2, area:190, preco:39500000, b:"ver", he:"he-2", ic:"ph-house-line"},
+  {t:"Terreno 1.200 m², Zango", z:"Viana, Luanda", per:"venda", tipo:"terreno", q:0, wc:0, area:1200, preco:46000000, b:"nv", he:"he-4", ic:"ph-tree"}
+];
+var fmt = function(n){ return new Intl.NumberFormat("pt-AO").format(n) + " Kz"; };
+var BUSCA_PH = "Buscar por cidade, bairro ou província…";
+var CATEG = [
+  ["moradia","Moradias","ph-house"],
+  ["apartamento","Apartamentos","ph-buildings"],
+  ["terreno","Terrenos","ph-tree"],
+  ["escritorio","Escritórios","ph-briefcase"],
+  ["quarto","Quartos","ph-bed"]
+];
+
+function cardHTML(x){
+  var badge = x.b === "ver" ? '<span class="badge b-ver">Verificado</span>'
+    : x.b === "pat" ? '<span class="badge b-pat">Patrocinado</span>'
+    : '<span class="badge b-nv">Novo</span>';
+  var feats = "";
+  if (x.q >= 1) feats += '<span><i class="ph ph-bed"></i> ' + x.q + ' quartos</span>';
+  if (x.wc >= 1) feats += '<span><i class="ph ph-bathtub"></i> ' + x.wc + ' WC</span>';
+  if (x.area) feats += '<span><i class="ph ph-arrows-out-simple"></i> ' + x.area + ' m²</span>';
+  return '<article class="card" data-tipo="' + x.tipo + '" data-q="' + x.q + '" data-per="' + x.per + '" data-preco="' + x.preco + '" tabindex="0">' +
+    '<div class="cimg"><span class="he ' + x.he + '"></span><i class="ph ' + x.ic + ' he-ic"></i>' + badge +
+    '<button class="heart" type="button" aria-label="Guardar nos favoritos"><i class="ph ph-heart"></i></button></div>' +
+    '<div class="cbody"><div class="cprice"><b>' + fmt(x.preco) + (x.per === "mes" ? ' <small>/mês</small>' : '') + '</b><i class="ph ph-arrow-up-right"></i></div>' +
+    '<h3>' + x.t + '</h3><p class="z"><i class="ph ph-map-pin"></i>' + x.z + '</p>' +
+    '<div class="cfeat">' + feats + '</div></div></article>';
+}
+
+function filtrosHTML(opts){
+  opts = opts || {};
+  return '<div class="fgrupo"><div class="fchips" role="group" aria-label="Tipo de imóvel">' +
+    '<button class="fchip f-tipo on" data-tipo="" type="button"><i class="ph ph-squares-four"></i>Todos</button>' +
+    CATEG.map(function(c){ return '<button class="fchip f-tipo" data-tipo="' + c[0] + '" type="button"><i class="ph ' + c[2] + '"></i>' + c[1] + '</button>'; }).join("") +
+    '</div></div>' +
+    '<div class="fgrupo"><div class="fchips" role="group" aria-label="Quartos">' +
+    '<button class="fchip f-q on" data-q="" type="button">Todos</button>' +
+    '<button class="fchip f-q" data-q="2" type="button">2+</button>' +
+    '<button class="fchip f-q" data-q="3" type="button">3+</button>' +
+    '<button class="fchip f-q" data-q="4" type="button">4+</button>' +
+    '</div></div>' +
+    '<div class="fgrupo"><div class="fpreco">' +
+    '<input class="f-min" type="text" inputmode="numeric" placeholder="Mín. ex.: 10 mil" aria-label="Preço mínimo" />' +
+    '<input class="f-max" type="text" inputmode="numeric" placeholder="Máx. ex.: 50 M" aria-label="Preço máximo" />' +
+    '</div></div>' +
+    (opts.ordenar === false ? '' :
+      '<div class="fgrupo"><select class="ford f-sort" aria-label="Ordenar">' +
+      '<option value="">Ordenar: relevância</option><option value="asc">Preço: mais baixo</option><option value="desc">Preço: mais alto</option></select></div>') +
+    '<button class="btnaplicar f-apply" type="button">Aplicar filtros</button>' +
+    '<button class="btnlimpar f-clear" type="button">Limpar filtros</button>';
+}
+
+function gridHTML(){
+  return '<div class="f-grid igrid">' + LISTA.map(cardHTML).join("") + '</div>';
+}
+
+function parseKz(v){
+  if (!v) return null;
+  var n = parseFloat(v.replace(/\./g, "").replace(",", ".").replace(/[^\d.,]/g, ""));
+  if (isNaN(n)) return null;
+  if (/milh/i.test(v) || /\bm\b/i.test(v)) return Math.round(n * 1000000);
+  return Math.round(n * 1000);
+}
+
+/* ---------- motor de filtros ---------- */
+function ligar(secEl){
+  var grids = Array.prototype.slice.call(secEl.querySelectorAll(".f-grid"));
+  if (!grids.length) return;
+  var tipo = ""; var qMin = 0; var pMin = null; var pMax = null; var ordem = ""; var perSel = "";
+
+  var recalc = function(){
+    grids.forEach(function(grid){
+      var cartoes = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+      var vis = cartoes.filter(function(c){
+        if (tipo && c.dataset.tipo !== tipo) return false;
+        if (qMin && parseInt(c.dataset.q, 10) < qMin) return false;
+        if (perSel && c.dataset.per !== perSel) return false;
+        var p = parseInt(c.dataset.preco, 10);
+        if (pMin !== null && p < pMin) return false;
+        if (pMax !== null && p > pMax) return false;
+        return true;
+      });
+      cartoes.forEach(function(c){ c.hidden = vis.indexOf(c) === -1; });
+      if (ordem){
+        vis.sort(function(a, b){ return (ordem === "asc" ? 1 : -1) * (parseInt(a.dataset.preco, 10) - parseInt(b.dataset.preco, 10)); });
+        vis.forEach(function(c){ grid.appendChild(c); });
+      }
+      Array.prototype.slice.call(grid.querySelectorAll(".vempty")).forEach(function(v){ v.remove(); });
+      if (!cartoes.length) return;
+    });
+    var total = secEl.querySelectorAll(".f-grid .card:not([hidden])").length;
+    secEl.querySelectorAll(".f-conta").forEach(function(e){ e.textContent = total + (total === 1 ? " imóvel" : " imóveis"); });
+    if (!total){
+      var vz = document.createElement("div");
+      vz.className = "vempty";
+      vz.innerHTML = '<i class="ph ph-magnifying-glass"></i><b>Sem resultados</b><span>Nenhum imóvel corresponde a esta combinação de filtros.</span>';
+      grids[0].appendChild(vz);
+    }
+  };
+
+  secEl.querySelectorAll(".f-tipo").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      secEl.querySelectorAll(".f-tipo").forEach(function(o){ o.classList.remove("on"); });
+      ch.classList.add("on"); tipo = ch.dataset.tipo; recalc();
+    });
+  });
+  secEl.querySelectorAll(".f-q").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      secEl.querySelectorAll(".f-q").forEach(function(o){ o.classList.remove("on"); });
+      ch.classList.add("on"); qMin = parseInt(ch.dataset.q, 10) || 0; recalc();
+    });
+  });
+  secEl.querySelectorAll(".f-per").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      secEl.querySelectorAll(".f-per").forEach(function(o){ o.classList.remove("on"); });
+      ch.classList.add("on"); perSel = ch.dataset.per;
+      secEl.querySelectorAll(".f-tipo").forEach(function(o){ o.classList.toggle("on", o.dataset.tipo === ""); });
+      tipo = ""; recalc();
+    });
+  });
+  var aplicarPreco = function(){
+    var mn = secEl.querySelector(".f-min"); var mx = secEl.querySelector(".f-max");
+    pMin = mn ? parseKz(mn.value) : null;
+    pMax = mx ? parseKz(mx.value) : null;
+    recalc();
+  };
+  var limpar = function(){
+    tipo = ""; qMin = 0; pMin = pMax = null; ordem = ""; perSel = "";
+    secEl.querySelectorAll(".f-tipo").forEach(function(c){ c.classList.toggle("on", c.dataset.tipo === ""); });
+    secEl.querySelectorAll(".f-q").forEach(function(c){ c.classList.toggle("on", c.dataset.q === ""); });
+    secEl.querySelectorAll(".f-per").forEach(function(c){ c.classList.remove("on"); });
+    secEl.querySelectorAll(".f-min,.f-max").forEach(function(i){ i.value = ""; });
+    secEl.querySelectorAll(".f-sort").forEach(function(s){ s.value = ""; });
+    recalc();
+  };
+  var ap = secEl.querySelector(".f-apply");
+  if (ap) ap.addEventListener("click", aplicarPreco);
+  secEl.querySelectorAll(".f-min,.f-max").forEach(function(i){
+    i.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); aplicarPreco(); } });
+  });
+  var cl = secEl.querySelector(".f-clear");
+  if (cl) cl.addEventListener("click", limpar);
+  secEl.querySelectorAll(".f-sort").forEach(function(st){
+    st.addEventListener("change", function(){ ordem = st.value; recalc(); });
+  });
+  secEl.addEventListener("click", function(e){
+    var h = e.target.closest(".heart");
+    if (!h) return;
+    e.preventDefault();
+    h.classList.toggle("on");
+    var ic = h.querySelector("i");
+    ic.className = h.classList.contains("on") ? "ph-fill ph-heart" : "ph ph-heart";
+  });
+  recalc();
+}
+
+var BUSCAC = '<form class="bsc" onsubmit="return false" role="search"><i class="ph ph-magnifying-glass"></i><input type="search" placeholder="' + BUSCA_PH + '" aria-label="Buscar imóveis" /><button class="btnseta" style="padding:8px 16px" type="button">Buscar</button></form>';
+var BUSCSS = '<form class="bsc" onsubmit="return false" role="search"><i class="ph ph-magnifying-glass"></i><input type="search" placeholder="' + BUSCA_PH + '" aria-label="Buscar imóveis" /></form>';
+
+/* ---------- folha de filtros (bottom sheet) ---------- */
+function abrirFolha(secEl){
+  var folha = secEl.querySelector(".sheet");
+  if (!folha) return null;
+  var botao = secEl.querySelector(".f-open");
+  if (botao) botao.addEventListener("click", function(){ folha.classList.toggle("ab"); });
+  return folha;
+}
+
+/* ================= VARIAÇÕES ================= */
+var VAR = {};
+
+VAR[1] = {
+  nome: "Hero compacto + filtro lateral",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>1</b> de 10 — filtro lateral fixo</label>',
+  html: function(){
+    return '<section style="padding:26px 28px">' +
+      '<div style="display:flex;gap:22px;align-items:flex-start">' +
+      '<div style="flex:1;min-width:0">' +
+      '<h1 style="font-size:1.55rem;font-weight:800;letter-spacing:-.6px;max-width:540px">Descobre imóveis perto de ti, <span style="color:var(--prim)">sem complicação</span>.</h1>' +
+      '<p style="color:var(--txt2);margin:8px 0 18px;font-size:.92rem">Arrendamento e venda em Luanda, Benguela, Huíla e todo o país — tudo verificado pela equipa casas.ao.</p>' +
+      BUSCAC.replace("</form>", '<button class="btnseta" style="padding:8px 16px" type="submit"><i class="ph ph-arrow-right"></i>Buscar</button></form>') +
+      '<div class="sech" style="margin-top:26px"><div><h2>Imóveis para ti</h2><p class="f-conta">12 imóveis</p></div><a class="liga" href="#conteudo">Ver tudo <i class="ph ph-caret-right"></i></a></div>' +
+      gridHTML() + '</div>' +
+      '<aside style="width:255px;flex-shrink:0;background:var(--branco);border:1px solid var(--bord);border-radius:var(--r-m);padding:18px">' +
+      '<h4 style="font-size:.95rem;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:16px"><i class="ph ph-faders" style="color:var(--prim)"></i>Filtros</h4>' +
+      filtrosHTML() + '</aside></div></section>';
+  }
+};
+
+VAR[2] = {
+  nome: "Barra sticky de filtros",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>2</b> de 10 — filtros em barra sticky</label>',
+  html: function(){
+    return '<div style="position:sticky;top:0;z-index:20;background:var(--branco);border-bottom:1px solid var(--bord);padding:12px 28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">' +
+      BUSCSS.replace("</form>", '<button class="btnseta" style="padding:7px 14px" type="button">Buscar</button></form>').replace("flex:1", "flex:0 1 430px") +
+      '<div class="fchips" style="flex:1;min-width:0;overflow:auto;flex-wrap:nowrap;padding:2px 0">' +
+      '<button class="fchip f-tipo on" data-tipo="" type="button">Todos</button>' +
+      CATEG.map(function(c){ return '<button class="fchip f-tipo" data-tipo="' + c[0] + '" type="button">' + c[1] + '</button>'; }).join("") +
+      '<button class="fchip f-per" data-per="venda" type="button">Comprar</button>' +
+      '<button class="fchip f-per" data-per="mes" type="button">Arrendar</button></div>' +
+      '<select class="ford f-sort" aria-label="Ordenar"><option value="">Ordenar</option><option value="asc">Preço ↑</option><option value="desc">Preço ↓</option></select>' +
+      '</div>' +
+      '<section style="padding:22px 28px"><div class="sech"><div><h2>Imóveis verificados</h2><p class="f-conta">12 imóveis</p></div>' +
+      '<div class="fchips fq">' +
+      '<button class="fchip f-q on" data-q="" type="button">Quartos: Todos</button><button class="fchip f-q" data-q="2" type="button">2+</button><button class="fchip f-q" data-q="3" type="button">3+</button><button class="fchip f-q" data-q="4" type="button">4+</button></div></div>' +
+      gridHTML() + '</section>';
+  }
+};
+
+VAR[3] = {
+  nome: "Busca em destaque com fundo",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>3</b> de 10 — busca hero com fundo</label>',
+  html: function(){
+    return '<section style="position:relative;overflow:hidden;background:linear-gradient(120deg,var(--prim-esc),var(--prim));padding:48px 40px 64px;color:var(--branco)">' +
+      '<div style="position:absolute;right:-70px;top:-40px;width:340px;height:340px;border-radius:50%;background:rgb(246 189 5 / .18)"></div>' +
+      '<div style="position:absolute;left:30%;bottom:-90px;width:230px;height:230px;border-radius:50%;background:rgb(255 255 255 / .08)"></div>' +
+      '<h1 style="font-size:1.95rem;font-weight:800;max-width:480px;letter-spacing:-.8px">A casa que procuras está a poucos cliques.</h1>' +
+      '<p style="margin-top:10px;max-width:440px;color:rgb(255 255 255 / .85);font-size:.95rem">Mais de três mil imóveis verificados, do quarto de estudante à villa com piscina.</p>' +
+      '<form class="bsc" style="background:var(--branco);max-width:640px;margin-top:26px;height:56px;border-radius:999px;box-shadow:0 14px 34px rgb(23 34 46 / .28);flex:none" onsubmit="return false" role="search">' +
+      '<i class="ph ph-magnifying-glass" style="font-size:1.3rem;color:var(--prim)"></i><input type="search" placeholder="' + BUSCA_PH + '" style="font-size:.95rem" aria-label="Buscar imóveis" />' +
+      '<button class="btnseta" style="height:42px;border-radius:999px" type="button">Buscar</button></form></section>' +
+      '<section style="padding:24px 28px">' +
+      '<div class="fchips" style="margin-bottom:16px">' +
+      '<button class="fchip f-tipo on" data-tipo="" type="button">Todos</button>' +
+      CATEG.map(function(c){ return '<button class="fchip f-tipo" data-tipo="' + c[0] + '" type="button"><i class="ph ' + c[2] + '"></i>' + c[1] + '</button>'; }).join("") +
+      '<select class="ford f-sort" aria-label="Ordenar" style="margin-left:auto"><option value="">Ordenar</option><option value="asc">Preço ↑</option><option value="desc">Preço ↓</option></select></div>' +
+      '<div style="display:flex;gap:18px;margin-top:6px"><div style="flex:1;min-width:0">' +
+      '<div class="sech"><div><h2>Resultados recentes</h2><p class="f-conta">12 imóveis</p></div></div>' + gridHTML() + '</div>' +
+      '<aside style="width:250px;flex-shrink:0;background:var(--branco);border:1px solid var(--bord);border-radius:var(--r-m);padding:18px;align-self:start;position:sticky;top:12px">' +
+      '<h4 style="font-size:.95rem;font-weight:800;margin-bottom:14px">Refinar</h4>' +
+      '<div class="fgrupo"><div class="fchips"><button class="fchip f-q on" data-q="" type="button">Todos</button><button class="fchip f-q" data-q="2" type="button">2+</button><button class="fchip f-q" data-q="3" type="button">3+</button><button class="fchip f-q" data-q="4" type="button">4+</button></div></div>' +
+      '<div class="fgrupo"><div class="fpreco"><input class="f-min" type="text" placeholder="Mín." aria-label="Preço mínimo" /><input class="f-max" type="text" placeholder="Máx." aria-label="Preço máximo" /></div></div>' +
+      '<button class="btnaplicar f-apply" type="button">Aplicar</button><button class="btnlimpar f-clear" type="button">Limpar</button></aside>' +
+      '</div></section>';
+  }
+};
+
+VAR[4] = {
+  nome: "Lista + mapa",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>4</b> de 10 — lista + mapa</label>',
+  html: function(){
+    return '<div style="display:flex;gap:20px;padding:20px 24px;height:100%">' +
+      '<div style="flex:1.25;min-width:0;display:flex;flex-direction:column;gap:14px">' +
+      BUSCAC.replace('style="padding:8px 16px"', 'style="padding:7px 14px"').replace('flex:1', '') +
+      '<div class="fchips" style="overflow:auto;flex-wrap:nowrap;padding:2px 0">' +
+      '<button class="fchip f-tipo on" data-tipo="" type="button">Todos</button>' +
+      CATEG.map(function(c){ return '<button class="fchip f-tipo" data-tipo="' + c[0] + '" type="button">' + c[1] + '</button>'; }).join("") +
+      '<button class="fchip f-per" data-per="venda" type="button">Comprar</button>' +
+      '<button class="fchip f-per" data-per="mes" type="button">Arrendar</button>' +
+      '<button class="fchip f-q" data-q="2" type="button">2+ quartos</button>' +
+      '<button class="fchip f-q" data-q="3" type="button">3+ quartos</button>' +
+      '<button class="fchip f-q" data-q="4" type="button">4+ quartos</button></div>' +
+      '<p style="font-size:.82rem;color:var(--txt2)"><span class="f-conta">12 imóveis</span> · clica no coração para guardar</p>' +
+      '<div class="f-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;overflow:auto;padding-bottom:20px">' +
+      LISTA.map(cardHTML).join("") + '</div></div>' +
+      '<aside style="flex:1;min-width:0;border-radius:var(--r-m);overflow:hidden;position:relative;background:linear-gradient(150deg,var(--prim-suave),var(--fundo));border:1px solid var(--bord)">' +
+      '<div style="position:absolute;inset:0;background-image:radial-gradient(circle,rgb(11 61 115 / .08) 1px,transparent 1px);background-size:26px 26px"></div>' +
+      '<div style="position:absolute;top:16px;left:16px;background:var(--branco);border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:700;color:var(--prim-esc);box-shadow:0 6px 18px rgb(23 34 46 / .12)"><i class="ph ph-map-pin" style="vertical-align:-2px"></i> Luanda · Talatona · Benguela</div>' +
+      '<div style="position:absolute;left:42%;top:40%;width:70px;height:70px;transform:translate(-50%,-50%);border-radius:50%;background:var(--prim);color:var(--branco);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 10px 24px rgb(7 149 214 / .45)"><span style="font-size:1.05rem">98</span><span style="font-size:.58rem;font-weight:700">imóveis</span></div>' +
+      '<div style="position:absolute;right:16px;bottom:16px;left:16px;background:var(--branco);border-radius:var(--r-m);padding:12px;display:flex;gap:12px;box-shadow:0 12px 28px rgb(23 34 46 / .16)">' +
+      '<span class="he-1" style="width:64px;height:64px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--branco);font-size:1.5rem"><i class="ph ph-house-line"></i></span>' +
+      '<div style="min-width:0"><b style="font-size:.9rem">Villa T4 c/ piscina</b><p style="font-size:.76rem;color:var(--txt2)">Talatona, Luanda · 420 m²</p><b style="color:var(--prim-esc);font-size:.88rem">185.000.000 Kz</b></div></div>' +
+      '</aside></div>';
+  }
+};
+
+VAR[5] = {
+  nome: "Destaques + folha de filtros",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>5</b> de 10 — destaques + folha de filtros</label>',
+  html: function(){
+    return '<section style="padding:24px 28px">' +
+      '<div class="sech"><div><h1 style="font-size:1.4rem;font-weight:800;letter-spacing:-.5px">Escolhas de hoje</h1><p>Sugeridas para ti em função dos teus últimos interesses</p></div>' +
+      '<button class="btnseta f-open" type="button"><i class="ph ph-faders"></i>Filtros <i class="ph ph-caret-down"></i></button></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">' +
+      LISTA.slice(0, 3).map(function(x){ return cardHTML(x).replace('.cimg"', '.cimg t-high"').replace('class="cimg"', 'class="cimg t-high"'); }).join("") +
+      '</div>' +
+      '<div class="sech" style="margin-top:30px"><div><h2>Tudo o resto</h2><p class="f-conta">12 imóveis no total</p></div></div>' +
+      '<div class="f-grid igrid">' + LISTA.map(cardHTML).join("") + '</div>' +
+      '<div class="sheet">' +
+      '<div class="peg"></div>' + filtrosHTML({ ordenar:false }) + '</div></section>';
+  }
+};
+
+VAR[6] = {
+  nome: "Portal clássico",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>6</b> de 10 — portal clássico</label>',
+  html: function(){
+    return '<div style="display:flex;height:100%">' +
+      '<aside style="width:280px;flex-shrink:0;background:var(--branco);border-right:1px solid var(--bord);padding:22px;overflow:auto">' +
+      '<form class="bsc" style="background:var(--fundo);margin-bottom:20px" onsubmit="return false" role="search"><i class="ph ph-magnifying-glass"></i><input type="search" placeholder="' + BUSCA_PH + '" aria-label="Buscar imóveis" /></form>' +
+      '<h4 style="font-size:1rem;font-weight:800;margin-bottom:16px">Filtros</h4>' + filtrosHTML() + '</aside>' +
+      '<section style="flex:1;min-width:0;overflow:auto;padding:24px 28px">' +
+      '<div class="sech"><div><h2>Imóveis em Angola</h2><p class="f-conta">12 imóveis encontrados</p></div>' +
+      '<div class="fchips fq"><button class="fchip f-q on" data-q="" type="button">Todos</button><button class="fchip f-q" data-q="2" type="button">2+</button><button class="fchip f-q" data-q="3" type="button">3+</button><button class="fchip f-q" data-q="4" type="button">4+</button></div></div>' +
+      gridHTML() + '</section></div>';
+  }
+};
+
+VAR[7] = {
+  nome: "Categorias em círculos",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>7</b> de 10 — categorias em círculos</label>',
+  html: function(){
+    return '<section style="padding:26px 28px">' +
+      '<div style="display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap">' +
+      '<h1 style="font-size:1.5rem;font-weight:800;letter-spacing:-.5px">O que procuras?</h1>' +
+      '<form class="bsc" style="max-width:420px;background:var(--branco)" onsubmit="return false" role="search"><i class="ph ph-magnifying-glass" style="color:var(--prim)"></i><input type="search" placeholder="' + BUSCA_PH + '" aria-label="Buscar imóveis" /></form></div>' +
+      '<div class="fchips" style="gap:20px;margin:18px 0 8px;flex-wrap:wrap">' +
+      '<button class="f-tipo on fcirc" data-tipo="" type="button"><i class="ph ph-squares-four"></i><span>Todos</span></button>' +
+      CATEG.map(function(c){ return '<button class="f-tipo fcirc" data-tipo="' + c[0] + '" type="button"><i class="ph ' + c[2] + '"></i><span>' + c[1] + '</span></button>'; }).join("") +
+      '</div>' +
+      '<div class="sech" style="margin-top:14px"><div><h2>Mostrando <span class="f-conta" style="color:var(--prim)">12 imóveis</span></h2></div>' +
+      '<div class="rosort"><div class="fchips fq"><button class="fchip f-q" data-q="2" type="button">2+</button><button class="fchip f-q" data-q="3" type="button">3+</button><button class="fchip f-q" data-q="4" type="button">4+</button></div>' +
+      '<select class="ford f-sort" aria-label="Ordenar"><option value="">Relevância</option><option value="asc">Preço ↑</option><option value="desc">Preço ↓</option></select></div></div>' +
+      gridHTML() + '</section>';
+  }
+};
+
+VAR[8] = {
+  nome: "Carrosséis por zona",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>8</b> de 10 — carrosséis por zona</label>',
+  html: function(){
+    var zonas = [];
+    LISTA.forEach(function(x){ var z = x.z.split(",")[0]; if (zonas.indexOf(z) === -1) zonas.push(z); });
+    return '<section style="padding:24px 28px">' +
+      '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">' +
+      '<h1 style="font-size:1.45rem;font-weight:800;letter-spacing:-.5px;flex:0 0 auto">Por onde começo?</h1>' +
+      '<form class="bsc" style="flex:1;min-width:260px;max-width:460px" onsubmit="return false" role="search"><i class="ph ph-magnifying-glass"></i><input type="search" placeholder="' + BUSCA_PH + '" aria-label="Buscar imóveis" /></form>' +
+      '<button class="btnseta f-open" type="button"><i class="ph ph-faders"></i>Filtros</button></div>' +
+      '<div class="fchips" style="margin:16px 0 6px">' +
+      '<button class="fchip f-tipo on" data-tipo="" type="button">Todos</button>' +
+      CATEG.map(function(c){ return '<button class="fchip f-tipo" data-tipo="' + c[0] + '" type="button">' + c[1] + '</button>'; }).join("") +
+      '<button class="fchip f-per" data-per="venda" type="button">Comprar</button>' +
+      '<button class="fchip f-per" data-per="mes" type="button">Arrendar</button></div>' +
+      zonas.map(function(zn){
+        var itens = LISTA.filter(function(x){ return x.z.indexOf(zn) === 0; });
+        return '<div class="sech" style="margin-top:20px"><div><h2>' + zn + '</h2><p>' + itens.length + ' imóveis disponíveis</p></div><a class="liga" href="#conteudo">Ver todos <i class="ph ph-caret-right"></i></a></div>' +
+          '<div class="f-grid" style="display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity">' +
+          itens.map(function(x){ return '<div style="flex:0 0 300px;scroll-snap-align:start">' + cardHTML(x) + '</div>'; }).join("") + '</div>';
+      }).join("") +
+      '<div class="sheet"><div class="peg"></div>' + filtrosHTML() + '</div></section>';
+  }
+};
+
+VAR[9] = {
+  nome: "Tabs comprar / arrendar",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>9</b> de 10 — tabs comprar/arrendar</label>',
+  html: function(){
+    return '<div style="padding:26px 28px;display:flex;flex-direction:column;gap:18px;min-height:100%">' +
+      '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">' +
+      '<form class="bsc" style="flex:1;min-width:280px;max-width:520px;background:var(--branco)" onsubmit="return false" role="search"><i class="ph ph-magnifying-glass" style="color:var(--prim)"></i><input type="search" placeholder="' + BUSCA_PH + '" aria-label="Buscar imóveis" /><button class="btnseta" style="padding:8px 16px" type="button">Buscar</button></form>' +
+      '<div style="background:var(--branco);border:1px solid var(--bord);border-radius:999px;padding:4px;display:flex;gap:2px">' +
+      '<button class="fchip f-per on" data-per="" type="button" style="border:none;background:var(--prim);color:var(--branco)">Todos</button>' +
+      '<button class="fchip f-per" data-per="venda" type="button">Comprar</button>' +
+      '<button class="fchip f-per" data-per="mes" type="button">Arrendar</button></div></div>' +
+      '<div class="fchips">' +
+      '<button class="fchip f-tipo on" data-tipo="" type="button">Todos os tipos</button>' +
+      CATEG.map(function(c){ return '<button class="fchip f-tipo" data-tipo="' + c[0] + '" type="button">' + c[1] + '</button>'; }).join("") + '</div>' +
+      '<div class="sech" style="margin:0"><div><h2>Resultados</h2><p class="f-conta">12 imóveis</p></div>' +
+      '<select class="ford f-sort" aria-label="Ordenar"><option value="">Ordenar: relevância</option><option value="asc">Preço: mais baixo</option><option value="desc">Preço: mais alto</option></select></div>' +
+      gridHTML() + '</div>';
+  }
+};
+
+VAR[10] = {
+  nome: "Minimal elegante",
+  topo: '<label class="skipv" style="border-style:solid">Variação <b>10</b> de 10 — minimal elegante</label>',
+  html: function(){
+    return '<section style="padding:34px 34px 30px;text-align:center">' +
+      '<h1 style="font-size:1.6rem;font-weight:800;letter-spacing:-.6px">Encontra o lugar perfeito para chamar de <span style="color:var(--prim)">teu</span>.</h1>' +
+      '<p style="color:var(--txt2);margin-top:8px;font-size:.92rem">Imóveis verificados para comprar e arrendar, em todo o país.</p>' +
+      '<form class="bsc" style="max-width:560px;margin:20px auto 0;background:var(--branco);box-shadow:0 10px 30px rgb(7 149 214 / .10)" onsubmit="return false" role="search">' +
+      '<i class="ph ph-magnifying-glass" style="color:var(--prim)"></i><input type="search" placeholder="' + BUSCA_PH + '" aria-label="Buscar imóveis" />' +
+      '<button class="btnseta" style="padding:8px 18px;border-radius:999px" type="button">Buscar</button></form>' +
+      '</section>' +
+      '<section style="padding:0 34px 30px">' +
+      '<div class="fchips" style="justify-content:center;margin-bottom:18px">' +
+      '<button class="fchip f-tipo on" data-tipo="" type="button">Todos</button>' +
+      CATEG.map(function(c){ return '<button class="fchip f-tipo" data-tipo="' + c[0] + '" type="button">' + c[1] + '</button>'; }).join("") +
+      '<span style="width:1px;background:var(--bord)"></span>' +
+      '<button class="fchip f-q" data-q="2" type="button">2+</button>' +
+      '<button class="fchip f-q" data-q="3" type="button">3+</button>' +
+      '<button class="fchip f-q" data-q="4" type="button">4+</button></div>' +
+      '<p style="text-align:center;font-size:.82rem;color:var(--txt2);margin-bottom:14px" class="f-conta">12 imóveis</p>' +
+      gridHTML() + '</section>';
+  }
+};
+
+/* ================= render + router ================= */
+var ATUAL = 1;
+
+function pintar(n){
+  var v = VAR[n];
+  var c = document.getElementById("conteudo");
+  document.getElementById("topo").innerHTML = v.topo;
+  document.getElementById("pagnum").textContent = n + "/10";
+  c.innerHTML = v.html();
+  c.scrollTop = 0;
+  try { history.replaceState(null, "", "#v" + n); } catch (e) {}
+  ligar(c);
+  abrirFolha(c);
+}
+
+document.getElementById("prev").addEventListener("click", function(){
+  ATUAL = ATUAL === 1 ? 10 : ATUAL - 1; pintar(ATUAL);
+});
+document.getElementById("next").addEventListener("click", function(){
+  ATUAL = ATUAL === 10 ? 1 : ATUAL + 1; pintar(ATUAL);
+});
+
+var hash = parseInt((location.hash.match(/v(\d+)/) || [])[1], 10);
+ATUAL = hash >= 1 && hash <= 10 ? hash : 1;
+pintar(ATUAL);
+</script>
+</body>
+</html>

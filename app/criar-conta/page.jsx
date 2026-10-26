@@ -1,5 +1,4 @@
-/* Criar conta (signup) — variação 09: foto full-bleed + cartão translúcido (tokens casas.ao) */
-import Image from "next/image";
+/* Criar conta (signup) — redesign Doma: formulário limpo, sem foto de fundo */
 import Link from "next/link";
 import CriarContaForm from "./form";
 
@@ -11,21 +10,16 @@ export const metadata = {
 
 export default function CriarContaPage() {
   return (
-    <section className="authpage" id="criar-conta" aria-labelledby="signupTitle">
-      <Image className="authbg" src="/luanda-login-bg.avif" alt="" fill priority sizes="100vw" />
-      <div className="authveil" aria-hidden="true"></div>
+    <main className="autx" id="criar-conta" aria-labelledby="signupTitle">
+      <Link href="/" className="autx-logo" aria-label="casas.ao — página inicial">casas<b>.ao</b></Link>
+      <h1 id="signupTitle">Criar conta</h1>
+      <p className="autx-sub">Leva menos de um minuto. Depois é só começar a procura.</p>
 
-      <div className="authglass">
-        <Link href="/" className="authlogo" aria-label="casas.ao — página inicial">casas<b>.ao</b><span className="dot" aria-hidden="true"></span></Link>
-        <h1 id="signupTitle">Criar conta</h1>
-        <p className="asub">Leva menos de um minuto. Depois é só começar a procura.</p>
+      <CriarContaForm />
 
-        <CriarContaForm />
-
-        <p className="aswitch">
-          Já tens conta? <Link href="/entrar">Entrar</Link>
-        </p>
-      </div>
-    </section>
+      <p className="autx-switch">
+        Já tem conta? <Link href="/entrar">Entrar</Link>
+      </p>
+    </main>
   );
 }

@@ -19,7 +19,7 @@ export default function SiteFooter() {
             <ul>
               {locations.filter((l) => l.featured).map((l) => (
                 <li key={l.id}>
-                  <a href={`/imoveis?localizacao=${l.id}`}>{l.label}</a>
+                  <a href="/app">{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -49,3 +49,4 @@ export default function SiteFooter() {
     </footer>
   );
 }
+

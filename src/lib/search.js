@@ -10,7 +10,7 @@ export function toApiQuery(publicUrl) {
 
   if (rawPath.startsWith("/comprar")) out.set("transaction_type", "sale");
   else if (rawPath.startsWith("/arrendar")) out.set("transaction_type", "rent");
-  else if (rawPath.startsWith("/imoveis")) {
+  else if (rawPath.startsWith("/imoveis") || rawPath.startsWith("/app")) {
     const t = params.get("transacao");
     if (t === "comprar") {
       out.set("transaction_type", "sale");

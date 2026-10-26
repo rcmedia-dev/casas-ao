@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>casas.ao — Redesign do Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+:root{
+  --prim:rgb(7 149 214);
+  --prim-esc:rgb(6 122 175);
+  --prim-suave:rgb(234 243 250);
+  --am:rgb(246 189 5);
+  --lar:rgb(245 112 37);
+  --ver:rgb(26 127 77);
+  --ver-suave:rgb(230 242 236);
+  --txt:rgb(23 34 46);
+  --txt2:rgb(74 90 109);
+  --bord:rgb(223 229 236);
+  --fundo:rgb(242 245 249);
+  --branco:rgb(255 255 255);
+  --r-xs:4px;
+  --r-sm:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--txt);background:var(--fundo);overflow:hidden}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--fundo)}
+::-webkit-scrollbar-thumb{background:var(--prim-suave);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--prim)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* shell */
+.demo{display:flex;flex-direction:column;height:100vh}
+.shake{display:flex;flex:1;min-height:0}
+.side{width:80px;background:var(--branco);border-right:1px solid var(--bord);display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:26px;flex-shrink:0}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--prim);color:var(--branco);display:flex;align-items:center;justify-content:center;font-size:1.45rem;position:relative}
+.logo::after{content:"";position:absolute;bottom:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--am)}
+.side .navitem{width:56px;height:56px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--txt2);font-size:.62rem;font-weight:600;transition:background .15s,color .15s;text-align:center}
+.side .navitem i{font-size:20px}
+.side .navitem.on{background:var(--prim-suave);color:var(--prim-esc)}
+.avatar{width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--prim) 16%,var(--branco));color:var(--prim-esc);border:2px solid var(--prim);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;margin-top:auto}
+.maincol{display:flex;flex-direction:column;flex:1;min-width:0}
+.topo{background:var(--branco);border-bottom:1px solid var(--bord);padding:14px 28px;display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-shrink:0}
+.btnseta{display:flex;align-items:center;gap:8px;background:var(--prim);color:var(--branco);font-weight:600;font-size:.85rem;padding:10px 20px;border-radius:6px;white-space:nowrap;transition:background .15s}
+.btnseta:hover{background:var(--prim-esc)}
+.content{flex:1;overflow-y:auto;min-width:0;scroll-behavior:smooth}
+
+/* busca + chips */
+.bsc{display:flex;align-items:center;gap:10px;background:var(--branco);border:1px solid var(--bord);border-radius:6px;padding:10px 18px;flex:1;min-width:0}
+.bsc i{color:var(--txt2);font-size:1.1rem;flex-shrink:0}
+.bsc input{border:none;background:none;outline:none;flex:1;min-width:120px;font-size:.9rem;color:var(--txt)}
+.fchips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{border:1px solid var(--bord);background:var(--branco);color:var(--txt2);font-size:.82rem;font-weight:600;padding:8px 16px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.fchip.on{background:var(--prim);border-color:var(--prim);color:var(--branco)}
+.fchip:hover{border-color:var(--prim)}
+.fgrupo{margin-bottom:18px}
+.fpreco{display:flex;gap:8px}
+
+/* secciones */
+.bhero{padding:30px 32px 22px;background:linear-gradient(120deg,var(--prim-esc),var(--prim));color:var(--branco)}
+.bhero h1{font-size:1.6rem;font-weight:800;letter-spacing:-.6px;max-width:640px}
+.bhero p{margin-top:8px;color:rgb(255 255 255 / .85);font-size:.92rem;max-width:520px}
+.blistaporta{padding:24px 32px 34px}
+.bbarra{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.bconta{font-size:.82rem;color:var(--txt2);font-weight:600}
+
+/* destaque */
+.feat{display:grid;grid-template-columns:1.2fr 1fr;background:var(--branco);border:1px solid var(--bord);border-radius:var(--r-sm);overflow:hidden;cursor:pointer;margin-bottom:24px;transition:transform .18s,box-shadow .18s}
+.feat:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgb(23 34 46 / .1)}
+.feat .fimg{position:relative;min-height:250px;display:flex;align-items:center;justify-content:center;color:rgb(255 255 255);font-size:3rem;background:linear-gradient(135deg,var(--prim-esc),var(--txt))}
+.feat .fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat .fbody{padding:28px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.feat h2{font-size:1.45rem;font-weight:800;letter-spacing:-.5px;line-height:1.25}
+.feat p{color:var(--txt2);font-size:.92rem;line-height:1.55}
+.bmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.76rem;color:var(--txt2)}
+.bmeta .bchip{background:var(--prim-suave);color:var(--prim-esc);font-weight:700;padding:4px 10px;border-radius:6px;font-size:.68rem;text-transform:uppercase;letter-spacing:.5px}
+.bmeta i{font-size:.9rem}
+.bmeta .bautor{display:flex;align-items:center;gap:6px}
+.bdot{width:26px;height:26px;border-radius:50%;background:var(--prim-suave);color:var(--prim-esc);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.6rem}
+.bligar{display:inline-flex;align-items:center;gap:6px;color:var(--prim);font-weight:700;font-size:.85rem;margin-top:2px}
+
+/* grelha de posts */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post{background:var(--branco);border:1px solid var(--bord);border-radius:var(--r-sm);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.post:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgb(23 34 46 / .1)}
+.post .pimg{height:170px;position:relative;display:flex;align-items:center;justify-content:center;color:rgb(255 255 255);font-size:2.4rem}
+.post .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.post .pbody{padding:16px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.post h3{font-size:.98rem;font-weight:700;line-height:1.35}
+.post p{font-size:.82rem;color:var(--txt2);line-height:1.5}
+.pfoot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--bord)}
+.vempty{display:flex;flex-direction:column;align-items:center;gap:6px;grid-column:1/-1;padding:46px 12px;color:var(--txt2);border:1.5px dashed var(--bord);border-radius:6px;text-align:center}
+.vempty i{font-size:2rem;color:var(--prim)}
+.vempty b{color:var(--txt)}
+</style>
+<style>
+/* aside (mais lidos + newsletter) */
+.baporta{display:flex;gap:24px;align-items:flex-start}
+.bmaincol{flex:1;min-width:0}
+.baside{width:270px;flex-shrink:0;display:flex;flex-direction:column;gap:18px}
+.baside .cardas{background:var(--branco);border:1px solid var(--bord);border-radius:var(--r-sm);padding:18px}
+.baside h4{font-size:.95rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.baside h4 i{color:var(--prim)}
+.btop{display:flex;flex-direction:column;gap:12px}
+.btop a{display:flex;gap:10px;align-items:flex-start;font-size:.83rem;font-weight:600;cursor:pointer}
+.btop .num{color:var(--lar);font-weight:800;font-size:.9rem;min-width:16px}
+.btop span{line-height:1.35}
+.btop a:hover{color:var(--prim-esc)}
+.bnews{background:linear-gradient(135deg,var(--lar),var(--am));border-radius:var(--r-sm);padding:20px;color:var(--branco)}
+.bnews h4{margin-bottom:6px}
+.bnews p{font-size:.8rem;opacity:.9;margin-bottom:12px}
+.bnews input{width:100%;padding:10px 12px;border-radius:6px;border:none;outline:none;font-size:.83rem;margin-bottom:8px;color:var(--txt)}
+.bnews button{width:100%;background:var(--branco);color:var(--lar);font-weight:700;font-size:.83rem;padding:10px;border-radius:6px}
+
+/* ARTIGO */
+.bartigo{padding:28px 34px 40px;max-width:860px;margin-inline:auto}
+.bvolta{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;font-weight:700;color:var(--prim);margin-bottom:18px;cursor:pointer}
+.bvolta:hover{text-decoration:underline}
+.bartigo h1{font-size:1.85rem;font-weight:800;letter-spacing:-.7px;line-height:1.2}
+.bcapes{position:relative;height:300px;border-radius:var(--r-sm);overflow:hidden;margin:22px 0;display:flex;align-items:center;justify-content:center;color:rgb(255 255 255);font-size:3.5rem;background:linear-gradient(135deg,var(--prim-esc),var(--txt))}
+.bcapes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bcorpo p{font-size:.95rem;line-height:1.7;color:var(--txt2);margin:0 0 18px}
+.bq{border-left:4px solid var(--lar);background:color-mix(in srgb,var(--lar) 8%,var(--branco));padding:16px 20px;border-radius:0 6px 6px 0;font-size:1.05rem;font-weight:600;line-height:1.5;margin:22px 0;color:var(--txt)}
+.bautorbox{display:flex;align-items:center;gap:14px;background:var(--branco);border:1px solid var(--bord);border-radius:var(--r-sm);padding:16px 18px;margin-top:26px}
+.bautorbox .bg{width:48px;height:48px;border-radius:50%;background:var(--prim-suave);color:var(--prim-esc);display:flex;align-items:center;justify-content:center;font-weight:800}
+.bautorbox b{font-size:.92rem}
+.bautorbox p{font-size:.78rem;color:var(--txt2)}
+.brela{margin-top:34px}
+.brela h3{font-size:1.05rem;font-weight:800;margin-bottom:14px}
+.brela .bgrid{grid-template-columns:repeat(2,1fr)}
+
+/* pager */
+.pager{position:fixed;bottom:18px;right:18px;z-index:80;display:flex;align-items:center;gap:8px;background:var(--branco);border:1px solid var(--bord);box-shadow:0 10px 30px rgb(23 34 46 / .14);border-radius:999px;padding:6px 10px}
+.pager button{font-size:.78rem;font-weight:700;color:var(--txt2);padding:8px 14px;border-radius:999px}
+.pager button.on{background:var(--prim);color:var(--branco)}
+.pager button:hover{background:var(--prim-suave);color:var(--prim-esc)}
+@media (max-width:960px){.bgrid{grid-template-columns:1fr 1fr}.baside{display:none}.feat{grid-template-columns:1fr}}
+@media (max-width:640px){.bgrid{grid-template-columns:1fr}.bhero{padding:26px 22px 18px}.blistaporta{padding:20px 22px}}
+</style>
+</head>
+<body>
+<a class="sr" href="#conteudo">Saltar para o conteúdo</a>
+<div class="demo">
+  <div class="shake">
+    <aside class="side">
+      <a class="logo" href="#" title="casas.ao"><i class="ph-fill ph-house-line"></i></a>
+      <a class="navitem" href="#lista"><i class="ph ph-compass"></i><span>Descobrir</span></a>
+      <a class="navitem on" href="#lista"><i class="ph ph-newspaper"></i><span>Blog</span></a>
+      <a class="navitem" href="#lista"><i class="ph ph-heart"></i><span>Favoritos</span></a>
+      <a class="navitem" href="#lista"><i class="ph ph-plus-circle"></i><span>Anunciar</span></a>
+      <a class="avatar" href="#" title="Configurações">CT</a>
+    </aside>
+    <div class="maincol">
+      <header class="topo">
+        <button class="btnseta" type="button"><i class="ph ph-plus"></i>Anunciar Imóvel</button>
+      </header>
+      <main class="content" id="conteudo"></main>
+    </div>
+  </div>
+</div>
+<nav class="pager" aria-label="Vistas">
+  <button id="vlista" class="on" type="button">Lista</button>
+  <button id="vartigo" type="button">Artigo</button>
+</nav>
+<script>
+"use strict";
+var BLOG = [
+  {id:"precos-luanda-t3-2026", t:"Preços em Luanda recuam 4% no 3.º trimestre", ex:"O segundo mercado flexibilizou: vendedores mais abertos à negociação e os bairros do Eixo a devolver saldos. Vê os números por zona e o que significa para compradores.", cat:"Mercado", d:"2026-10-18", m:6, by:"Equipa casas.ao", dest:true, he:"he1", ic:"ph-chart-line-down", img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=70&auto=format&fit=crop",
+   quote:"É o primeiro trimestre em que o comprador dita o ritmo em Luanda — e essa dinâmica tende a continuar até fevereiro.",
+   ps:["O segundo mercado flexibilizou: pela primeira vez desde 2022, o preço médio dos anúncios da capital recuou — −4% entre julho e setembro. Os vendedores tornaram-se mais flexíveis na negociação e os bairros do Eixo estão a devolver saldos ao mercado.","A progressão acompanha a entrada de maior oferta no arrendamento — a oferta cresceu 11% no trimestre — e um abrandamento no crédito imobiliário. Para quem compra, é a janela mais favorável em três anos: mais escolha, mais margem de negociação e menos pressão de tempo.","As quedas concentram-se nos bairros com mais anúncios novos: Kilamba (−6,2%), Ingombota (−4,9%) e Maianga (−4,1%). Talatona e a Ilha mantêm preços próximos ao pico, com descontos sobretudo em imóveis sem selo de verificação.","A leitura trimestral: a negociação volta ao centro da transação. Quem entra agora com documentação pronta sai à frente; os restantes esperam contra-ofertas no início de 2027."]},
+  {id:"comprar-casa-luanda-passo-a-passo", t:"Como comprar casa em Luanda passo a passo (2026)", ex:"Da procura à escritura: checklist completo — caução, registo, custos notariais e os erros que custam meses aos compradores.", cat:"Guias", d:"2026-10-15", m:12, by:"Adrião M.", he:"he2", ic:"ph-list-checks", img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=70&auto=format&fit=crop",
+   quote:"O erro mais comum não é pagar caro — é comprar sem verificar a documentação.",
+   ps:["Comprar casa em Luanda não precisa de ser um exercício de adivinhação. Este passo a passo reúne a ordem certa dos passos: da definição do orçamento à escritura, com os custos que quase ninguém conta à frente.","Soma tudo antes de procurar: entrada, custos notariais, registo e uma reserva para obras. Em Luanda, os custos de transação somam tipicamente 3–5% do valor de compra — esquecer isto atrasa meses.","Na visita, liga a luz e a água, confirma a matrícula do imóvel e compara pelo menos três opções na mesma zona antes de negociar. Os melhores preços aparecem nos primeiros dois dias de anúncio.","Por fim, nunca pagues sobre mão. Sinal e caução por escrito, com recibo, e a escritura no notário com levantamento no mesmo dia. O checklist final está no fim deste guia."]},
+  {id:"credito-habitacao-angola", t:"Crédito à habitação em Angola: como funciona na prática", ex:"Taxas, entrada mínima, garantias e documentação. Um resumo prático com o que os bancos não dizem nos cartazes.", cat:"Financiamento", d:"2026-10-12", m:9, by:"Equipa casas.ao", he:"he3", ic:"ph-bank", img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=70&auto=format&fit=crop",
+   quote:"A entrada mínima muda o vetor da prestação: 20% de entrada costuma valer mais do que qualquer campanha de taxas.",
+   ps:["O crédito à habitação em Angola existe e funciona — mas raramente como se anuncia. Entre bancos, as regras reais da taxa, a entrada mínima e as garantias aceites variam mais do que os cartazes mostram.","Na prática, os bancos financiadores pedem entrada entre 20% e 30%, prazo de até 20 anos e vinculação de salário. A taxa nominal esconde seguros e comissões que somam tipicamente 2–3 pontos percentuais no crédito efetivo total.","Simula antes de assinar: em 15 anos, a diferença entre uma taxa de 12% e outra de 16% chega a centenas de milhares de kwanzas. Pede sempre a ficha padronizada de informação ao consumidor.","Documento a documento: fim de obra, caderneta predial e certidão do registo são pré-requisitos em todos os bancos. Sem isto, o processo não arranca — independentemente do perfil de crédito."]},
+  {id:"contrato-arrendamento-angola", t:"Contrato de arrendamento: o que não pode faltar", ex:"Caução, prazo mínimo, reajuste anual e inventário. Cláusulas que evitam litígio e um modelo pronto a assinar.", cat:"Legal", d:"2026-10-08", m:7, by:"Cristina F.", he:"he4", ic:"ph-file-text", img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=70&auto=format&fit=crop",
+   quote:"Acordos verbais não ficam para a revisão do contrato: o que não está escrito não se executa.",
+   ps:["O contrato de arrendamento é a garantia de ambas as partes — e, em Angola, é cada vez mais comum assinar contratos sem as cláusulas essenciais. O que não pode faltar: identificação das partes, imóvel, prazo, renda e inventário completo.","A caução de um a dois meses deve ficar definida com as condições de devolução, incluindo o estado do imóvel na saída e prazos de restituição depois da vistoria.","O reajuste anual impresso deve indicar o mecanismo — índice ou percentual fixo — e a data de revisão. Sem cláusula, o reajuste só é válido por acordo escrito de ambas as partes.","Antes de assinar, confere que quem assina é o proprietário ou gestor documentado. Inclui no inventário os equipamentos, buchas e contadores, com leitura do dia do início."]},
+  {id:"talatona-vs-viana", t:"Talatona vs. Viana: onde vale mais a pena investir?", ex:"Comparamos preço por m², custos de infra-estrutura, tempo de deslocação e tendência de valorização nos dois polos de Luanda.", cat:"Mercado", d:"2026-10-05", m:8, by:"Equipa casas.ao", he:"he1", ic:"ph-scales", img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=70&auto=format&fit=crop",
+   quote:"Talatona cobra a infra-estrutura no preço; Viana dá espaço e pede deslocação — o m² sai igual quando contas a gasolina.",
+   ps:["Talatona e Viana são os dois polos de Luanda, e a comparação vai além do preço por m²: infra-estrutura, tempo de deslocação e tendência de valorização explicam cada kwanza investido.","Em Talatona, o m² médio ronda 145 000 Kz com vias asfaltadas, energia estabilizada e serviços dentro do condomínio. Em Viana, o m² cai para 61 000–75 000 Kz, com lotes maiores e infra-estrutura a reforçar.","O tempo de deslocação é o desconto invisível: morar em Viana soma 35–45 minutos por dia até Belas ou Maianga. Em Talatona, o raio de serviços reduz esse custo para quase zero.","A leitura do trimestre: Talatona segura valor com investimento contínuo; Viana cresce com a expansão viária. Para rendimento de arrendamento, Talatona rende mais rápido; para terreno a construir, Viana dá mais m² por kwanza."]},
+  {id:"verificar-documentacao-imovel", t:"Como verificar a documentação de um imóvel antes de comprar", ex:"Certidão do registo predial, caderneta predial e fim de obra: o trio mínimo que separa uma boa compra de um processo travado.", cat:"Legal", d:"2026-10-01", m:6, by:"Cristina F.", he:"he2", ic:"ph-seal-check", img:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=70&auto=format&fit=crop",
+   quote:"Sem certidão do registo predial, não avances — qualquer outra verificação é secundária.",
+   ps:["Antes de qualquer visita agendada para negociação, o passo zero é a documentação. Certidão do registo predial, caderneta predial e fim de obra são o trio mínimo — e os três têm de estar no nome de quem vende.","A certidão confirma proprietário, ónus e matrícula; a caderneta liga o imóvel ao contribuinte; o fim de obra fecha a legalidade da construção. Pede o número da matrícula e confere tudo no balcão do registo.","Se o imóvel está em regime de inventário (herança), exige a autorização de todos os herdeiros por escrito. É o ponto que mais compras de segunda mão trava em Angola.","Nas despesas, conta com 1% do valor para o registo e custos notariais — e reserva margem para a leitura dos contadores no dia de arranque. Documentos em ordem, negociação centrada no preço."]},
+  {id:"bairros-benguela-crescimento", t:"5 bairros de Benguela com crescimento em 2026", ex:"Baía Azul encabeça a lista, mas há surpresas no interior. Dados de procura com base nas buscas do casas.ao.", cat:"Dicas", d:"2026-09-27", m:5, by:"Adrião M.", he:"he3", ic:"ph-map-trifold", img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=70&auto=format&fit=crop",
+   quote:"Baía Azul encabeça a lista, mas o interior de Benguela é onde o jogo está ainda no início.",
+   ps:["Benguela em 2026 cresce além da marginal: os dados de procura do casas.ao mostram cinco bairros com expansão forte — e Baía Azul é apenas o mais visível deles.","Baía Azul comanda com procura duplicada no ano, incentivada pelo turismo de fim de semana e pela frente mar a requalificar. Cavaco segue de perto, com condomínios novos e preços ainda ao nível de entrada.","No interior, Bengo e Canjala estão a emergir nas buscas de terreno — preços de lote ao nível de 2019 e infra-estrutura a chegar pela via regional.","Para compra com vista a arrendar, o mapa sugere: frente mar e condomínio fechado no litoral; terreno para construir, onde falta oferta, no interior."]}
+];
+var TOP3 = ["comprar-casa-luanda-passo-a-passo", "credito-habitacao-angola", "talatona-vs-viana"];
+var CATS = ["Mercado", "Guias", "Financiamento", "Legal", "Dicas"];
+
+var HE = { he1:"linear-gradient(135deg,var(--prim),color-mix(in srgb,var(--prim) 55%,var(--txt)))", he2:"linear-gradient(135deg,var(--lar),var(--am))", he3:"linear-gradient(150deg,var(--prim-esc),var(--txt))", he4:"linear-gradient(135deg,var(--am),color-mix(in srgb,var(--am) 55%,var(--lar)))" };
+var MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function dataStr(s){ var p = s.split("-"); return p[2] + " " + MES[parseInt(p[1],10)-1] + " " + p[0]; }
+function inis(n){ var p = (n||"").split(" "); return p.length > 1 ? (p[0][0] + p[1][0]).toUpperCase() : (n||"").slice(0,2).toUpperCase(); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+var FILTRO = "";
+var BUSCA = "";
+
+function metaHTML(p, grande){
+  return '<div class="bmeta"><span class="bchip">' + esc(p.cat) + '</span>' +
+    '<span><i class="ph ph-calendar"></i> ' + dataStr(p.d) + '</span>' +
+    '<span><i class="ph ph-clock"></i> ' + p.m + ' min</span>' +
+    '<span class="bautor"><span class="bdot">' + inis(p.by) + '</span>' + esc(p.by) + '</span>' +
+    (grande ? '' : '') + '</div>';
+}
+function postHTML(p){
+  return '<article class="post" data-id="' + p.id + '" tabindex="0">' +
+    '<div class="pimg" style="background:' + HE[p.he] + '">' +
+    (p.img ? '<img src="' + p.img + '" alt="' + esc(p.t) + '" loading="lazy" />' : '') +
+    '<i class="ph ' + p.ic + '" style="position:relative;z-index:1;opacity:.95"></i></div>' +
+    '<div class="pbody">' + metaHTML(p) + '<h3>' + esc(p.t) + '</h3><p>' + esc(p.ex) + '</p>' +
+    '<div class="pfoot"><span class="bligar" style="margin:0">Ler <i class="ph ph-arrow-right"></i></span></div></div></article>';
+}
+function listaHTML(){
+  var todas = BLOG.filter(function(p){
+    if (FILTRO && p.cat !== FILTRO) return false;
+    if (BUSCA){
+      var t = (p.t + " " + p.ex + " " + p.by).toLowerCase();
+      if (t.indexOf(BUSCA.toLowerCase()) === -1) return false;
+    }
+    return true;
+  });
+  var feat = (!FILTRO && !BUSCA) ? BLOG.filter(function(p){ return p.dest; })[0] : null;
+  var resto = todas.filter(function(p){ return p !== feat; });
+  var featHTML = feat ?
+    '<article class="feat" data-id="' + feat.id + '" tabindex="0">' +
+    '<div class="fimg">' + (feat.img ? '<img src="' + feat.img + '" alt="' + esc(feat.t) + '" />' : '') + '<i class="ph ' + feat.ic + '" style="position:relative;z-index:1;opacity:.95"></i></div>' +
+    '<div class="fbody">' + metaHTML(feat, true) + '<h2>' + esc(feat.t) + '</h2><p>' + esc(feat.ex) + '</p>' +
+    '<span class="bligar">Ler a análise completa <i class="ph ph-arrow-right"></i></span></div></article>' : '';
+  var grid = resto.length ? '<div class="bgrid">' + resto.map(postHTML).join("") + '</div>'
+    : '<div class="bgrid"><div class="vempty"><i class="ph ph-magnifying-glass"></i><b>Sem artigos</b><span>Nenhum artigo corresponde a esta combinação de filtros.</span></div></div>';
+  var maisLidos = TOP3.map(function(id){
+    var p = BLOG.filter(function(x){ return x.id === id; })[0];
+    return '<a data-id="' + p.id + '"><span class="num">' + (TOP3.indexOf(id) + 1) + '</span><span>' + esc(p.t) + '</span></a>';
+  }).join("");
+  return '<section class="bhero"><h1>Ideias e guias sobre o mercado imobiliário em Angola</h1>' +
+    '<p>Dados de mercado, checklists práticos e legalidade — tudo em linguagem simples, por quem conhece o terreno.</p></section>' +
+    '<section class="blistaporta">' +
+    '<div class="bbarra"><form class="bsc" style="max-width:440px" onsubmit="return false" role="search"><i class="ph ph-magnifying-glass"></i><input id="bbusca" type="search" placeholder="Pesquisar por título, tema ou autor…" aria-label="Pesquisar no blog" /></form>' +
+    '<div class="fchips" role="group" aria-label="Categorias">' +
+    '<button class="fchip bcat on" data-cat="" type="button">Todos</button>' +
+    CATS.map(function(c){ return '<button class="fchip bcat" data-cat="' + c + '" type="button">' + c + '</button>'; }).join("") + '</div>' +
+    '<span class="bconta" id="bconta"></span></div>' +
+    '<div class="baporta"><div class="bmaincol">' + featHTML + grid +
+    '<h2 style="font-size:1.15rem;font-weight:800;margin:28px 0 16px">Assine e não perca nada</h2>' +
+    '<div class="bgrid" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--branco);border:1px solid var(--bord);border-radius:6px;padding:22px">' +
+    '<p style="flex:1;min-width:220px;color:var(--txt2);font-size:.9rem">Um email por semana com o essencial: novos dados de preços, guias e alterações legais. Sem spam.</p>' +
+    '<input style="padding:12px;border:1px solid var(--bord);border-radius:6px;font-size:.85rem;min-width:230px;outline:none" type="email" placeholder="O teu melhor email" aria-label="Email" />' +
+    '<button class="btnseta" type="button">Subscrever <i class="ph ph-paper-plane-tilt"></i></button></div>' +
+    '</div>' +
+    '<aside class="baside"><div class="cardas"><h4><i class="ph ph-fire"></i>Mais lidos</h4><div class="btop">' + maisLidos + '</div></div>' +
+    '<div class="cardas"><h4><i class="ph ph-leaf"></i>Apaixonado por Angola</h4><p style="font-size:.82rem;color:var(--txt2);line-height:1.55">O blog do casas.ao reúne a equipa de dados, agentes e jurídico — a escrever uma vez por semana sobre o mercado nacional.</p></div></aside>' +
+    '</div></section>';
+}
+
+function artigoHTML(p){
+  var idx = BLOG.indexOf(p);
+  var rel = [BLOG[(idx + 1) % BLOG.length], BLOG[(idx + 2) % BLOG.length]];
+  return '<article class="bartigo">' +
+    '<a class="bvolta" id="bvolta" role="button" tabindex="0"><i class="ph ph-arrow-left"></i> Todos os artigos</a>' +
+    metaHTML(p, true) + '<h1>' + esc(p.t) + '</h1>' +
+    '<div class="bcapes">' + (p.img ? '<img src="' + p.img + '" alt="' + esc(p.t) + '" />' : '') + '<i class="ph ' + p.ic + '" style="position:relative;z-index:1;opacity:.95"></i></div>' +
+    '<div class="bcorpo">' + p.ps.map(function(t){ return '<p>' + esc(t) + '</p>'; }).join("") +
+    '<blockquote class="bq">' + esc(p.quote) + '</blockquote></div>' +
+    '<div class="bautorbox"><div class="bg">' + inis(p.by) + '</div><div><b>' + esc(p.by) + '</b><p>casas.ao · Angola</p></div>' +
+    '<span style="margin-left:auto;display:flex;gap:8px"><i class="ph ph-linkedin-logo" style="font-size:1.3rem;color:var(--prim)"></i><i class="ph ph-facebook-logo" style="font-size:1.3rem;color:var(--prim)"></i></span></div>' +
+    '<div class="brela"><h3>Artigos relacionados</h3><div class="bgrid">' + rel.map(postHTML).join("") + '</div></div>' +
+    '</article>';
+}
+
+var ATUAL_ID = null;
+function renderLista(){
+  var c = document.getElementById("conteudo");
+  c.innerHTML = listaHTML();
+  c.scrollTop = 0;
+  contador();
+  c.querySelectorAll(".post, .feat, .btop a").forEach(function(el){
+    el.addEventListener("click", function(){ artigov(el.dataset.id); });
+    el.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); artigov(el.dataset.id); } });
+  });
+  var inp = c.querySelector("#bbusca");
+  if (inp) inp.addEventListener("input", function(){ BUSCA = inp.value; c.innerHTML = listaHTML(); ligarLista(); });
+  c.querySelectorAll(".bcat").forEach(function(ch){
+    ch.addEventListener("click", function(){ FILTRO = ch.dataset.cat; c.innerHTML = listaHTML(); ligarLista(); });
+  });
+}
+function ligarLista(){
+  var c = document.getElementById("conteudo");
+  c.scrollTop = 0;
+  contador();
+  c.querySelectorAll(".post, .feat, .btop a").forEach(function(el){
+    el.addEventListener("click", function(){ artigov(el.dataset.id); });
+    el.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); artigov(el.dataset.id); } });
+  });
+  var inp = c.querySelector("#bbusca");
+  if (inp){
+    inp.value = BUSCA;
+    inp.addEventListener("input", function(){ BUSCA = inp.value; c.innerHTML = listaHTML(); ligarLista(); });
+  }
+  c.querySelectorAll(".bcat").forEach(function(ch){
+    ch.classList.toggle("on", ch.dataset.cat === FILTRO);
+    ch.addEventListener("click", function(){ FILTRO = ch.dataset.cat; c.innerHTML = listaHTML(); ligarLista(); });
+  });
+}
+function contador(){
+  var n = BLOG.filter(function(p){ if (FILTRO && p.cat !== FILTRO) return false; return true; }).length;
+  document.querySelectorAll("#bconta").forEach(function(el){ el.textContent = n + " artigos"; });
+}
+function artigov(id){
+  ATUAL_ID = id;
+  var c = document.getElementById("conteudo");
+  c.innerHTML = artigoHTML(BLOG.filter(function(p){ return p.id === id; })[0]);
+  c.scrollTop = 0;
+  var v = c.querySelector("#bvolta");
+  v.addEventListener("click", function(){ modeLista(); });
+  v.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); modeLista(); } });
+  c.querySelectorAll(".post").forEach(function(el){ el.addEventListener("click", function(){ artigov(el.dataset.id); }); });
+  try { history.replaceState(null, "", "#artigo=" + id); } catch (err) {}
+  pager(true);
+}
+function modeLista(){
+  ATUAL_ID = null;
+  renderLista();
+  try { history.replaceState(null, "", "#lista"); } catch (err) {}
+  pager(false);
+}
+function pager(artigo){
+  document.getElementById("vlista").classList.toggle("on", !artigo);
+  document.getElementById("vartigo").classList.toggle("on", !!artigo);
+}
+document.getElementById("vlista").addEventListener("click", modeLista);
+document.getElementById("vartigo").addEventListener("click", function(){
+  artigov(ATUAL_ID || BLOG[0].id);
+});
+
+var h = location.hash;
+if (h.indexOf("#artigo=") === 0){ artigov(h.substring(8)); } else { modeLista(); }
+</script>
+</body>
+</html>

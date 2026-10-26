@@ -1,0 +1,524 @@
+﻿<!doctype html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Conversas — Assistente de Vendas casas.ao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<link rel="stylesheet" href="tokens/tokens.css" />
+<style>
+  :root{
+    --azul:var(--azul-vivo); --azul-esc:color-mix(in srgb,var(--azul-vivo) 88%,var(--preto)); --azul-100:color-mix(in srgb,var(--azul-vivo) 10%,var(--branco));
+    --am:var(--amarelo-destaque); --am-100:color-mix(in srgb,var(--amarelo-destaque) 16%,var(--branco));
+    --lar:var(--laranja-destaque); --lar-100:color-mix(in srgb,var(--laranja-destaque) 14%,var(--branco));
+    --ver:var(--verde-sucesso); --ver-100:var(--cor-selo-verificado-fundo);
+    --fundo:var(--cor-fundo-alternativo); --painel:var(--branco); --bord:var(--cor-borda);
+    --txt:var(--cor-texto); --txt2:var(--cor-texto-secundario);
+    --rza:16px; --rzb:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--fundo);color:var(--txt)}
+
+  /* ---------- barra topo ---------- */
+  .cv-top{display:flex;align-items:center;gap:14px;background:var(--painel);border-bottom:1px solid var(--bord);padding:12px 20px}
+  .cv-top .voltar{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--txt);text-decoration:none;font-size:.9rem}
+  .cv-top .voltar i{color:var(--azul);font-size:1.1rem}
+  .cv-top h1{font-size:1.05rem;font-weight:800}
+  .cv-top .dis{margin-left:auto;font-size:.75rem;color:var(--txt2);display:flex;gap:12px;align-items:center}
+  .cv-top .pill{background:var(--azul-100);color:var(--azul-esc);padding:5px 12px;border-radius:99px;font-weight:700}
+
+  /* ---------- casca ---------- */
+  .cv-shell{display:grid;grid-template-columns:340px minmax(0,1fr) 360px;gap:0;height:calc(100vh - 57px)}
+  .col-chat-list,.col-crm{background:var(--painel);overflow-y:auto}
+  .col-chat-list{border-right:1px solid var(--bord)}
+  .col-crm{border-left:1px solid var(--bord); background: color-mix(in srgb,var(--cor-fundo-alternativo) 30%,var(--branco));}
+
+  /* ---------- lista de conversas ---------- */
+  .lb-head{padding:16px;position:sticky;top:0;background:var(--painel);z-index:2;border-bottom:1px solid var(--bord)}
+  .lb-head h2{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px}
+  .lb-head h2 span{background:var(--azul);color:var(--branco);font-size:.68rem;padding:2px 8px;border-radius:99px;font-weight:800}
+  .lb-busca{margin-top:12px;position:relative}
+  .lb-busca i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--txt2)}
+  .lb-busca input{width:100%;border:1px solid var(--bord);border-radius:10px;padding:10px 12px 10px 38px;font:inherit;font-size:.85rem;background:var(--fundo);outline:none}
+  .lb-busca input:focus{border-color:var(--azul);background:var(--branco)}
+
+  .conv{display:flex;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid var(--fundo);transition:0.15s}
+  .conv:hover{background:var(--fundo)}
+  .conv.on{background:var(--azul-100);border-right:3px solid var(--azul)}
+  .avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;flex-shrink:0;color:var(--azul-esc);background:var(--azul-100)}
+  .avatar.quente{background:var(--lar-100);color:var(--lar)}
+  .avatar.morno{background:var(--am-100);color:color-mix(in srgb,var(--amarelo-destaque) 25%,var(--preto))}
+  .avatar.frio{background:var(--azul-100);color:var(--azul-esc)}
+  .conv .tudo{flex:1;min-width:0}
+  .linha1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .linha1 b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .linha1 .hora{font-size:.7rem;color:var(--txt2);flex-shrink:0}
+  .linha2{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:4px}
+  .linha2 .snip{font-size:.8rem;color:var(--txt2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .naolido{background:var(--azul);color:var(--branco);font-size:.68rem;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center}
+
+  /* ---------- chat ---------- */
+  .col-chat{display:flex;flex-direction:column;min-width:0;height:100%;background:var(--fundo)}
+
+  /* NOVO: Barra de Progresso no Topo do Chat */
+  .progress-bar { display: flex; background: var(--painel); padding: 12px 16px; gap: 6px; border-bottom: 1px solid var(--bord); overflow-x: auto; }
+  .prog-step { flex: 1; min-width: 100px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; opacity: 0.5; transition: 0.2s; }
+  .prog-step:hover { opacity: 0.8; }
+  .prog-step.done { opacity: 1; }
+  .prog-step.atual { opacity: 1; }
+  .prog-step.atual .prog-bar { background: var(--azul); box-shadow: 0 0 8px var(--azul-100); }
+  .prog-step.done .prog-bar { background: var(--ver); }
+  .prog-bar { height: 6px; border-radius: 99px; background: var(--bord); width: 100%; }
+  .prog-txt { font-size: 0.68rem; font-weight: 700; color: var(--txt2); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 4px; }
+  .prog-step.atual .prog-txt { color: var(--azul); }
+  .prog-step.done .prog-txt { color: var(--ver); }
+
+  .chat-fundo{flex:1;overflow-y:auto;padding:20px 24px;background:var(--fundo)}
+  .chat-head{display:flex;align-items:center;gap:12px;background:var(--painel);border-bottom:1px solid var(--bord);padding:12px 18px}
+  .chat-head .quemo{flex:1;min-width:0}
+  .quemo b{font-size:.95rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quemo small{color:var(--txt2);font-size:.75rem;display:flex;align-items:center;gap:5px;margin-top:2px}
+  .chat-head .acoes{display:flex;gap:8px;align-items:center}
+  .hpill{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:800;padding:5px 12px;border-radius:99px;text-transform:uppercase;letter-spacing:.4px}
+  .quente{background:var(--lar-100);color:var(--lar)}
+  .morno{background:var(--am-100);color:color-mix(in srgb,var(--amarelo-destaque) 25%,var(--preto))}
+  .frio{background:var(--azul-100);color:var(--azul-esc)}
+
+  .hbotao{border:1px solid var(--bord);background:var(--branco);border-radius:9px;padding:8px 12px;display:flex;align-items:center;gap:6px;color:var(--txt2);cursor:pointer;font-size:.8rem;font-weight:600;transition:0.2s}
+  .hbotao:hover{border-color:var(--azul);color:var(--azul);background:var(--azul-100)}
+  .hbotao.btn-agendar{border-color:var(--ver);color:var(--ver);background:var(--ver-100);}
+  .hbotao.btn-agendar:hover{background:var(--ver);color:var(--branco)}
+
+  /* resumo "onde pararam" */
+  .resumo{background:var(--branco);border:1px solid var(--bord);border-radius:12px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 8px rgb(23 34 46/.04); border-left: 4px solid var(--azul);}
+  .resumo h4{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--azul);display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .resumo ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .resumo li{font-size:.82rem;color:var(--txt);display:flex;gap:8px;line-height:1.45}
+  .resumo li i{color:var(--azul);flex-shrink:0;margin-top:2px}
+  .resumo .proximo{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--lar-100);border-radius:10px;padding:8px 12px;font-size:.8rem;color:color-mix(in srgb,var(--laranja-destaque) 25%,var(--preto))}
+  .resumo .proximo i{color:var(--lar);font-size:1rem}
+  .resumo .proximo b{font-weight:700}
+  .resumo .proximo button{margin-left:auto;border:none;background:var(--branco);color:var(--txt2);border-radius:7px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+  .resumo .proximo button:hover{color:var(--ver)}
+
+  /* bolhas */
+  .dia-sep{display:flex;justify-content:center;margin:16px 0}
+  .dia-sep span{background:rgb(23 34 46/.08);color:var(--txt2);font-size:.7rem;font-weight:600;padding:4px 14px;border-radius:99px}
+  .fila{display:flex;margin-bottom:12px}
+  .pra{justify-content:flex-end}
+  .bub{max-width:65%;padding:10px 14px 12px;border-radius:var(--rzb);font-size:.88rem;line-height:1.5;box-shadow:0 1px 2px rgb(0 0 0/.06);position:relative;white-space:pre-line}
+  .pra .bub{background:var(--azul);color:var(--branco);border-bottom-right-radius:4px}
+  .sem .bub{background:var(--branco);color:var(--txt);border-bottom-left-radius:4px;border:1px solid var(--bord)}
+  .bub .hora-b{display:flex;justify-content:flex-end;font-size:.65rem;opacity:.8;margin-top:6px;gap:4px;align-items:center}
+  .bub .hora-b i{font-size:.85rem}
+
+  /* rodapé composer */
+  .composer{background:var(--painel);border-top:1px solid var(--bord);padding:12px 16px}
+  .sugeridas{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+  .sugeridas button{border:none;background:var(--fundo);border:1px solid var(--bord);color:var(--txt);border-radius:99px;padding:6px 14px;font-size:.78rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:0.2s}
+  .sugeridas button:hover{border-color:var(--azul);color:var(--azul);background:var(--azul-100)}
+  .linha-envio{display:flex;gap:10px;align-items:center}
+  .linha-envio input{flex:1;border:1px solid var(--bord);border-radius:99px;padding:12px 18px;font:inherit;font-size:.88rem;outline:none;background:var(--fundo);transition:0.2s}
+  .linha-envio input:focus{border-color:var(--azul);background:var(--branco)}
+  .btn-ico{width:42px;height:42px;border-radius:50%;border:none;background:var(--fundo);display:flex;align-items:center;justify-content:center;color:var(--txt2);cursor:pointer;font-size:1.2rem;flex-shrink:0;transition:0.2s}
+  .btn-ico:hover{color:var(--azul);background:var(--azul-100)}
+  .btn-enviar{background:var(--azul);color:var(--branco)}
+  .btn-enviar:hover{background:var(--azul-esc);color:var(--branco)}
+
+  /* ---------- CRM: ASSISTENTE ---------- */
+  .crm-head{padding:18px 16px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--bord); background: var(--branco);}
+  .crm-head h3{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px}
+  .crm-head h3 i{color:var(--azul);font-size:1.2rem}
+  .crm-head p {font-size: 0.8rem; color: var(--txt2); line-height: 1.4;}
+
+  .temperaturas{display:flex;gap:6px}
+  .tchip{border:1px solid var(--bord);background:var(--branco);border-radius:99px;padding:6px 14px;font-size:.75rem;font-weight:700;color:var(--txt2);cursor:pointer;transition:0.2s}
+  .tchip:hover{border-color:var(--txt2)}
+  .tchip.on[data-t="quente"]{background:var(--lar-100);color:var(--lar);border-color:var(--lar)}
+  .tchip.on[data-t="morno"]{background:var(--am-100);color:color-mix(in srgb,var(--amarelo-destaque) 25%,var(--preto));border-color:var(--am)}
+  .tchip.on[data-t="frio"]{background:var(--azul-100);color:var(--azul-esc);border-color:var(--azul)}
+  .tchip.tag{cursor:default;background:var(--fundo)}
+
+  .crm-block{padding:16px;border-bottom:1px solid var(--fundo); background: var(--branco);}
+  .crm-block h4{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--txt2);margin-bottom:12px; display: flex; align-items: center; gap: 6px;}
+  .crm-block h4 i { color: var(--azul); font-size: 1rem;}
+
+  /* Checklist Visual */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.85rem; color: var(--txt2); line-height: 1.4; }
+  .checklist li i { color: var(--bord); font-size: 1.2rem; flex-shrink: 0; cursor: pointer; transition: 0.2s; }
+  .checklist li.done i { color: var(--ver); }
+  .checklist li.done span { text-decoration: line-through; opacity: 0.6; }
+  .checklist li span { flex: 1; }
+
+  /* Próxima ação */
+  .prox-atual{display:flex;gap:10px;align-items:center;background:var(--lar-100);border-radius:10px;padding:12px;font-size:.82rem;color:color-mix(in srgb,var(--laranja-destaque) 25%,var(--preto)); border: 1px solid color-mix(in srgb,var(--laranja-destaque) 22%,var(--branco));}
+  .prox-atual > i{color:var(--lar);flex-shrink:0;font-size:1.2rem}
+  .prox-atual b{display:block;font-size:.85rem}
+  .prox-atual button{margin-left:auto;border:none;background:var(--branco);border-radius:7px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--txt2);cursor:pointer;flex-shrink:0; box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
+  .prox-atual button:hover{color:var(--ver)}
+  .prox-empty{font-size:.82rem;color:var(--ver);font-weight:600;display:flex;align-items:center;gap:6px; background: var(--ver-100); padding: 12px; border-radius: 10px;}
+
+  .crm-add-board{display:flex;gap:6px; margin-top: 10px;}
+  .crm-add-board input{flex:1;border:1px solid var(--bord);border-radius:8px;padding:9px 12px;font:inherit;font-size:.8rem;outline:none;background:var(--fundo);min-width:0;transition:0.2s}
+  .crm-add-board input:focus{border-color:var(--azul);background:var(--branco)}
+  .crm-add-board button{width:38px;flex-shrink:0;border:1px solid var(--bord);border-radius:8px;background:var(--branco);color:var(--txt2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:0.2s}
+  .crm-add-board button:hover{color:var(--azul);border-color:var(--azul);background:var(--azul-100)}
+
+  .crm-perfil{display:flex;flex-direction:column;gap:10px}
+  .crm-perfil > div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--bord);padding-bottom:8px}
+  .crm-perfil dt{font-size:.7rem;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding-top:2px}
+  .crm-perfil dd{font-size:.82rem;font-weight:700;text-align:right}
+  .bairros{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .bchip{display:inline-flex;gap:5px;align-items:center;background:var(--azul-100);color:var(--azul-esc);border-radius:99px;padding:5px 12px;font-size:.75rem;font-weight:600}
+
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tl{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .tl li{display:flex;gap:12px}
+  .tl-ic{width:32px;height:32px;border-radius:50%;background:var(--fundo);color:var(--azul-esc);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+  .tl p{font-size:.82rem;line-height:1.4}
+  .tl small{font-size:.72rem;color:var(--txt2)}
+
+  @media(max-width:1100px){
+    .cv-shell{grid-template-columns:300px minmax(0,1fr)}
+    .col-crm{display:none}
+    .col-crm.aberta{display:block;position:fixed;right:0;top:57px;bottom:0;width:340px;z-index:30;box-shadow:-8px 0 24px rgb(23 34 46/.14)}
+  }
+</style>
+</head>
+<body>
+<header class="cv-top">
+  <a class="voltar" href="#" id="voltarDemo"><i class="ph ph-arrow-left"></i> Voltar</a>
+  <h1>Assistente de Vendas</h1>
+  <div class="dis"><span>Guia passo-a-passo</span><span class="pill">casas.ao</span></div>
+</header>
+
+<main class="cv-shell">
+  <!-- ============ LISTA ============ -->
+  <section class="col-chat-list" aria-label="Lista de conversas">
+    <div class="lb-head">
+      <h2>Clientes <span id="lbCount">4</span></h2>
+      <div class="lb-busca">
+        <i class="ph ph-magnifying-glass"></i>
+        <input id="lbBusca" type="search" placeholder="Procurar cliente..." aria-label="Buscar conversa" />
+      </div>
+    </div>
+    <div id="lbList"></div>
+  </section>
+
+  <!-- ============ CHAT ============ -->
+  <section class="col-chat" aria-label="Conversa">
+
+    <!-- NOVO: Barra de Progresso (Guia) -->
+    <div class="progress-bar" id="progressBar">
+      <!-- Injetado via JS -->
+    </div>
+
+    <div class="chat-head">
+      <div class="avatar" id="chAvatar">M</div>
+      <div class="quemo">
+        <b id="chNome">—</b>
+        <small id="chCanal"><i class="ph-fill ph-whatsapp-logo"></i> WhatsApp</small>
+      </div>
+      <div class="acoes">
+        <span class="hpill" id="chTemp">Quente</span>
+        <button class="hbotao btn-agendar" title="Agendar visita"><i class="ph ph-calendar-plus"></i> Agendar</button>
+        <button class="hbotao" id="btnLead" title="Abrir assistente"><i class="ph ph-magic-wand"></i> Assistente</button>
+      </div>
+    </div>
+
+    <div class="chat-fundo" id="chatFundo">
+      <!-- resumo CRM -->
+      <aside class="resumo" id="resumo">
+        <h4><i class="ph ph-info"></i> Onde ficámos</h4>
+        <ul id="rzLis"></ul>
+        <div class="proximo" id="rzProx"></div>
+      </aside>
+      <div id="chatMsgs"></div>
+    </div>
+
+    <footer class="composer">
+      <div class="sugeridas" id="sugeridas">
+        <button type="button" data-t="Podemos marcar uma visita ao imóvel no sábado às 10:00, serve-te?" class="fchip">📅 Visita sábado?</button>
+        <button type="button" data-t="Consigo organizar mais fotos e vídeos ainda hoje. Queres ver?" class="fchip">📸 Mais fotos?</button>
+        <button type="button" data-t="O preço está aberto a negociação. Enviei a proposta ao proprietário." class="fchip">💰 Negociação</button>
+      </div>
+      <div class="linha-envio">
+        <button class="btn-ico" title="Anexar foto" aria-label="Anexar"><i class="ph ph-camera"></i></button>
+        <input id="cInput" type="text" placeholder="Escreve a tua mensagem..." aria-label="Mensagem" />
+        <button class="btn-ico btn-enviar" id="cEnviar" aria-label="Enviar mensagem"><i class="ph-fill ph-paper-plane-tilt"></i></button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ CRM: ASSISTENTE ============ -->
+  <section class="col-crm" id="painelLead" aria-label="Assistente de vendas">
+    <div class="crm-head">
+      <h3><i class="ph ph-magic-wand"></i> Assistente de Negócio</h3>
+      <p>Siga os passos abaixo para qualificar o cliente e fechar a venda.</p>
+      <div class="temperaturas" role="group" aria-label="Temperatura do lead">
+        <button class="tchip" data-t="quente" type="button">🔥 Quente</button>
+        <button class="tchip" data-t="morno" type="button">☀️ Morno</button>
+        <button class="tchip" data-t="frio" type="button">❄️ Frio</button>
+      </div>
+    </div>
+
+    <!-- Próximo passo (Destaque) -->
+    <div class="crm-block">
+      <h4><i class="ph ph-flag-checkered"></i> O que fazer agora?</h4>
+      <div id="crmProx"></div>
+      <div class="crm-add-board">
+        <input id="proxNova" type="text" placeholder="Adicionar nova tarefa..." />
+        <button id="proxAddBtn" type="button" title="Criar passo"><i class="ph ph-plus"></i></button>
+      </div>
+    </div>
+
+    <!-- Checklist de Qualificação -->
+    <div class="crm-block">
+      <h4><i class="ph ph-check-square-offset"></i> Qualificação do Cliente</h4>
+      <ul class="checklist" id="crmResumo"></ul>
+      <div class="crm-add-board">
+        <input id="rzNovaLinha" type="text" placeholder="Adicionar nota de qualificação..." />
+        <button id="rzAddBtn" type="button" title="Acrescentar"><i class="ph ph-plus"></i></button>
+      </div>
+    </div>
+
+    <!-- perfil de procura -->
+    <div class="crm-block">
+      <h4><i class="ph ph-user-focus"></i> Perfil do Cliente</h4>
+      <dl class="crm-perfil" id="crmPerfil"></dl>
+      <div class="bairros" id="crmBairros"></div>
+    </div>
+
+    <!-- tags -->
+    <div class="crm-block">
+      <h4><i class="ph ph-tag"></i> Etiquetas</h4>
+      <div class="tags" id="crmTags"></div>
+      <div class="crm-add-board">
+        <input id="tagNova" type="text" placeholder="Nova etiqueta..." />
+        <button id="tagAddBtn" type="button" title="Adicionar etiqueta"><i class="ph ph-plus"></i></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const FASES = ["1. Novo Contacto", "2. A Conversar", "3. Visita Marcada", "4. Proposta", "5. Fechado"];
+const CONVS = [
+  {
+    id: "marta", nome: "Marta dos Santos", ini: "MS", temp: "quente",
+    canal: "whatsapp", hora: "13:58", fase: 2, naoLido: 2,
+    snip: "Sexta às 15:00 também serve.",
+    origem: "Anúncio website", interest: "Comprar · Moradia", budget: "Kz 25–30 M", bairros: ["Kilamba Torra", "Kilamba A"],
+    tags: ["primeira-casa", "dono-verificado"],
+    resumo: [
+      { txt: "Visita ao T3 da Rua Kianda (Maianga) feita no sábado", done: true },
+      { txt: "Tem carta de crédito aprovada do BIU até 30 M", done: true },
+      { txt: "Falta confirmar proposta de Kz 24 500 com a direção", done: false }
+    ],
+    prox: { dia: "Sex 24/10", txt: "Mandar fotos do jardim e marcar 3.ª visita" },
+    tl: [ ["ph-house", "Visitou: Moradia 3 Quartos · Maianga", "Sáb · 10:00"] ],
+    msgs: [
+      { sep: "Hoje" },
+      { pra: false, txt: "Bom dia, Marta! Confirmando: dá para ver a moradia da Maianga hoje às 15:00?", t: "10:12" },
+      { pra: true, txt: "Sexta às 15:00 também serve.", t: "10:29" },
+      { pra: false, txt: "Perfeito, deixo já reservada e mando a confirmação em seguida.", t: "10:31" }
+    ]
+  },
+  {
+    id: "ezequias", nome: "Ezequias Cabral", ini: "EC", temp: "quente",
+    canal: "tele", hora: "12:10", fase: 3, naoLido: 0,
+    snip: "Proposta de Kz 72 M aceite — escritura na sexta",
+    origem: "Referência", interest: "Investir · Terreno", budget: "até Kz 80 M", bairros: ["Talatona", "Morro Bento"],
+    tags: ["investidor"],
+    resumo: [
+      { txt: "Procura terreno murado em Talatona, 600+ m²", done: true },
+      { txt: "Comparou 3 terrenos", done: true },
+      { txt: "Proposta enviada à direção", done: true }
+    ],
+    prox: { dia: "Hoje 18:30", txt: "Notário manda a escritura para conferir" },
+    tl: [ ["ph-phone-call", "Chamada — 12 min", "Seg · 16h"] ],
+    msgs: [
+      { sep: "Ontem" },
+      { pra: true, txt: "Vi o terreno de Viana. Se o notário resolver a parte do título até sexta, fico com ele.", t: "17:02" }
+    ]
+  },
+  {
+    id: "laurentino", nome: "Laurentino Álvaro", ini: "LA", temp: "frio",
+    canal: "whatsapp", hora: "Ontem", fase: 1, naoLido: 1,
+    snip: "Alguém ainda tem aquele apartamento no Maianga?",
+    origem: "Grupo Facebook", interest: "Arrendar · Apartamento", budget: "até Kz 220 000/mês", bairros: ["Maianga", "Rangel"],
+    tags: ["arrendatário"],
+    resumo: [
+      { txt: "Pediu apartamento 2 quartos até Kz 200 mil", done: true },
+      { txt: "Sem resposta desde 22/10", done: false }
+    ],
+    prox: { dia: "Qua 26/10", txt: "Voltar a tocar no assunto com 2-3 apartamentos" },
+    tl: [ ["ph-chat-text", "Mensagem no grupo do Facebook", "20/10"] ],
+    msgs: [
+      { sep: "22/10" },
+      { pra: false, txt: "Olá! Ainda disponível o apartamento no Maianga? Peço 2 quartos até Kz 200 mil.", t: "22/10 19:44" }
+    ]
+  },
+  {
+    id: "neusa", nome: "Neusa Bumba", ini: "NB", temp: "morno",
+    canal: "site", hora: "Sáb", fase: 0, naoLido: 0,
+    snip: "Perguntou pelo T4 na Talatona, ia voltar hoje",
+    origem: "Anúncio website", interest: "Comprar · Apartamento", budget: "Kz 60–75 M", bairros: ["Talatona", "Vista Mar"],
+    tags: ["casal"],
+    resumo: [
+      { txt: "Clicou 3x no anúncio do T4 Talatona", done: true },
+      { txt: "Perguntou sobre escola na redondeza", done: true }
+    ],
+    prox: null,
+    tl: [ ["ph-house", "Viu Anúncio: T4 Talatona Vista Mar", "Sáb · 9h"] ],
+    msgs: [
+      { sep: "Sábado" },
+      { pra: false, txt: "Boa tarde! Esse T4 na Talatona ainda está disponível?", t: "Sáb 09:02" }
+    ]
+  }
+];
+
+let convSel = "marta";
+let busca = "";
+
+function renderLista() {
+  const box = document.getElementById("lbList");
+  const q = busca.toLowerCase();
+  const itens = CONVS.filter(c => !q || c.nome.toLowerCase().includes(q));
+  document.getElementById("lbCount").textContent = itens.length;
+  box.innerHTML = itens.map(c => `
+    <article class="conv${c.id === convSel ? " on" : ""}" data-id="${c.id}" tabindex="0" role="button">
+      <div class="avatar ${c.temp}">${c.ini}</div>
+      <div class="tudo">
+        <div class="linha1"><b>${c.nome}</b><span class="hora">${c.hora}</span></div>
+        <div class="linha2"><span class="snip">${c.snip}</span>
+          <span class="conv-meta">
+            ${c.naoLido ? `<span class="naolido">${c.naoLido}</span>` : ""}
+          </span>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+document.getElementById("lbList").addEventListener("click", e => {
+  const el = e.target.closest(".conv"); if (!el) return;
+  convSel = el.dataset.id; renderAll();
+});
+document.getElementById("lbBusca").addEventListener("input", e => { busca = e.target.value; renderLista(); });
+
+const cSelecionada = () => CONVS.find(c => c.id === convSel);
+
+function renderChat() {
+  const c = cSelecionada();
+  document.getElementById("chAvatar").textContent = c.ini;
+  document.getElementById("chAvatar").className = "avatar " + c.temp;
+  document.getElementById("chNome").textContent = c.nome;
+  const ht = document.getElementById("chTemp");
+  ht.textContent = c.temp.charAt(0).toUpperCase() + c.temp.slice(1);
+  ht.className = "hpill " + c.temp;
+
+  // Renderiza a Barra de Progresso
+  document.getElementById("progressBar").innerHTML = FASES.map((f, i) => `
+    <div class="prog-step ${i < c.fase ? 'done' : i === c.fase ? 'atual' : ''}" onclick="mudarFase(${i})">
+      <div class="prog-bar"></div>
+      <div class="prog-txt">
+        ${i < c.fase ? '<i class="ph ph-check-circle"></i>' : ''}
+        ${f}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("chatMsgs").innerHTML = c.msgs.map(m => {
+    if (m.sep) return `<div class="dia-sep"><span>${m.sep}</span></div>`;
+    return `<div class="fila ${m.pra ? "pra" : "sem"}"><div class="bub">${m.txt}<div class="hora-b">${m.t}${m.pra ? '<i class="ph ph-check-all"></i>' : ""}</div></div></div>`;
+  }).join("");
+
+  document.getElementById("rzLis").innerHTML = c.resumo.map(r => `<li><i class="ph ph-record"></i><span>${r.txt}</span></li>`).join("");
+  const px = document.getElementById("rzProx");
+  px.innerHTML = c.prox
+    ? `<i class="ph ph-flag-fill"></i><b>${c.prox.dia}</b><span>${c.prox.txt}</span><button id="rzOk" title="Marcar como feito"><i class="ph ph-check"></i></button>`
+    : `<i class="ph ph-check-circle" style="color:var(--ver)"></i><span>Nenhuma ação pendente.</span>`;
+
+  document.getElementById("chatFundo").scrollTop = 999999;
+}
+
+window.mudarFase = function(novaFase) {
+  const c = cSelecionada();
+  c.fase = novaFase;
+  renderAll();
+}
+
+function envia() {
+  const c = cSelecionada();
+  const inp = document.getElementById("cInput");
+  const txt = inp.value.trim(); if (!txt) return;
+  const t = new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" });
+  c.msgs.push({ pra: true, txt, t });
+  c.hora = t; c.snip = txt; c.naoLido = 0;
+  inp.value = ""; renderLista(); renderChat();
+}
+document.getElementById("cEnviar").addEventListener("click", envia);
+document.getElementById("cInput").addEventListener("keydown", e => { if (e.key === "Enter") envia(); });
+
+function renderCRM() {
+  const c = cSelecionada();
+
+  document.querySelectorAll(".tchip").forEach(b => b.classList.toggle("on", b.dataset.t === c.temp));
+  document.querySelectorAll(".tchip").forEach(b => {
+    b.onclick = () => { c.temp = b.dataset.t; renderAll(); };
+  });
+
+  // Checklist de Qualificação (com opção de marcar como feito)
+  document.getElementById("crmResumo").innerHTML = c.resumo.map((r, i) => `
+    <li class="${r.done ? 'done' : ''}" onclick="toggleCheck(${i})">
+      <i class="ph ${r.done ? 'ph-check-circle-fill' : 'ph-circle'}"></i>
+      <span>${r.txt}</span>
+    </li>
+  `).join("");
+
+  document.getElementById("crmProx").innerHTML = c.prox
+    ? `<div class="prox-atual"><i class="ph ph-flag-fill"></i><div><b>${c.prox.dia}</b><span>${c.prox.txt}</span></div><button id="proxOk" title="Concluir"><i class="ph ph-check"></i></button></div>`
+    : `<p class="prox-empty"><i class="ph ph-check-circle"></i> Tudo em dia!</p>`;
+  const pok = document.getElementById("proxOk");
+  if (pok) pok.addEventListener("click", () => {
+    c.prox = null; renderAll();
+  });
+
+  document.getElementById("crmPerfil").innerHTML = `
+    <div><dt>Origem</dt><dd>${c.origem}</dd></div>
+    <div><dt>Interesse</dt><dd>${c.interest}</dd></div>
+    <div><dt>Orçamento</dt><dd>${c.budget}</dd></div>`;
+  document.getElementById("crmBairros").innerHTML = c.bairros.map(b => `<span class="bchip"><i class="ph ph-map-pin"></i>${b}</span>`).join("");
+  document.getElementById("crmTags").innerHTML = c.tags.map(t => `<span class="tchip tag"># ${t}</span>`).join("");
+}
+
+window.toggleCheck = function(index) {
+  const c = cSelecionada();
+  c.resumo[index].done = !c.resumo[index].done;
+  renderAll();
+}
+
+function bindAdd(inputId, btnId, fn) {
+  const btn = document.getElementById(btnId), inp = document.getElementById(inputId);
+  function add() { const v = inp.value.trim(); if (!v) return; fn(v); inp.value = ""; renderAll(); }
+  btn.addEventListener("click", add);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+}
+bindAdd("rzNovaLinha", "rzAddBtn", v => cSelecionada().resumo.push({ txt: v, done: false }));
+bindAdd("proxNova", "proxAddBtn", v => { cSelecionada().prox = { dia: "Por marcar", txt: v }; });
+bindAdd("tagNova", "tagAddBtn", v => cSelecionada().tags.push(v.replace(/^#/, "").trim()));
+
+function renderAll() { renderLista(); renderChat(); renderCRM(); }
+document.getElementById("btnLead").addEventListener("click", () => {
+  document.getElementById("painelLead").classList.toggle("aberta");
+});
+renderAll();
+</script>
+</body>
+</html>
+

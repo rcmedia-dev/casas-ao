@@ -14,10 +14,10 @@ describe("HOME-04 — tradução URL → API (§3.3 do doc)", () => {
 
 describe("HOME-15 — rota unificada /imoveis", () => {
   test.each([
-    ["/imoveis?transacao=comprar&categoria=moradia", "transaction_type=sale&category=moradia"],
-    ["/imoveis?transacao=arrendar&preco_max=500000", "transaction_type=rent&price_max=500000"],
-    ["/imoveis?localizacao=luanda", "location_id=luanda"],
-    ["/imoveis", ""],
+    ["/app?transacao=comprar&categoria=moradia", "transaction_type=sale&category=moradia"],
+    ["/app?transacao=arrendar&preco_max=500000", "transaction_type=rent&price_max=500000"],
+    ["/app?localizacao=luanda", "location_id=luanda"],
+    ["/app", ""],
   ])("traduz %s → %s", (url, esperado) => {
     expect(toApiQuery(url)).toBe(esperado);
   });
@@ -54,3 +54,4 @@ describe("HOME-13 — analítica com consentimento", () => {
     expect(q[0]).toMatchObject({ event: "listing_clicked", id: "lst_x" });
   });
 });
+

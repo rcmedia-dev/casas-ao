@@ -70,7 +70,7 @@ export default function HeroSearch() {
     if (categoria && categoria !== "none") p.set("categoria", categoria);
     if (precoMax && precoMax !== "none") p.set("preco_max", precoMax);
     track("search_submitted", { transaction_type: mode });
-    router.push("/imoveis" + (p.toString() ? "?" + p.toString() : ""));
+    router.push("/app" + (p.toString() ? "?" + p.toString() : ""));
   }
 
   return (
@@ -150,3 +150,4 @@ export default function HeroSearch() {
     </form>
   );
 }
+

@@ -7,8 +7,9 @@
 :root {
   /* ---- Marca ---- */
   --azul-principal: #0b3d73;      /* fallback do hero (HOME-05 CA-5) */
-  --azul-vivo: #1363c4;           /* ADR-009: rever contraste sobre branco */
-  --laranja-destaque: #e8641b;    /* ADR-009: uso restrito — nunca texto sobre branco < 4.5:1 */
+  --azul-vivo: #0795d6;           /* ADR-009 rev: cor primária da aplicação (2026-10-26) */
+  --laranja-destaque: #f57025;    /* ADR-009: uso restrito — nunca texto sobre branco < 4.5:1 */
+  --amarelo-destaque: #f6bd05;    /* uso restrito — selos/realces, nunca texto sobre amarelo exceto escuro */
   --verde-sucesso: #1a7f4d;
   --branco: #ffffff;
   --preto: #101418;
@@ -52,8 +53,9 @@
   --espaco-16: 64px;
   --largura-max: 1200px;
 
-  /* ---- Tipografia (ADR-010: Poppins — aceite 2026-10-20) ---- */
-  --fonte-base: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* ---- Tipografia (ADR-010 rev: Inter + Phosphor Icons — padrão do projecto, 2026-10-26) ---- */
+  --fonte-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-icones: "ph" /* Phosphor Icons via https://unpkg.com/@phosphor-icons/web */
   --fonte-titulo: var(--fonte-base);
   --tamanho-base: 1rem;
   --tamanho-pequeno: 0.875rem;

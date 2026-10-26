@@ -28,7 +28,7 @@ export default function SiteHeader() {
 
   const NAV = [
     { href: "/", label: "Página inicial", match: (p) => p === "/" },
-    { href: "/imoveis", label: "Imóveis", match: (p) => p.startsWith("/imoveis") || p.startsWith("/imovel") },
+    { href: "/app", label: "Imóveis", match: (p) => p.startsWith("/imoveis") || p.startsWith("/imovel") },
     { href: "/blog", label: "Blog", match: (p) => p.startsWith("/blog") },
     { href: "/contacto", label: "Contacto", match: (p) => p.startsWith("/contacto") },
   ];
@@ -112,3 +112,4 @@ export default function SiteHeader() {
     </header>
   );
 }
+

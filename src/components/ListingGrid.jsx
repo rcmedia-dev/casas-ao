@@ -1,11 +1,15 @@
+/* Grelha de anúncios — mesmo card dx uniformizado (usado em /imoveis e no painel). */
 "use client";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { formatPrice, visibleFeatures, shouldShowBadge } from "../lib/search.js";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { HeartIcon } from "./icons";
+import { formatPrice, visibleFeatures } from "../lib/search.js";
+import { readLocalUser } from "../auth";
+import ModalLogin from "./LoginModal";
+
+const ICONE = { moradia: "ph-house-line", apartamento: "ph-buildings", terreno: "ph-tree", escritorio: "ph-briefcase", quarto: "ph-armchair" };
+const HE = ["he-1", "he-2", "he-3", "he-4"];
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 
 function metricLabel(key, value) {
   if (key === "bedrooms") return value === 1 ? "quarto" : "quartos";
@@ -14,130 +18,108 @@ function metricLabel(key, value) {
   return key;
 }
 
-export default function ListingGrid({ listings, emptyHref = "/imoveis" }) {
-  const [favs, setFavs] = useState(new Set());
-  const [mounted, setMounted] = useState(false);
-  const [pendingId, setPendingId] = useState(null);
-
-  useEffect(() => {
-    if (!pendingId) return;
-    const t = setTimeout(() => setPendingId(null), 2500);
-    return () => clearTimeout(t);
-  }, [pendingId]);
-
-  useEffect(() => {
+export default function ListingGrid({ listings, emptyHref = "/app" }) {
+  const router = useRouter();
+  const [favs, setFavs] = useState(() => {
     let parsed = new Set();
-    try {
-      parsed = new Set(JSON.parse(localStorage.getItem("ca-favs") || "[]"));
-    } catch {
-      parsed = new Set();
-    }
-    setFavs(parsed);
-    setMounted(true);
-  }, []);
+    try { parsed = new Set(JSON.parse(localStorage.getItem("ca-favs") || "[]")); } catch {}
+    return parsed;
+  });
+  const [mounted, setMounted] = useState(false);
+  const [loginAsk, setLoginAsk] = useState(false);
 
   function toggleFav(id) {
-    const on = !favs.has(id);
+    if (!readLocalUser()) { setLoginAsk(true); return; }
     const next = new Set(favs);
-    if (on) next.add(id);
-    else next.delete(id);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
     setFavs(next);
-    try {
-      localStorage.setItem("ca-favs", JSON.stringify(Array.from(next)));
-    } catch {
-      // armazenamento indisponível — segue sem persistência
-    }
+    try { localStorage.setItem("ca-favs", JSON.stringify(Array.from(next))); } catch {}
     if (typeof window !== "undefined" && window.dataLayer?.push) {
       window.dataLayer.push({ event: "favorite_toggled", id });
     }
   }
 
+  function marcarVisto(id) {
+    try {
+      const vistas = new Set(JSON.parse(localStorage.getItem("ca-vistos") || "[]"));
+      vistas.add(id);
+      localStorage.setItem("ca-vistos", JSON.stringify(Array.from(vistas)));
+    } catch {}
+  }
+
   if (!listings.length) {
     return (
-      <p className="prop-note">
-        Sem resultados. <a href={emptyHref}>Ver todos</a>.
-      </p>
+      <>
+        <p className="prop-note">
+          Sem resultados. <a href={emptyHref}>Ver todos</a>.
+        </p>
+        <ModalLogin aberto={loginAsk} fechar={() => setLoginAsk(false)} acao="guardar nos favoritos" />
+      </>
     );
   }
 
   return (
     <div className="prop-grid" id="propGrid">
       {listings.map((l) => {
-        const isRent = l.price.period === "month";
-        const fav = favs.has(l.id);
+        const fav = mounted && favs.has(l.id);
+        const badge = l.sponsored ? { c: "b-pat", t: "Patrocinado" } : l.verification?.badge ? { c: "b-ver", t: "Verificado" } : { c: "b-nv", t: "Novo" };
         const feats = visibleFeatures(l.features);
-        const hasBadge = shouldShowBadge(l.verification);
         return (
-          <article className="prop-card" key={l.id}>
-            <div className="prop-img">
-              <Image
-                src={l.cover_image.url}
-                alt={l.cover_image.alt}
-                width={l.cover_image.width}
-                height={l.cover_image.height}
-                sizes="(max-width: 640px) 100vw, 340px"
-                loading="lazy"
-                className="prop-img-el"
-              />
-              <Badge className="prop-tag" variant={isRent ? "rent" : "default"}>
-                {isRent ? "Arrendamento" : "Venda"}
-              </Badge>
-              {l.sponsored && <Badge className="prop-tag sponsors" variant="sponsored">Patrocinado</Badge>}
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="prop-fav"
-                data-fav={l.id}
-                aria-pressed={mounted ? fav : undefined}
-                aria-label={`Favorito: ${l.title}`}
-                onClick={() => toggleFav(l.id)}
-              >
-                {fav ? <HeartIcon solid /> : <HeartIcon />}
-              </Button>
-              {hasBadge && <span className="verified-chip">Contacto verificado</span>}
-            </div>
-            <div className="prop-body">
-              <p className="prop-price">{formatPrice(l.price.amount, l.price.period)}</p>
-              <h3 className="prop-title">
-                <Link href={`/imovel/${l.id}`}>{l.title}</Link>
-              </h3>
-              <p className="prop-loc">{l.location.label}</p>
-              {Object.keys(feats).length > 0 && (
-                <div className="prop-stats">
-                  {Object.entries(feats).map(([k, v]) => (
-                    <span className="prop-st" key={k}>
-                      <b>{v}</b>
-                      <span>{metricLabel(k, v)}</span>
-                    </span>
-                  ))}
-                </div>
-              )}
-              <Button asChild className="prop-detail">
-                <Link
-                  href={`/imovel/${l.id}`}
-                  onClick={() => setPendingId(l.id)}
-                  className={pendingId === l.id ? "is-pending" : undefined}
-                  aria-busy={pendingId === l.id ? "true" : undefined}
+          <div className="dx imdx prop-cell" key={l.id}>
+            <article
+              className="card"
+              tabIndex={0}
+              onClick={() => { marcarVisto(l.id); router.push("/app?imovel=" + l.id); }}
+              onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); marcarVisto(l.id); router.push("/app?imovel=" + l.id); } }}
+            >
+              <div className="cimg">
+                <span className={"he " + HE[l.title.length % 4]} aria-hidden="true"></span>
+                <Image
+                  src={l.cover_image.url}
+                  alt={l.cover_image.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 340px"
+                  loading="lazy"
+                />
+                <span className={"badge " + badge.c}>{badge.t}</span>
+                <button
+                  type="button"
+                  className={"heart" + (fav ? " on" : "")}
+                  data-fav={l.id}
+                  aria-pressed={mounted ? fav : undefined}
+                  aria-label={fav ? `Remover dos favoritos: ${l.title}` : `Guardar nos favoritos: ${l.title}`}
+                  onClick={(e) => { e.stopPropagation(); e.preventDefault(); toggleFav(l.id); }}
                 >
-                  {pendingId === l.id ? (
-                    <>
-                      <span className="dots-wave" aria-hidden="true">
-                        <i></i>
-                        <i></i>
-                        <i></i>
-                      </span>
-                      <span className="sr-only">A abrir detalhes…</span>
-                    </>
-                  ) : (
-                    "Ver detalhes"
-                  )}
-                </Link>
-              </Button>
-            </div>
-          </article>
+                  <i className={fav ? "ph-fill ph-heart" : "ph ph-heart"} aria-hidden="true"></i>
+                </button>
+              </div>
+              <div className="cbody">
+                <div className="cprice">
+                  <b>{formatPrice(l.price.amount, l.price.period)}</b>
+                  <i className="ph ph-arrow-up-right" aria-hidden="true"></i>
+                </div>
+                <h3>{l.title}</h3>
+                <p className="z"><i className="ph ph-map-pin" aria-hidden="true"></i>{l.location.label}</p>
+                {Object.keys(feats).length > 0 && (
+                  <div className="cfeat">
+                    {Object.entries(feats).map(([k, v]) => (
+                      <span key={k}><i className="ph ph-check-circle" aria-hidden="true"></i> {v} {metricLabel(k, v)}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          </div>
         );
       })}
+      <ModalLogin aberto={loginAsk} fechar={() => setLoginAsk(false)} acao="guardar nos favoritos" />
     </div>
   );
+}
+
+/* helper para datas no formato curto (reutilizado em outros componentes) */
+export function dataCurta(iso) {
+  const p = iso.split("-");
+  return p[2] + " " + MESES[+p[1] - 1];
 }

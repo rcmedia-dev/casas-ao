@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { BLOG_POSTS, BLOG_TOP3 } from "../../src/blogData";
 
 export const metadata = {
@@ -6,17 +8,11 @@ export const metadata = {
   alternates: { canonical: "/blog" },
 };
 
-const fmtMonth = (iso) => {
-  const s = new Date(iso + "T12:00:00").toLocaleDateString("pt-PT", { month: "long", year: "numeric" });
-  return s.charAt(0).toUpperCase() + s.slice(1);
-};
 const fmtShort = (iso) => {
   const d = new Date(iso + "T12:00:00");
   const m = d.toLocaleDateString("pt-PT", { month: "short" }).replace(".", "");
   return d.getDate() + " " + m.charAt(0).toUpperCase() + m.slice(1);
 };
-const fmtLong = (iso) =>
-  new Date(iso + "T12:00:00").toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" });
 
 export default async function BlogPage({ searchParams }) {
   const sp = await searchParams;
@@ -27,120 +23,117 @@ export default async function BlogPage({ searchParams }) {
 
   const posts = BLOG_POSTS
     .filter((p) => !cat || p.category === cat)
-    .filter((p) => !q || norm(p.title + " " + p.excerpt + " " + p.tags.join(" ")).includes(norm(q)))
+    .filter((p) => !q || norm(p.title + " " + p.excerpt + " " + p.tags.join(" ") + " " + p.author).includes(norm(q)))
     .sort((a, b) => b.date.localeCompare(a.date));
 
-  const groups = [];
-  for (const p of posts) {
-    const m = p.date.slice(0, 7);
-    const g = groups.find((g) => g.month === m);
-    if (g) g.posts.push(p);
-    else groups.push({ month: m, posts: [p] });
-  }
+  const destaque = !cat && !q ? posts.find((p) => p.featured) : null;
+  const resto = posts.filter((p) => p !== destaque);
 
-  const cats = Array.from(new Set(BLOG_POSTS.map((p) => p.category)));
-  const catCount = (c) => BLOG_POSTS.filter((p) => p.category === c).length;
-  const maisLidos = BLOG_TOP3.map((id) => BLOG_POSTS.find((p) => p.id === id)).filter(Boolean);
-  const tags = BLOG_POSTS.flatMap((p) => p.tags);
-
-  const filterParams = (c) =>
+  const cats = ["Mercado", "Guias", "Financiamento", "Legal", "Dicas"];
+  const catParams = (c) =>
     "/blog?" + [q ? "q=" + encodeURIComponent(q) : "", c ? "categoria=" + encodeURIComponent(c) : ""].filter(Boolean).join("&");
+  const maisLidos = BLOG_TOP3.map((id) => BLOG_POSTS.find((p) => p.id === id)).filter(Boolean);
 
   return (
-    <section className="properties" id="blog" aria-labelledby="blogTitle">
-      <div className="container">
-        <div className="section-head">
-          <h1 id="blogTitle">Blog</h1>
-
-          <p>Guias e novidades sobre o mercado imobiliário em Angola</p>
+    <>
+      <section className="blhero" id="blog" aria-labelledby="blogTitle">
+        <div className="container">
+          <h1 id="blogTitle">Ideias e guias sobre o mercado imobiliário em Angola</h1>
+          <p>Dados de mercado, checklists práticos e legalidade — tudo em linguagem simples, por quem conhece o terreno.</p>
         </div>
-        <div className="bloglay">
-
-          <div>
-            <form className="bssearch" role="search" action="/blog" method="get">
+      </section>
+      <section className="container blwrap">
+        <div className="blmain">
+          <div className="blbar">
+            <form className="blform" role="search" action="/blog" method="get">
               <label className="sr-only" htmlFor="blogQ">Pesquisar artigos</label>
-              <input id="blogQ" type="search" name="q" defaultValue={q} placeholder="Procurar no blog… ex.: caução, Viana, escritura" />
+              <input id="blogQ" type="search" name="q" defaultValue={q} placeholder="Pesquisar por título, tema ou autor…" />
               {cat && <input type="hidden" name="categoria" value={cat} />}
               <button type="submit">Pesquisar</button>
             </form>
-              {(q || cat) && (
-              <p className="prop-note" aria-live="polite">
-                {cat ? cat : null}{cat && q ? " + " : null}{q ? `"${q}"` : null} · {posts.length} artigo{posts.length === 1 ? "" : "s"} ·{" "}
-                <a href="/blog">limpar filtros</a>
+            <nav className="blchips" aria-label="Categorias">
+              <Link className="blchip" aria-current={cat === "" ? "true" : undefined} href={catParams("")}>Todos</Link>
+              {cats.map((c) => (
+                <Link className="blchip" key={c} aria-current={cat === c ? "true" : undefined} href={catParams(c)}>{c}</Link>
+              ))}
+            </nav>
+            {(q || cat) && (
+              <p className="bconta" aria-live="polite">
+                {cat}{cat && q ? " + " : ""}{q ? `"${q}"` : ""} · {posts.length} artigo{posts.length === 1 ? "" : "s"} ·{" "}
+                <Link href="/blog">limpar filtros</Link>
               </p>
             )}
-
-            <div className="btl">
-              {groups.map((g) => (
-                <div className="btl-group" key={g.month}>
-                  <h4>{fmtMonth(g.posts[0].date)} <span>({g.posts.length} {g.posts.length === 1 ? "artigo" : "artigos"})</span></h4>
-                  {g.posts.map((p) => (
-                    <article className="btl-row" key={p.id}>
-                      <a href={"/blog/" + p.id}><img src={p.img} alt="" width="200" height="120" loading="lazy" /></a>
-                      <div>
-                        <div className="meta">
-                          <a className={"bchip bchip-" + p.category.toLowerCase()} href={filterParams(p.category)}>{p.category}</a>
-                          <span>{fmtShort(p.date)} · {p.minutes} min</span>
-                        </div>
-                        <h3><a href={"/blog/" + p.id}>{p.title}</a></h3>
-                        <p className="bex">{p.excerpt}</p>
-                        <div className="bmore-row"><span className="bauthor">{p.author}</span><a className="bmore" href={"/blog/" + p.id}>Ler artigo <b>→</b></a></div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ))}
-              {posts.length === 0 && (
-                <p className="prop-note" aria-live="polite">Nenhum artigo encontrado — tenta outra pesquisa.</p>
-              )}
-            </div>
           </div>
 
-          <aside className="bside">
-            <div className="bside-card">
-              <h4>Newsletter</h4>
-              <form className="bnewsform" action="/blog" method="get">
-                <label className="sr-only" htmlFor="bnewsEmail">E-mail</label>
-                <input id="bnewsEmail" type="email" name="email" placeholder="o-teu@email.ao" required />
-                <button className="btn-primary" type="submit">Subscrever</button>
-                <small>Resumo mensal do mercado. Sem spam.</small>
-              </form>
-            </div>
-            <div className="bside-card">
-              <h4>Categorias</h4>
-              <div className="bcatstack">
-                {cats.map((c) => (
-                  <a className="bcatrow" key={c} href={filterParams(c)}>
-                    <span className={"bchip bchip-" + (cat === c ? c.toLowerCase() : c.toLowerCase())} style={cat === c ? { outline: "2px solid var(--azul-principal)" } : undefined}>{c}</span>
-                    <small>{catCount(c)} {catCount(c) === 1 ? "artigo" : "artigos"}</small>
-                  </a>
-                ))}
-              </div>
-            </div>
-            <div className="bside-card">
-              <h4>Mais lidos</h4>
+          {destaque && (
+            <Link className="bfeat" href={"/blog/" + destaque.id}>
+              <span className="bfeat-img">
+                <Image src={destaque.img} alt="" width={640} height={420} />
+              </span>
+              <span className="bfeat-body">
+                <span className="bmeta">
+                  <span className={"bchip bchip-" + destaque.category.toLowerCase()}>{destaque.category}</span>
+                  <span>{fmtShort(destaque.date)} · {destaque.minutes} min</span>
+                  <span>{destaque.author}</span>
+                </span>
+                <h2 className="bfeat-t">{destaque.title}</h2>
+                <span className="bfeat-ex">{destaque.excerpt}</span>
+                <span className="bbliga">Ler a análise completa →</span>
+              </span>
+            </Link>
+          )}
+
+          <div className="blgrid">
+            {resto.map((p) => (
+              <Link className="bpcard" href={"/blog/" + p.id} key={p.id}>
+                <span className="bpcard-img">
+                  <Image src={p.img} alt="" width={400} height={240} loading="lazy" />
+                </span>
+                <span className="bpcard-body">
+                  <span className="bmeta">
+                    <span className={"bchip bchip-" + p.category.toLowerCase()}>{p.category}</span>
+                    <span>{fmtShort(p.date)} · {p.minutes} min</span>
+                  </span>
+                  <span className="bpcard-t">{p.title}</span>
+                  <span className="bpcard-ex">{p.excerpt}</span>
+                  <span className="bpcard-ler">Ler artigo →</span>
+                </span>
+              </Link>
+            ))}
+            {posts.length === 0 && (
+              <p className="prop-note" aria-live="polite">Nenhum artigo encontrado — tenta outra pesquisa.</p>
+            )}
+          </div>
+        </div>
+
+        <aside className="blaside">
+          <div className="basidesc">
+            <h4>Assine e não perca nada</h4>
+            <form className="bnewsform" action="/blog" method="get">
+              <p>Um email por semana com o essencial: novos dados de preços, guias e alterações legais. Sem spam.</p>
+              <label className="sr-only" htmlFor="bnewsEmail">E-mail</label>
+              <input id="bnewsEmail" type="email" name="email" placeholder="O teu melhor email" required />
+              <button type="submit">Subscrever</button>
+              <small>Resumo semanal do mercado.</small>
+            </form>
+          </div>
+          <div className="basidesc">
+            <h4>Mais lidos</h4>
+            <div className="bltop">
               {maisLidos.map((p) => (
-                <div className="bpop" key={p.id}>
-                  <a href={"/blog/" + p.id}><img src={p.img} alt="" width="64" height="64" loading="lazy" /></a>
-                  <div>
-                    <b><a href={"/blog/" + p.id}>{p.title}</a></b>
-                    <small>{fmtShort(p.date)} · {p.minutes} min de leitura</small>
-                  </div>
-                </div>
+                <Link href={"/blog/" + p.id} key={p.id}>
+                  <span className="num">{maisLidos.indexOf(p) + 1}</span>
+                  <span>{p.title}</span>
+                </Link>
               ))}
             </div>
-            <div className="bside-card">
-              <h4>Tags</h4>
-              <div className="btags">
-                {Array.from(new Set(tags)).map((t) => (
-                  <a key={t} href={"/blog?q=" + encodeURIComponent(t)}>{t}</a>
-                ))}
-              </div>
-            </div>
-          </aside>
-
-        </div>
-      </div>
-    </section>
+          </div>
+          <div className="basidesc">
+            <h4>Sobre o blog</h4>
+            <p className="bas-prof">O blog do casas.ao reúne a equipa de dados, agentes e jurídico — a escrever uma vez por semana sobre o mercado nacional.</p>
+          </div>
+        </aside>
+      </section>
+    </>
   );
 }
