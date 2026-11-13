@@ -9,7 +9,7 @@
   "properties": {
     "slug": {
       "type": "string",
-      "enum": ["moradia", "apartamento", "terreno", "quarto", "escritorio", "loja", "armazem", "quintal"]
+      "enum": ["moradia", "apartamento", "vivenda", "terreno", "quarto", "escritorio", "loja", "armazem", "outros"]
     },
     "label": { "type": "string", "minLength": 1 },
     "transaction_types": {

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Estatísticas | casas.ao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-primary: #005fb8;
+      --brand-secondary: #f57025;
+      --brand-light: #004898;
+      --brand-dark: #0795d6;
+      --ink: #172a26;
+      --muted: #78827d;
+      --line: #e6e8e1;
+      --paper: #f6f5f0;
+      --white: #fff;
+      --forest: var(--brand-light);
+      --forest-soft: #eaf3fb;
+      --orange: var(--brand-secondary);
+      --orange-soft: #fff0e8;
+      --success: #26714e;
+      --warning: #a95231;
+      --danger: #b42318;
+      --shadow: 0 4px 16px rgba(27, 47, 39, .07);
+      font-family: "Inter", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; background-color: var(--paper); background-image: repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(23, 60, 52, .025) 48px); color: var(--ink); font-size: 14px; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 2px; }
+    .shell { display: grid; min-height: 100vh; grid-template-columns: 248px minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; padding: 27px 18px 20px; overflow: hidden; background: var(--forest); color: #f7f8f3; }
+    .brand { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; padding: 0 12px; color: white; font-size: 21px; font-weight: 800; }
+    .brand-mark { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 9px 9px 9px 3px; background: var(--brand-dark); color: white; font-size: 17px; }
+    .side-scroll { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .side-label { margin: 36px 12px 12px; color: rgba(255,255,255,.68); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav a { display: flex; min-height: 44px; align-items: center; gap: 12px; padding: 0 12px; border-radius: 7px; color: #c1d0c8; font-weight: 600; transition: background .18s, color .18s; }
+    .nav a:hover, .nav a.active { background: var(--brand-primary); color: white; }
+    .nav a.active { box-shadow: inset 3px 0 white; }
+    .nav i { width: 19px; flex: 0 0 auto; font-size: 18px; text-align: center; }
+    .nav-count { min-width: 22px; margin-left: auto; padding: 3px 6px; border-radius: 4px; background: var(--brand-primary); color: white; font-size: 12px; text-align: center; }
+    .help-link { display: flex; align-items: center; gap: 11px; margin: 26px 2px 18px; padding: 13px 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 7px; color: #e1e9e3; font-size: 12px; line-height: 1.5; }
+    .help-link i { flex: 0 0 auto; color: white; font-size: 17px; }
+    .profile { display: flex; min-height: 52px; flex: 0 0 auto; align-items: center; gap: 10px; padding: 16px 7px 0; border-top: 1px solid rgba(255,255,255,.15); }
+    .avatar { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #f0c4a4; color: #493328; font-size: 12px; font-weight: 800; }
+    .profile-name { min-width: 0; flex: 1; }
+    .profile-name strong, .profile-name span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-name strong { font-size: 12px; }
+    .profile-name span { margin-top: 3px; color: #a9beb4; font-size: 12px; }
+    .profile > i { color: #a9beb4; }
+    .workspace { min-width: 0; padding: 0 42px 52px; }
+    .topbar { display: flex; height: 78px; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .search { display: flex; width: min(250px, 26vw); height: 38px; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.65); color: var(--muted); }
+    .search i { flex: 0 0 auto; font-size: 16px; }
+    .search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .search input::placeholder { color: #78827d; }
+    .icon-button { position: relative; display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.65); cursor: pointer; }
+    .icon-button i { font-size: 18px; }
+    .notice-dot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; background: var(--orange); }
+    .mobile-brand { display: none; }
+    main { width: 100%; max-width: 1240px; margin: 0 auto; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 34px 0 22px; animation: enter .4s both; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; color: var(--forest); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .eyebrow::before { width: 18px; height: 2px; flex: 0 0 auto; content: ""; background: var(--orange); }
+    h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.12; }
+    .page-heading p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .page-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+    .button-primary, .button-secondary { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid transparent; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .button-primary { background: var(--brand-primary); color: white; }
+    .button-primary:hover { background: var(--brand-light); }
+    .button-secondary { border-color: var(--line); background: white; color: var(--forest); }
+    .button-secondary:hover { border-color: var(--forest); }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 25px; }
+    .metric { display: flex; min-height: 108px; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.88); }
+    .metric-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 5px; background: var(--orange-soft); color: var(--orange); }
+    .metric:nth-child(2) .metric-icon { background: var(--forest-soft); color: var(--brand-light); }
+    .metric:nth-child(3) .metric-icon { background: #eaf3fb; color: var(--brand-primary); }
+    .metric-icon i { font-size: 20px; }
+    .metric-copy { min-width: 0; }
+    .metric-copy span { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .metric-copy strong { display: block; margin-top: 3px; color: var(--ink); font-size: 25px; font-weight: 800; line-height: 1.12; }
+    .metric-copy small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 2px 0 13px; }
+    h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .sort { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .sort select { min-height: 36px; padding: 0 28px 0 10px; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--ink); font-size: 12px; }
+    .table-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.9); }
+    .table-head, .stat-row { display: grid; grid-template-columns: minmax(250px, 1fr) 92px 84px 86px 120px; align-items: center; gap: 12px; }
+    .table-head { min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .table-head > span:not(:first-child) { text-align: right; }
+    .stat-row { min-height: 82px; padding: 12px 16px; border-bottom: 1px solid #eef0ea; }
+    .stat-row:last-child { border-bottom: 0; }
+    .property { display: flex; min-width: 0; align-items: center; gap: 11px; }
+    .property-thumb { display: grid; width: 66px; height: 54px; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 5px; background: var(--forest-soft); }
+    .property-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .property-copy { min-width: 0; }
+    .property-copy a { display: block; overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .property-copy a:hover { color: var(--brand-primary); }
+    .property-copy span { display: block; overflow: hidden; margin-top: 4px; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .status { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .status::before { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; content: ""; background: currentColor; }
+    .status.published { color: var(--success); }
+    .status.review { color: var(--warning); }
+    .status.inactive, .status.draft { color: var(--muted); }
+    .status.rejected { color: var(--danger); }
+    .value { min-width: 0; text-align: right; }
+    .value strong { display: block; color: var(--ink); font-size: 14px; font-weight: 700; }
+    .value span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .value-visual .bar { height: 6px; margin-top: 6px; overflow: hidden; border-radius: 99px; background: var(--forest-soft); }
+    .value-visual .bar i { display: block; height: 100%; border-radius: inherit; background: var(--brand-primary); }
+    .conversion { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .conversion strong { color: var(--forest); font-size: 13px; }
+    .conversion .track { width: 42px; height: 6px; overflow: hidden; border-radius: 99px; background: var(--forest-soft); }
+    .conversion .track i { display: block; height: 100%; border-radius: inherit; background: var(--orange); }
+    .empty { display: none; padding: 54px 20px; border: 1px dashed var(--line); border-radius: 7px; background: rgba(255,255,255,.72); text-align: center; }
+    .empty i { color: var(--forest); font-size: 32px; }
+    .empty h2 { margin: 10px 0 4px; font-size: 17px; }
+    .empty p { max-width: 400px; margin: 0 auto 15px; color: var(--muted); font-size: 13px; }
+    .footer-note { margin: 11px 2px 0; color: var(--muted); font-size: 12px; }
+    .mobile-nav { display: none; }
+    @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 1120px) {
+      .shell { grid-template-columns: 218px minmax(0, 1fr); }
+      .workspace { padding-right: 26px; padding-left: 26px; }
+      .table-head { display: none; }
+      .stat-row { grid-template-columns: minmax(0, 1fr) repeat(3, 74px); gap: 10px; }
+      .property { grid-column: 1 / -1; }
+      .value { text-align: left; }
+      .conversion { justify-content: flex-start; }
+      .value-visual .bar { max-width: 82px; }
+    }
+    @media (max-width: 780px) {
+      .shell { display: block; padding-bottom: 68px; }
+      .sidebar { display: none; }
+      .workspace { padding: 0 22px 36px; }
+      .topbar { height: 64px; }
+      .mobile-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; }
+      .mobile-brand .brand-mark { width: 25px; height: 25px; font-size: 14px; }
+      .crumb, .search { display: none; }
+      .top-actions { gap: 8px; }
+      .icon-button { width: 35px; height: 35px; }
+      .top-avatar { width: 32px; height: 32px; }
+      .page-heading { align-items: flex-start; flex-direction: column; gap: 12px; padding-top: 27px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .metric:last-child { grid-column: 1 / -1; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .mobile-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 4; display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 8px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
+      .mobile-nav a { display: grid; justify-items: center; gap: 2px; padding: 4px; color: var(--muted); font-size: 11px; font-weight: 600; }
+      .mobile-nav i { font-size: 19px; }
+      .mobile-nav a.active { color: var(--forest); }
+    }
+    @media (max-width: 520px) {
+      .workspace { padding-right: 16px; padding-left: 16px; }
+      h1 { font-size: 29px; }
+      .page-heading { padding-bottom: 18px; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric { min-height: 102px; align-items: flex-start; flex-direction: column; gap: 7px; padding: 11px; }
+      .metric-icon { width: 30px; height: 30px; }
+      .metric-icon i { font-size: 16px; }
+      .metric-copy strong { font-size: 21px; }
+      .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 13px 12px; }
+      .property { grid-column: 1 / -1; }
+      .value { min-width: 0; }
+      .conversion { justify-content: flex-start; }
+      .page-actions { width: 100%; }
+      .page-actions > * { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="casas.ao início"><span class="brand-mark"><i class="ph ph-house-line" aria-hidden="true"></i></span><span>casas.ao</span></a>
+      <div class="side-scroll">
+        <p class="side-label">O meu espaço</p>
+        <nav class="nav" aria-label="O meu espaço">
+          <a href="dashboard-anunciante-redesign.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Visão geral</a>
+          <a href="anuncios-anunciante-redesign.html"><i class="ph ph-buildings" aria-hidden="true"></i>Os meus anúncios <span class="nav-count">06</span></a>
+          <a href="contactos-anunciante-redesign.html"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Contactos <span class="nav-count">02</span></a>
+          <a class="active" href="#estatisticas" aria-current="page"><i class="ph ph-chart-bar" aria-hidden="true"></i>Estatísticas</a>
+        </nav>
+        <p class="side-label">Descobrir</p>
+        <nav class="nav" aria-label="Descobrir">
+          <a href="/imoveis"><i class="ph ph-compass" aria-hidden="true"></i>Explorar imóveis</a>
+          <a href="/planos"><i class="ph ph-briefcase" aria-hidden="true"></i>Planos e destaque</a>
+        </nav>
+        <a class="help-link" href="/planos"><i class="ph ph-sparkle" aria-hidden="true"></i><span>Saiba o que gera mais interesse<br><strong>Conhecer os seus dados</strong></span></a>
+      </div>
+      <div class="profile"><span class="avatar" aria-hidden="true">AS</span><span class="profile-name"><strong>Ana Simão</strong><span>Conta anunciante</span></span><i class="ph ph-dots-three" aria-hidden="true"></i></div>
+    </aside>
+
+    <div class="workspace" id="inicio">
+      <header class="topbar">
+        <a class="mobile-brand" href="#inicio"><span class="brand-mark"><i class="ph ph-house-line" aria-hidden="true"></i></span>casas.ao</a>
+        <span class="crumb">O meu espaço <span aria-hidden="true">/</span> Estatísticas</span>
+        <div class="top-actions">
+          <label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input aria-label="Pesquisar anúncios" placeholder="Pesquisar anúncios"></label>
+          <button class="icon-button" type="button" aria-label="Notificações" data-toast="Tem 2 contactos por responder."><i class="ph ph-bell" aria-hidden="true"></i><span class="notice-dot" aria-hidden="true"></span></button>
+          <a class="avatar top-avatar" href="/conta" aria-label="Definições da conta de Ana Simão">AS</a>
+        </div>
+      </header>
+
+      <main id="estatisticas">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">Desempenho do portfólio</p>
+            <h1>Estatísticas</h1>
+            <p>Veja como os seus anúncios estão a gerar interesse.</p>
+          </div>
+          <div class="page-actions">
+            <a class="button-secondary" href="anuncios-anunciante-redesign.html"><i class="ph ph-buildings" aria-hidden="true"></i> Os meus anúncios</a>
+          </div>
+        </section>
+
+        <section class="metrics" aria-label="Resumo de desempenho">
+          <article class="metric">
+            <span class="metric-icon" aria-hidden="true"><i class="ph ph-eye"></i></span>
+            <div class="metric-copy"><span>Visualizações</span><strong>268</strong><small>nos anúncios publicados</small></div>
+          </article>
+          <article class="metric">
+            <span class="metric-icon" aria-hidden="true"><i class="ph ph-heart"></i></span>
+            <div class="metric-copy"><span>Favoritos</span><strong>19</strong><small>em todos os seus anúncios</small></div>
+          </article>
+          <article class="metric">
+            <span class="metric-icon" aria-hidden="true"><i class="ph ph-chat-circle-text"></i></span>
+            <div class="metric-copy"><span>Contactos</span><strong>05</strong><small>pedidos recebidos</small></div>
+          </article>
+        </section>
+
+        <section aria-labelledby="performance-heading">
+          <div class="section-heading">
+            <div><h2 id="performance-heading">Desempenho por imóvel</h2><p>Compare visualizações, favoritos e contactos recebidos.</p></div>
+            <label class="sort">Ordenar por
+              <select aria-label="Ordenar imóveis" data-sort>
+                <option value="views">Visualizações</option>
+                <option value="favorites">Favoritos</option>
+                <option value="contacts">Contactos</option>
+                <option value="conversion">Conversão</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="table-panel" role="region" aria-label="Desempenho por imóvel">
+            <div class="table-head" aria-hidden="true">
+              <span>Imóvel</span><span>Visualizações</span><span>Favoritos</span><span>Contactos</span><span>Conversão</span>
+            </div>
+            <article class="stat-row" data-views="126" data-favorites="8" data-contacts="2" data-conversion="1.6">
+              <div class="property">
+                <a class="property-thumb" href="/imovel/2481" aria-label="Ver Moradia T4 com piscina"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Moradia contemporânea com jardim"></a>
+                <div class="property-copy"><a href="/imovel/2481">Moradia T4 com piscina</a><span>Kilamba, Luanda</span><span class="status published">Publicado</span></div>
+              </div>
+              <div class="value value-visual"><strong>126</strong><span>visualizações</span><div class="bar" role="img" aria-label="126 visualizações"><i style="width:100%"></i></div></div>
+              <div class="value"><strong>08</strong><span>favoritos</span></div>
+              <div class="value"><strong>02</strong><span>contactos</span></div>
+              <div class="conversion"><strong>1,6%</strong><span class="track" role="img" aria-label="Conversão de 1,6 por cento"><i style="width:32%"></i></span></div>
+            </article>
+            <article class="stat-row" data-views="94" data-favorites="6" data-contacts="1" data-conversion="1.1">
+              <div class="property">
+                <a class="property-thumb" href="/imovel/1937" aria-label="Ver Apartamento T2 mobilado"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Sala de apartamento moderno"></a>
+                <div class="property-copy"><a href="/imovel/1937">Apartamento T2 mobilado</a><span>Talatona, Luanda</span><span class="status published">Publicado</span></div>
+              </div>
+              <div class="value value-visual"><strong>94</strong><span>visualizações</span><div class="bar" role="img" aria-label="94 visualizações"><i style="width:75%"></i></div></div>
+              <div class="value"><strong>06</strong><span>favoritos</span></div>
+              <div class="value"><strong>01</strong><span>contacto</span></div>
+              <div class="conversion"><strong>1,1%</strong><span class="track" role="img" aria-label="Conversão de 1,1 por cento"><i style="width:22%"></i></span></div>
+            </article>
+            <article class="stat-row" data-views="48" data-favorites="3" data-contacts="2" data-conversion="4.2">
+              <div class="property">
+                <a class="property-thumb" href="/imovel/1732" aria-label="Ver Escritório moderno"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Escritório moderno com luz natural"></a>
+                <div class="property-copy"><a href="/imovel/1732">Escritório moderno e luminoso</a><span>Maianga, Luanda</span><span class="status published">Publicado</span></div>
+              </div>
+              <div class="value value-visual"><strong>48</strong><span>visualizações</span><div class="bar" role="img" aria-label="48 visualizações"><i style="width:38%"></i></div></div>
+              <div class="value"><strong>03</strong><span>favoritos</span></div>
+              <div class="value"><strong>02</strong><span>contactos</span></div>
+              <div class="conversion"><strong>4,2%</strong><span class="track" role="img" aria-label="Conversão de 4,2 por cento"><i style="width:84%"></i></span></div>
+            </article>
+            <article class="stat-row" data-views="0" data-favorites="0" data-contacts="0" data-conversion="0">
+              <div class="property">
+                <a class="property-thumb" href="/anuncio/1822/editar" aria-label="Editar Moradia T3 em condomínio"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Moradia contemporânea num condomínio"></a>
+                <div class="property-copy"><a href="/anuncio/1822/editar">Moradia T3 em condomínio</a><span>Benfica, Luanda</span><span class="status review">Em revisão</span></div>
+              </div>
+              <div class="value value-visual"><strong>0</strong><span>visualizações</span></div>
+              <div class="value"><strong>0</strong><span>favoritos</span></div>
+              <div class="value"><strong>0</strong><span>contactos</span></div>
+              <div class="conversion"><strong>—</strong><span class="track" role="img" aria-label="Sem dados de conversão"><i style="width:0%"></i></span></div>
+            </article>
+            <article class="stat-row" data-views="34" data-favorites="2" data-contacts="0" data-conversion="0">
+              <div class="property">
+                <a class="property-thumb" href="/anuncio/1480/editar" aria-label="Editar Apartamento T1 no centro"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Apartamento compacto com sala iluminada"></a>
+                <div class="property-copy"><a href="/anuncio/1480/editar">Apartamento T1 no centro</a><span>Ingombota, Luanda</span><span class="status inactive">Inativo</span></div>
+              </div>
+              <div class="value value-visual"><strong>34</strong><span>visualizações</span><div class="bar" role="img" aria-label="34 visualizações"><i style="width:27%"></i></div></div>
+              <div class="value"><strong>02</strong><span>favoritos</span></div>
+              <div class="value"><strong>00</strong><span>contactos</span></div>
+              <div class="conversion"><strong>0,0%</strong><span class="track" role="img" aria-label="Conversão de 0 por cento"><i style="width:0%"></i></span></div>
+            </article>
+            <div class="empty" data-empty>
+              <i class="ph ph-chart-bar" aria-hidden="true"></i>
+              <h2>Sem imóveis para mostrar</h2>
+              <p>Crie um anúncio para começar a acompanhar o seu desempenho.</p>
+              <a class="button-primary" href="/anunciar"><i class="ph ph-plus" aria-hidden="true"></i>Criar anúncio</a>
+            </div>
+          </div>
+          <p class="footer-note">A conversão representa a percentagem de visualizações que gerou contactos.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegação móvel">
+    <a href="dashboard-anunciante-redesign.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Início</a>
+    <a href="anuncios-anunciante-redesign.html"><i class="ph ph-buildings" aria-hidden="true"></i>Anúncios</a>
+    <a href="contactos-anunciante-redesign.html"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Contactos</a>
+    <a class="active" href="#estatisticas" aria-current="page"><i class="ph ph-chart-bar" aria-hidden="true"></i>Estatísticas</a>
+  </nav>
+  <script>
+    const sortControl = document.querySelector("[data-sort]");
+    const rows = [...document.querySelectorAll(".stat-row")];
+    sortControl.addEventListener("change", () => {
+      const key = `data-${sortControl.value}`;
+      const sorted = [...rows].sort((a, b) => Number(b.getAttribute(key)) - Number(a.getAttribute(key)));
+      sorted.forEach((row) => row.parentElement.insertBefore(row, document.querySelector(".empty")));
+    });
+  </script>
+</body>
+</html>

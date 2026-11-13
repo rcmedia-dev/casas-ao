@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Os meus anúncios | casas.ao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-primary: #005fb8;
+      --brand-secondary: #f57025;
+      --brand-light: #004898;
+      --brand-dark: #0795d6;
+      --ink: #172a26;
+      --muted: #78827d;
+      --line: #e6e8e1;
+      --paper: #f6f5f0;
+      --white: #fff;
+      --forest: var(--brand-light);
+      --forest-soft: #eaf3fb;
+      --orange: var(--brand-secondary);
+      --orange-soft: #fff0e8;
+      --success: #26714e;
+      --warning: #a95231;
+      --danger: #b42318;
+      --shadow: 0 4px 16px rgba(27, 47, 39, .07);
+      font-family: "Inter", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; background-color: var(--paper); background-image: repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(23, 60, 52, .025) 48px); color: var(--ink); font-size: 14px; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 2px; }
+    .shell { display: grid; min-height: 100vh; grid-template-columns: 248px minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; padding: 27px 18px 20px; overflow: hidden; background: var(--forest); color: #f7f8f3; }
+    .brand { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; padding: 0 12px; font-size: 21px; font-weight: 800; }
+    .brand-mark { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 9px 9px 9px 3px; background: var(--brand-dark); color: white; font-size: 17px; }
+    .brand-name { color: white; }
+    .side-scroll { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .side-label { margin: 36px 12px 12px; color: rgba(255,255,255,.68); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav a { display: flex; min-height: 44px; align-items: center; gap: 12px; padding: 0 12px; border-radius: 7px; color: #c1d0c8; font-weight: 600; transition: background .18s, color .18s; }
+    .nav a:hover, .nav a.active { background: var(--brand-primary); color: white; }
+    .nav a.active { box-shadow: inset 3px 0 white; }
+    .nav i { width: 19px; flex: 0 0 auto; font-size: 18px; text-align: center; }
+    .nav-count { min-width: 22px; margin-left: auto; padding: 3px 6px; border-radius: 4px; background: var(--brand-primary); color: white; font-size: 12px; text-align: center; }
+    .help-link { display: flex; align-items: center; gap: 11px; margin: 26px 2px 18px; padding: 13px 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 7px; color: #e1e9e3; font-size: 12px; line-height: 1.5; }
+    .help-link i { flex: 0 0 auto; color: white; font-size: 17px; }
+    .profile { display: flex; min-height: 52px; flex: 0 0 auto; align-items: center; gap: 10px; padding: 16px 7px 0; border-top: 1px solid rgba(255,255,255,.15); }
+    .avatar { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #f0c4a4; color: #493328; font-size: 12px; font-weight: 800; }
+    .profile-name { min-width: 0; flex: 1; }
+    .profile-name strong, .profile-name span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-name strong { font-size: 12px; }
+    .profile-name span { margin-top: 3px; color: #a9beb4; font-size: 12px; }
+    .profile > i { color: #a9beb4; }
+    .workspace { min-width: 0; padding: 0 42px 52px; }
+    .topbar { display: flex; height: 78px; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .search { display: flex; width: min(250px, 26vw); height: 38px; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.65); color: var(--muted); }
+    .search i { flex: 0 0 auto; font-size: 16px; }
+    .search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .search input::placeholder { color: #78827d; }
+    .icon-button { position: relative; display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.65); cursor: pointer; }
+    .icon-button i { font-size: 18px; }
+    .notice-dot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; background: var(--orange); }
+    .mobile-brand { display: none; }
+    main { width: 100%; max-width: 1240px; margin: 0 auto; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 34px 0 22px; animation: enter .4s both; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; color: var(--forest); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .eyebrow::before { width: 18px; height: 2px; flex: 0 0 auto; content: ""; background: var(--orange); }
+    h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.12; }
+    .page-heading p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .button-primary { display: inline-flex; min-height: 42px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 0; border-radius: 5px; background: var(--brand-primary); color: white; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .18s; }
+    .button-primary:hover { background: var(--brand-light); }
+    .button-primary i { font-size: 17px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .filters { display: flex; min-width: 0; align-items: center; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+    .filter-tab { display: inline-flex; min-height: 42px; flex: 0 0 auto; align-items: center; gap: 7px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .filter-tab:hover { color: var(--brand-light); }
+    .filter-tab.active { border-bottom-color: var(--orange); color: var(--brand-light); }
+    .filter-count { color: inherit; font-size: 12px; font-weight: 500; }
+    .toolbar-search { display: none; }
+    .results-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+    .results-line strong { color: var(--ink); font-weight: 700; }
+    .sort { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); white-space: nowrap; }
+    .sort select { min-height: 34px; padding: 0 28px 0 9px; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--ink); font-size: 12px; }
+    .list-panel { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.88); }
+    .list-head, .listing-row { display: grid; grid-template-columns: minmax(290px, 1fr) 92px 84px 86px 148px; align-items: center; gap: 12px; }
+    .list-head { min-height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .list-head > span:not(:first-child) { text-align: right; }
+    .listing-row { min-height: 94px; padding: 13px 16px; border-bottom: 1px solid #eef0ea; }
+    .listing-row:last-child { border-bottom: 0; }
+    .listing-main { display: flex; min-width: 0; align-items: center; gap: 12px; }
+    .listing-photo { position: relative; width: 82px; height: 66px; flex: 0 0 auto; overflow: hidden; border-radius: 5px; background: #eaf3fb; }
+    .listing-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .listing-photo .photo-badge { position: absolute; top: 5px; left: 5px; padding: 3px 5px; border-radius: 3px; background: white; color: var(--forest); font-size: 10px; font-weight: 700; }
+    .listing-copy { min-width: 0; }
+    .listing-title { display: block; overflow: hidden; color: var(--ink); font-size: 13px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .listing-title:hover { color: var(--brand-primary); }
+    .listing-meta { display: block; overflow: hidden; margin-top: 4px; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .status { display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .status::before { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; content: ""; background: currentColor; }
+    .status.published { color: var(--success); }
+    .status.review { color: var(--warning); }
+    .status.draft, .status.inactive { color: var(--muted); }
+    .status.rejected { color: var(--danger); }
+    .listing-value { min-width: 0; text-align: right; }
+    .listing-value strong { display: block; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .listing-value span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .listing-actions { display: flex; align-items: center; justify-content: flex-end; gap: 3px; }
+    .action { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; transition: border-color .16s, color .16s, background .16s; }
+    .action:hover { border-color: var(--line); background: white; color: var(--brand-light); }
+    .action i { font-size: 16px; }
+    .action.danger:hover { border-color: #f1c7c3; color: var(--danger); }
+    .pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .pagination-actions { display: flex; gap: 6px; }
+    .page-button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--ink); cursor: pointer; }
+    .page-button:disabled { color: #a7afaa; cursor: not-allowed; }
+    .empty { display: none; padding: 56px 20px; text-align: center; }
+    .empty i { color: var(--forest); font-size: 32px; }
+    .empty h2 { margin: 10px 0 4px; font-size: 17px; }
+    .empty p { max-width: 400px; margin: 0 auto 16px; color: var(--muted); font-size: 13px; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 5; padding: 11px 15px; border-radius: 5px; background: var(--forest); color: white; font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .mobile-nav { display: none; }
+    @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 1150px) {
+      .shell { grid-template-columns: 218px minmax(0, 1fr); }
+      .workspace { padding-right: 26px; padding-left: 26px; }
+      .list-head, .listing-row { grid-template-columns: minmax(220px, 1fr) 76px 72px 72px 140px; gap: 8px; }
+      .listing-photo { width: 70px; height: 58px; }
+    }
+    @media (max-width: 980px) {
+      .list-head { display: none; }
+      .listing-row { grid-template-columns: minmax(0, 1fr) auto; gap: 11px; }
+      .listing-main { grid-column: 1 / -1; }
+      .listing-value { display: flex; align-items: baseline; justify-content: flex-start; gap: 6px; text-align: left; }
+      .listing-value span { margin: 0; }
+      .listing-actions { justify-content: flex-end; grid-column: 2; grid-row: 2; }
+      .listing-row { padding: 13px 14px; }
+    }
+    @media (max-width: 780px) {
+      .shell { display: block; padding-bottom: 68px; }
+      .sidebar { display: none; }
+      .workspace { padding: 0 22px 36px; }
+      .topbar { height: 64px; }
+      .mobile-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; }
+      .mobile-brand .brand-mark { width: 25px; height: 25px; font-size: 14px; }
+      .crumb, .search { display: none; }
+      .top-actions { gap: 8px; }
+      .icon-button { width: 35px; height: 35px; }
+      .top-avatar { width: 32px; height: 32px; }
+      .page-heading { align-items: flex-start; flex-direction: column; gap: 14px; padding-top: 27px; }
+      .toolbar { align-items: stretch; flex-direction: column; gap: 9px; }
+      .toolbar-search { display: flex; width: 100%; }
+      .filters { width: 100%; }
+      .mobile-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 4; display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 8px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
+      .mobile-nav a { display: grid; justify-items: center; gap: 2px; padding: 4px; color: var(--muted); font-size: 11px; font-weight: 600; }
+      .mobile-nav i { font-size: 19px; }
+      .mobile-nav a.active { color: var(--forest); }
+    }
+    @media (max-width: 520px) {
+      .workspace { padding-right: 16px; padding-left: 16px; }
+      h1 { font-size: 29px; }
+      .button-primary { width: 100%; }
+      .results-line { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .listing-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .listing-photo { width: 72px; height: 60px; }
+      .listing-title { white-space: normal; }
+      .listing-meta { white-space: normal; }
+      .listing-actions { gap: 1px; }
+      .action { width: 30px; height: 32px; }
+      .pagination { align-items: flex-start; flex-direction: column; }
+      .toast { right: 14px; bottom: 78px; left: 14px; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="casas.ao início"><span class="brand-mark"><i class="ph ph-house-line" aria-hidden="true"></i></span><span class="brand-name">casas.ao</span></a>
+      <div class="side-scroll">
+        <p class="side-label">O meu espaço</p>
+        <nav class="nav" aria-label="O meu espaço">
+          <a href="dashboard-anunciante-redesign.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Visão geral</a>
+          <a class="active" href="#anuncios" aria-current="page"><i class="ph ph-buildings" aria-hidden="true"></i>Os meus anúncios <span class="nav-count">06</span></a>
+          <a href="#contactos"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Contactos <span class="nav-count">02</span></a>
+          <a href="#estatisticas"><i class="ph ph-chart-bar" aria-hidden="true"></i>Estatísticas</a>
+        </nav>
+        <p class="side-label">Descobrir</p>
+        <nav class="nav" aria-label="Descobrir">
+          <a href="/imoveis"><i class="ph ph-compass" aria-hidden="true"></i>Explorar imóveis</a>
+          <a href="/planos"><i class="ph ph-briefcase" aria-hidden="true"></i>Planos e destaque</a>
+        </nav>
+        <a class="help-link" href="/planos"><i class="ph ph-sparkle" aria-hidden="true"></i><span>Dê mais visibilidade aos seus imóveis<br><strong>Conhecer os planos</strong></span></a>
+      </div>
+      <div class="profile"><span class="avatar" aria-hidden="true">AS</span><span class="profile-name"><strong>Ana Simão</strong><span>Conta anunciante</span></span><i class="ph ph-dots-three" aria-hidden="true"></i></div>
+    </aside>
+
+    <div class="workspace" id="inicio">
+      <header class="topbar">
+        <a class="mobile-brand" href="#inicio"><span class="brand-mark"><i class="ph ph-house-line" aria-hidden="true"></i></span>casas.ao</a>
+        <span class="crumb">O meu espaço <span aria-hidden="true">/</span> Os meus anúncios</span>
+        <div class="top-actions">
+          <label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input aria-label="Pesquisar anúncios" placeholder="Pesquisar anúncios" data-search></label>
+          <button class="icon-button" type="button" aria-label="Notificações" data-toast="Tem 2 contactos por responder."><i class="ph ph-bell" aria-hidden="true"></i><span class="notice-dot" aria-hidden="true"></span></button>
+          <a class="avatar top-avatar" href="/conta" aria-label="Definições da conta de Ana Simão">AS</a>
+        </div>
+      </header>
+
+      <main id="anuncios">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">Gestão dos seus imóveis</p>
+            <h1>Os meus anúncios</h1>
+            <p>Acompanhe o estado e a atividade de cada imóvel.</p>
+          </div>
+          <a class="button-primary" href="/anunciar"><i class="ph ph-plus" aria-hidden="true"></i>Anunciar imóvel</a>
+        </section>
+
+        <section class="toolbar" aria-label="Filtros dos anúncios">
+          <div class="filters" role="tablist" aria-label="Filtrar anúncios por estado">
+            <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Todos <span class="filter-count" data-count="all">06</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="published">Publicados <span class="filter-count" data-count="published">03</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="review">Em revisão <span class="filter-count" data-count="review">01</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="draft">Rascunhos <span class="filter-count" data-count="draft">01</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="inactive">Inativos <span class="filter-count" data-count="inactive">01</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="rejected">Rejeitados <span class="filter-count" data-count="rejected">00</span></button>
+          </div>
+          <label class="search toolbar-search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input type="search" aria-label="Pesquisar por imóvel ou localização" placeholder="Pesquisar por imóvel ou localização" data-search></label>
+        </section>
+
+        <div class="results-line">
+          <span><strong data-visible-count>6 anúncios</strong> na sua conta</span>
+          <label class="sort">Ordenar por
+            <select aria-label="Ordenar anúncios" data-sort>
+              <option value="recent">Mais recentes</option>
+              <option value="views">Mais visualizados</option>
+              <option value="price">Preço mais alto</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="list-panel" aria-label="Lista de anúncios">
+          <div class="list-head" aria-hidden="true"><span>Imóvel</span><span>Visualizações</span><span>Favoritos</span><span>Contactos</span><span>Ações</span></div>
+          <article class="listing-row" data-status="published" data-title="Moradia T4 com piscina Kilamba Luanda" data-views="126" data-price="85000000">
+            <div class="listing-main">
+              <a class="listing-photo" href="/imovel/2481" aria-label="Ver Moradia T4 com piscina">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Moradia contemporânea com jardim">
+                <span class="photo-badge">T4</span>
+              </a>
+              <div class="listing-copy">
+                <a class="listing-title" href="/imovel/2481">Moradia T4 com piscina</a>
+                <span class="listing-meta">Kilamba, Luanda · Venda · Kz 85.000.000</span>
+                <span class="status published" data-status-label>Publicado</span>
+              </div>
+            </div>
+            <div class="listing-value"><strong data-value-views>126</strong><span>visualizações</span></div>
+            <div class="listing-value"><strong>08</strong><span>favoritos</span></div>
+            <div class="listing-value"><strong>02</strong><span>contactos</span></div>
+            <div class="listing-actions">
+              <a class="action" href="/imovel/2481" aria-label="Ver anúncio Moradia T4 com piscina" title="Ver anúncio"><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              <a class="action" href="/anuncio/2481/editar" aria-label="Editar Moradia T4 com piscina" title="Editar"><i class="ph ph-pencil-simple" aria-hidden="true"></i></a>
+              <button class="action" type="button" data-action="pause" aria-label="Inativar Moradia T4 com piscina" title="Inativar"><i class="ph ph-pause" aria-hidden="true"></i></button>
+              <button class="action" type="button" data-action="duplicate" aria-label="Duplicar Moradia T4 com piscina" title="Duplicar"><i class="ph ph-copy" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <article class="listing-row" data-status="published" data-title="Apartamento T2 mobilado Talatona Luanda" data-views="94" data-price="950000">
+            <div class="listing-main">
+              <a class="listing-photo" href="/imovel/1937" aria-label="Ver Apartamento T2 mobilado">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Sala ampla de apartamento moderno">
+                <span class="photo-badge">T2</span>
+              </a>
+              <div class="listing-copy">
+                <a class="listing-title" href="/imovel/1937">Apartamento T2 mobilado</a>
+                <span class="listing-meta">Talatona, Luanda · Arrendamento · Kz 950.000 / mês</span>
+                <span class="status published" data-status-label>Publicado</span>
+              </div>
+            </div>
+            <div class="listing-value"><strong data-value-views>94</strong><span>visualizações</span></div>
+            <div class="listing-value"><strong>06</strong><span>favoritos</span></div>
+            <div class="listing-value"><strong>01</strong><span>contacto</span></div>
+            <div class="listing-actions">
+              <a class="action" href="/imovel/1937" aria-label="Ver anúncio Apartamento T2 mobilado" title="Ver anúncio"><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              <a class="action" href="/anuncio/1937/editar" aria-label="Editar Apartamento T2 mobilado" title="Editar"><i class="ph ph-pencil-simple" aria-hidden="true"></i></a>
+              <button class="action" type="button" data-action="pause" aria-label="Inativar Apartamento T2 mobilado" title="Inativar"><i class="ph ph-pause" aria-hidden="true"></i></button>
+              <button class="action" type="button" data-action="duplicate" aria-label="Duplicar Apartamento T2 mobilado" title="Duplicar"><i class="ph ph-copy" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <article class="listing-row" data-status="published" data-title="Escritório moderno Maianga Luanda" data-views="48" data-price="1200000">
+            <div class="listing-main">
+              <a class="listing-photo" href="/imovel/1732" aria-label="Ver Escritório moderno">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Escritório moderno com luz natural">
+                <span class="photo-badge">Comercial</span>
+              </a>
+              <div class="listing-copy">
+                <a class="listing-title" href="/imovel/1732">Escritório moderno e luminoso</a>
+                <span class="listing-meta">Maianga, Luanda · Arrendamento · Kz 1.200.000 / mês</span>
+                <span class="status published" data-status-label>Publicado</span>
+              </div>
+            </div>
+            <div class="listing-value"><strong data-value-views>48</strong><span>visualizações</span></div>
+            <div class="listing-value"><strong>03</strong><span>favoritos</span></div>
+            <div class="listing-value"><strong>00</strong><span>contactos</span></div>
+            <div class="listing-actions">
+              <a class="action" href="/imovel/1732" aria-label="Ver anúncio Escritório moderno" title="Ver anúncio"><i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+              <a class="action" href="/anuncio/1732/editar" aria-label="Editar Escritório moderno" title="Editar"><i class="ph ph-pencil-simple" aria-hidden="true"></i></a>
+              <button class="action" type="button" data-action="pause" aria-label="Inativar Escritório moderno" title="Inativar"><i class="ph ph-pause" aria-hidden="true"></i></button>
+              <button class="action" type="button" data-action="duplicate" aria-label="Duplicar Escritório moderno" title="Duplicar"><i class="ph ph-copy" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <article class="listing-row" data-status="review" data-title="Moradia T3 em condomínio Benfica Luanda" data-views="0" data-price="62000000">
+            <div class="listing-main">
+              <a class="listing-photo" href="/anuncio/1822/editar" aria-label="Editar Moradia T3 em condomínio">
+                <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Moradia contemporânea num condomínio">
+                <span class="photo-badge">T3</span>
+              </a>
+              <div class="listing-copy">
+                <a class="listing-title" href="/anuncio/1822/editar">Moradia T3 em condomínio</a>
+                <span class="listing-meta">Benfica, Luanda · Venda · Kz 62.000.000</span>
+                <span class="status review" data-status-label>Em revisão</span>
+              </div>
+            </div>
+            <div class="listing-value"><strong>—</strong><span>visualizações</span></div>
+            <div class="listing-value"><strong>—</strong><span>favoritos</span></div>
+            <div class="listing-value"><strong>—</strong><span>contactos</span></div>
+            <div class="listing-actions">
+              <a class="action" href="/anuncio/1822/editar" aria-label="Editar Moradia T3 em condomínio" title="Editar"><i class="ph ph-pencil-simple" aria-hidden="true"></i></a>
+              <button class="action" type="button" data-action="duplicate" aria-label="Duplicar Moradia T3 em condomínio" title="Duplicar"><i class="ph ph-copy" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <article class="listing-row" data-status="draft" data-title="Terreno para construção Viana Luanda" data-views="0" data-price="18000000">
+            <div class="listing-main">
+              <a class="listing-photo" href="/anuncio/1601/editar" aria-label="Editar Terreno para construção">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Terreno amplo para construção">
+                <span class="photo-badge">Terreno</span>
+              </a>
+              <div class="listing-copy">
+                <a class="listing-title" href="/anuncio/1601/editar">Terreno para construção</a>
+                <span class="listing-meta">Viana, Luanda · Venda · Kz 18.000.000</span>
+                <span class="status draft" data-status-label>Rascunho</span>
+              </div>
+            </div>
+            <div class="listing-value"><strong>—</strong><span>visualizações</span></div>
+            <div class="listing-value"><strong>—</strong><span>favoritos</span></div>
+            <div class="listing-value"><strong>—</strong><span>contactos</span></div>
+            <div class="listing-actions">
+              <a class="action" href="/anuncio/1601/editar" aria-label="Editar Terreno para construção" title="Editar"><i class="ph ph-pencil-simple" aria-hidden="true"></i></a>
+              <button class="action" type="button" data-action="publish" aria-label="Enviar Terreno para construção para revisão" title="Enviar para revisão"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i></button>
+              <button class="action" type="button" data-action="duplicate" aria-label="Duplicar Terreno para construção" title="Duplicar"><i class="ph ph-copy" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <article class="listing-row" data-status="inactive" data-title="Apartamento T1 no centro Ingombota Luanda" data-views="34" data-price="680000">
+            <div class="listing-main">
+              <a class="listing-photo" href="/anuncio/1480/editar" aria-label="Editar Apartamento T1 no centro">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=240&amp;q=80" alt="Apartamento compacto com sala iluminada">
+                <span class="photo-badge">T1</span>
+              </a>
+              <div class="listing-copy">
+                <a class="listing-title" href="/anuncio/1480/editar">Apartamento T1 no centro</a>
+                <span class="listing-meta">Ingombota, Luanda · Arrendamento · Kz 680.000 / mês</span>
+                <span class="status inactive" data-status-label>Inativo</span>
+              </div>
+            </div>
+            <div class="listing-value"><strong>34</strong><span>visualizações</span></div>
+            <div class="listing-value"><strong>02</strong><span>favoritos</span></div>
+            <div class="listing-value"><strong>00</strong><span>contactos</span></div>
+            <div class="listing-actions">
+              <a class="action" href="/anuncio/1480/editar" aria-label="Editar Apartamento T1 no centro" title="Editar"><i class="ph ph-pencil-simple" aria-hidden="true"></i></a>
+              <button class="action" type="button" data-action="publish" aria-label="Enviar Apartamento T1 no centro para revisão" title="Enviar para revisão"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i></button>
+              <button class="action" type="button" data-action="duplicate" aria-label="Duplicar Apartamento T1 no centro" title="Duplicar"><i class="ph ph-copy" aria-hidden="true"></i></button>
+            </div>
+          </article>
+          <div class="empty" data-empty>
+            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+            <h2>Nenhum anúncio encontrado</h2>
+            <p>Experimente outro filtro ou pesquise por um termo diferente.</p>
+            <button class="button-primary" type="button" data-reset>Limpar filtros</button>
+          </div>
+          <footer class="pagination">
+            <span data-pagination-label>A mostrar 1–6 de 6 anúncios</span>
+            <div class="pagination-actions">
+              <button class="page-button" type="button" disabled aria-label="Página anterior"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+              <button class="page-button" type="button" aria-label="Página seguinte" data-toast="Todos os anúncios estão nesta página."><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+            </div>
+          </footer>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navegação móvel">
+    <a href="dashboard-anunciante-redesign.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Início</a>
+    <a class="active" href="#anuncios" aria-current="page"><i class="ph ph-buildings" aria-hidden="true"></i>Anúncios</a>
+    <a href="#contactos"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Contactos</a>
+    <a href="#estatisticas"><i class="ph ph-chart-bar" aria-hidden="true"></i>Estatísticas</a>
+  </nav>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const rows = [...document.querySelectorAll(".listing-row")];
+    const tabs = [...document.querySelectorAll("[data-filter]")];
+    const searchInputs = [...document.querySelectorAll("[data-search]")];
+    const sortSelect = document.querySelector("[data-sort]");
+    const visibleCount = document.querySelector("[data-visible-count]");
+    const emptyState = document.querySelector("[data-empty]");
+    const paginationLabel = document.querySelector("[data-pagination-label]");
+    const toast = document.querySelector(".toast");
+    let activeFilter = "all";
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function updateCounts() {
+      const counts = { all: rows.length, published: 0, review: 0, draft: 0, inactive: 0, rejected: 0 };
+      rows.forEach((row) => { counts[row.dataset.status] = (counts[row.dataset.status] || 0) + 1; });
+      Object.entries(counts).forEach(([status, count]) => {
+        const node = document.querySelector(`[data-count="${status}"]`);
+        if (node) node.textContent = String(count).padStart(2, "0");
+      });
+    }
+
+    function applyFilters() {
+      const activeSearch = searchInputs.find((input) => input.getClientRects().length) || searchInputs[0];
+      const query = activeSearch.value.trim().toLocaleLowerCase("pt-AO");
+      let visible = rows.filter((row) => {
+        const matchesStatus = activeFilter === "all" || row.dataset.status === activeFilter;
+        const matchesSearch = row.dataset.title.toLocaleLowerCase("pt-AO").includes(query);
+        return matchesStatus && matchesSearch;
+      });
+      if (sortSelect.value === "views") visible.sort((a, b) => Number(b.dataset.views) - Number(a.dataset.views));
+      if (sortSelect.value === "price") visible.sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
+      rows.forEach((row) => { row.hidden = !visible.includes(row); });
+      emptyState.style.display = visible.length ? "none" : "block";
+      visibleCount.textContent = `${visible.length} anúncio${visible.length === 1 ? "" : "s"}`;
+      paginationLabel.textContent = visible.length ? `A mostrar 1–${visible.length} de ${visible.length} anúncio${visible.length === 1 ? "" : "s"}` : "Sem anúncios para mostrar";
+    }
+
+    tabs.forEach((tab) => tab.addEventListener("click", () => {
+      activeFilter = tab.dataset.filter;
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      applyFilters();
+    }));
+    searchInputs.forEach((input) => input.addEventListener("input", () => {
+      searchInputs.forEach((otherInput) => { if (otherInput !== input) otherInput.value = input.value; });
+      applyFilters();
+    }));
+    sortSelect.addEventListener("change", applyFilters);
+    document.querySelectorAll("[data-reset]").forEach((button) => button.addEventListener("click", () => {
+      activeFilter = "all";
+      searchInputs.forEach((input) => { input.value = ""; });
+      tabs.forEach((tab) => {
+        const active = tab.dataset.filter === "all";
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      applyFilters();
+    }));
+    document.querySelectorAll("[data-toast]").forEach((button) => button.addEventListener("click", () => showToast(button.dataset.toast)));
+    document.querySelectorAll("[data-action]").forEach((button) => button.addEventListener("click", () => {
+      const row = button.closest(".listing-row");
+      const action = button.dataset.action;
+      const title = row.dataset.title;
+      if (action === "duplicate") {
+        showToast(`Protótipo: duplicação de “${title}”.`);
+        return;
+      }
+      if (action === "pause" || action === "publish") {
+        const nextStatus = action === "pause" ? "inactive" : "review";
+        row.dataset.status = nextStatus;
+        const status = row.querySelector("[data-status-label]");
+        status.className = `status ${nextStatus}`;
+        status.textContent = nextStatus === "inactive" ? "Inativo" : "Em revisão";
+        button.dataset.action = nextStatus === "inactive" ? "publish" : "pause";
+        button.title = nextStatus === "inactive" ? "Enviar para revisão" : "Inativar";
+        button.setAttribute("aria-label", `${button.title} ${title}`);
+        button.innerHTML = `<i class="ph ${nextStatus === "inactive" ? "ph-arrow-counter-clockwise" : "ph-pause"}" aria-hidden="true"></i>`;
+        updateCounts();
+        applyFilters();
+        showToast(nextStatus === "inactive" ? "Anúncio inativado no protótipo." : "Anúncio enviado para revisão no protótipo.");
+      }
+    }));
+    updateCounts();
+    applyFilters();
+  </script>
+</body>
+</html>

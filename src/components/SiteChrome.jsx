@@ -6,7 +6,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import CookieConsent from "./CookieConsent";
 
-const SEM_CHROME = ["/entrar", "/criar-conta", "/dashboard", "/app", "/blog"];
+const SEM_CHROME = ["/", "/entrar", "/criar-conta", "/dashboard", "/app", "/blog", "/imoveis", "/imovel", "/agencias", "/sobre"];
 
 function AnnounceBar() {
   const [closed, setClosed] = useState(true);

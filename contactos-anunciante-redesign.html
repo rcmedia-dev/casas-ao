@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Contactos recebidos | casas.ao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-primary: #005fb8;
+      --brand-secondary: #f57025;
+      --brand-light: #004898;
+      --brand-dark: #0795d6;
+      --ink: #172a26;
+      --muted: #78827d;
+      --line: #e6e8e1;
+      --paper: #f6f5f0;
+      --white: #fff;
+      --forest: var(--brand-light);
+      --forest-soft: #eaf3fb;
+      --orange: var(--brand-secondary);
+      --orange-soft: #fff0e8;
+      --success: #26714e;
+      --warning: #a95231;
+      --shadow: 0 4px 16px rgba(27, 47, 39, .07);
+      font-family: "Inter", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; background-color: var(--paper); background-image: repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(23, 60, 52, .025) 48px); color: var(--ink); font-size: 14px; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 2px; }
+    .shell { display: grid; min-height: 100vh; grid-template-columns: 248px minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; padding: 27px 18px 20px; overflow: hidden; background: var(--forest); color: #f7f8f3; }
+    .brand { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; padding: 0 12px; color: white; font-size: 21px; font-weight: 800; }
+    .brand-mark { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 9px 9px 9px 3px; background: var(--brand-dark); color: white; font-size: 17px; }
+    .side-scroll { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .side-label { margin: 36px 12px 12px; color: rgba(255,255,255,.68); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav a { display: flex; min-height: 44px; align-items: center; gap: 12px; padding: 0 12px; border-radius: 7px; color: #c1d0c8; font-weight: 600; transition: background .18s, color .18s; }
+    .nav a:hover, .nav a.active { background: var(--brand-primary); color: white; }
+    .nav a.active { box-shadow: inset 3px 0 white; }
+    .nav i { width: 19px; flex: 0 0 auto; font-size: 18px; text-align: center; }
+    .nav-count { min-width: 22px; margin-left: auto; padding: 3px 6px; border-radius: 4px; background: var(--brand-primary); color: white; font-size: 12px; text-align: center; }
+    .help-link { display: flex; align-items: center; gap: 11px; margin: 26px 2px 18px; padding: 13px 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 7px; color: #e1e9e3; font-size: 12px; line-height: 1.5; }
+    .help-link i { flex: 0 0 auto; color: white; font-size: 17px; }
+    .profile { display: flex; min-height: 52px; flex: 0 0 auto; align-items: center; gap: 10px; padding: 16px 7px 0; border-top: 1px solid rgba(255,255,255,.15); }
+    .avatar { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #f0c4a4; color: #493328; font-size: 12px; font-weight: 800; }
+    .profile-name { min-width: 0; flex: 1; }
+    .profile-name strong, .profile-name span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-name strong { font-size: 12px; }
+    .profile-name span { margin-top: 3px; color: #a9beb4; font-size: 12px; }
+    .profile > i { color: #a9beb4; }
+    .workspace { min-width: 0; padding: 0 42px 52px; }
+    .topbar { display: flex; height: 78px; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .search { display: flex; width: min(250px, 26vw); height: 38px; align-items: center; gap: 8px; padding: 0 11px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.65); color: var(--muted); }
+    .search i { flex: 0 0 auto; font-size: 16px; }
+    .search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+    .search input::placeholder { color: #78827d; }
+    .icon-button { position: relative; display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.65); cursor: pointer; }
+    .icon-button i { font-size: 18px; }
+    .notice-dot { position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; background: var(--orange); }
+    .mobile-brand { display: none; }
+    main { width: 100%; max-width: 1240px; margin: 0 auto; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 34px 0 22px; animation: enter .4s both; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; color: var(--forest); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .eyebrow::before { width: 18px; height: 2px; flex: 0 0 auto; content: ""; background: var(--orange); }
+    h1 { margin: 0; font-size: 32px; font-weight: 700; line-height: 1.12; }
+    .page-heading p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .page-total { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; color: var(--muted); font-size: 16px; font-weight: 600; }
+    .page-total strong { color: var(--forest); }
+    .toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .filters { display: flex; min-width: 0; align-items: center; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+    .filter-tab { display: inline-flex; min-height: 42px; flex: 0 0 auto; align-items: center; gap: 7px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .filter-tab:hover { color: var(--brand-light); }
+    .filter-tab.active { border-bottom-color: var(--orange); color: var(--brand-light); }
+    .filter-count { color: inherit; font-size: 12px; font-weight: 500; }
+    .toolbar-search { display: none; }
+    .results-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+    .results-line strong { color: var(--ink); font-weight: 700; }
+    .results-line .hint { color: var(--muted); }
+    .contact-list { display: grid; gap: 10px; }
+    .contact-card { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.9); transition: border-color .16s, box-shadow .16s; }
+    .contact-card:hover { border-color: #d3ddd7; box-shadow: var(--shadow); }
+    .contact-main { display: grid; grid-template-columns: 44px minmax(210px, 1fr) minmax(210px, .9fr) 100px 206px; align-items: center; gap: 14px; padding: 15px 16px; }
+    .contact-avatar { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: var(--forest-soft); color: var(--forest); font-size: 12px; font-weight: 800; }
+    .contact-card.is-new .contact-avatar { background: var(--orange-soft); color: var(--warning); }
+    .identity { min-width: 0; }
+    .identity h2 { display: flex; align-items: center; gap: 8px; margin: 0; overflow: hidden; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .contact-name-button { overflow: hidden; padding: 0; border: 0; background: transparent; color: var(--ink); font-size: inherit; font-weight: 700; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+    .contact-name-button:hover { color: var(--brand-primary); }
+    .identity p { overflow: hidden; margin: 4px 0 0; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .status { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; padding: 4px 7px; border-radius: 4px; background: var(--forest-soft); color: var(--success); font-size: 11px; font-weight: 700; }
+    .status::before { width: 6px; height: 6px; border-radius: 50%; content: ""; background: currentColor; }
+    .status.new { background: var(--orange-soft); color: var(--warning); }
+    .property { min-width: 0; }
+    .property-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+    .property a { display: block; overflow: hidden; color: var(--ink); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+    .property a:hover { color: var(--brand-primary); }
+    .contact-date { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .contact-controls { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+    .chat-launch { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid transparent; border-radius: 5px; background: var(--brand-primary); color: white; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .chat-launch:hover { background: var(--brand-light); }
+    .chat-launch i { font-size: 15px; }
+    .details-toggle { display: inline-flex; min-height: 36px; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--forest); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .details-toggle:hover { border-color: var(--forest); }
+    .details-toggle i { font-size: 14px; transition: transform .18s; }
+    .details-toggle[aria-expanded="true"] i { transform: rotate(180deg); }
+    .contact-details { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px; padding: 15px 16px 16px 74px; border-top: 1px solid var(--line); }
+    .message-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .message { max-width: 760px; margin: 0; color: var(--ink); font-size: 13px; line-height: 1.55; }
+    .message.empty-message { color: var(--muted); font-style: italic; }
+    .detail-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+    .button-primary, .button-secondary { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid transparent; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .button-primary { background: var(--brand-primary); color: white; }
+    .button-primary:hover { background: var(--brand-light); }
+    .button-secondary { border-color: var(--line); background: white; color: var(--forest); }
+    .button-secondary:hover { border-color: var(--forest); }
+    .treated-label { display: inline-flex; min-height: 36px; align-items: center; gap: 6px; color: var(--success); font-size: 12px; font-weight: 700; }
+    .treated-label i { font-size: 16px; }
+    .chat-dialog { width: min(620px, calc(100vw - 32px)); max-width: none; max-height: min(760px, calc(100vh - 40px)); padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 18px 56px rgba(15, 23, 42, .2); }
+    .chat-dialog::backdrop { background: rgba(15, 23, 42, .42); }
+    .chat-window { display: grid; min-height: 460px; max-height: min(760px, calc(100vh - 40px)); grid-template-rows: auto auto minmax(180px, 1fr) auto; }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); background: white; }
+    .chat-contact { display: flex; min-width: 0; align-items: center; gap: 10px; }
+    .chat-contact-copy { min-width: 0; }
+    .chat-contact-copy strong { display: block; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-contact-copy span { display: block; overflow: hidden; margin-top: 3px; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-close { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--muted); cursor: pointer; }
+    .chat-close:hover { color: var(--ink); border-color: var(--muted); }
+    .chat-property { display: flex; align-items: center; gap: 7px; padding: 11px 18px; border-bottom: 1px solid var(--line); background: var(--forest-soft); color: var(--forest); font-size: 12px; }
+    .chat-property span { color: var(--muted); }
+    .chat-property a { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-thread { display: flex; flex-direction: column; gap: 12px; padding: 18px; overflow-y: auto; }
+    .chat-day { align-self: center; color: var(--muted); font-size: 12px; }
+    .chat-message { max-width: 82%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 5px 12px 12px; background: white; }
+    .chat-message.outgoing { align-self: flex-end; border-color: var(--brand-primary); border-radius: 12px 5px 12px 12px; background: var(--brand-primary); color: white; }
+    .chat-message p { margin: 0; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .chat-message time { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .chat-message.outgoing time { color: rgba(255,255,255,.82); text-align: right; }
+    .chat-compose { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 9px; padding: 13px 16px; border-top: 1px solid var(--line); background: white; }
+    .chat-compose textarea { width: 100%; min-height: 42px; max-height: 120px; resize: vertical; padding: 10px 11px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; line-height: 1.4; }
+    .chat-compose textarea::placeholder { color: var(--muted); }
+    .chat-send { display: grid; width: 42px; height: 42px; place-items: center; border: 0; border-radius: 5px; background: var(--brand-primary); color: white; cursor: pointer; }
+    .chat-send:hover { background: var(--brand-light); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+    .empty { display: none; padding: 56px 20px; border: 1px dashed var(--line); border-radius: 7px; background: rgba(255,255,255,.72); text-align: center; }
+    .empty > i { color: var(--forest); font-size: 32px; }
+    .empty h2 { margin: 10px 0 4px; font-size: 17px; }
+    .empty p { max-width: 400px; margin: 0 auto 16px; color: var(--muted); font-size: 13px; }
+    .pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .pagination-actions { display: flex; gap: 6px; }
+    .page-button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--line); border-radius: 5px; background: white; color: var(--ink); cursor: pointer; }
+    .page-button:disabled { color: #a7afaa; cursor: not-allowed; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 5; padding: 11px 15px; border-radius: 5px; background: var(--forest); color: white; font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .mobile-nav { display: none; }
+    @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 1150px) {
+      .shell { grid-template-columns: 218px minmax(0, 1fr); }
+      .workspace { padding-right: 26px; padding-left: 26px; }
+      .contact-main { grid-template-columns: 40px minmax(0, 1fr) minmax(190px, .85fr) 96px 206px; gap: 10px; padding-right: 13px; padding-left: 13px; }
+    }
+    @media (max-width: 980px) {
+      .contact-main { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px 12px; }
+      .property { grid-column: 2 / -1; grid-row: 2; }
+      .contact-date { grid-column: 2; grid-row: 3; }
+      .contact-controls { grid-column: 3; grid-row: 3; }
+      .contact-details { grid-template-columns: 1fr; gap: 13px; padding-left: 68px; }
+      .detail-actions { justify-content: flex-start; }
+    }
+    @media (max-width: 780px) {
+      .shell { display: block; padding-bottom: 68px; }
+      .sidebar { display: none; }
+      .workspace { padding: 0 22px 36px; }
+      .topbar { height: 64px; }
+      .mobile-brand { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; }
+      .mobile-brand .brand-mark { width: 25px; height: 25px; font-size: 14px; }
+      .crumb, .search { display: none; }
+      .top-actions { gap: 8px; }
+      .icon-button { width: 35px; height: 35px; }
+      .top-avatar { width: 32px; height: 32px; }
+      .page-heading { align-items: flex-start; flex-direction: column; gap: 10px; padding-top: 27px; }
+      .toolbar { align-items: stretch; flex-direction: column; gap: 9px; }
+      .toolbar-search { display: flex; width: 100%; }
+      .filters { width: 100%; }
+      .mobile-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 4; display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 8px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255,255,255,.97); }
+      .mobile-nav a { display: grid; justify-items: center; gap: 2px; padding: 4px; color: var(--muted); font-size: 11px; font-weight: 600; }
+      .mobile-nav i { font-size: 19px; }
+      .mobile-nav a.active { color: var(--forest); }
+    }
+    @media (max-width: 520px) {
+      .workspace { padding-right: 16px; padding-left: 16px; }
+      h1 { font-size: 29px; }
+      .page-heading { padding-bottom: 18px; }
+      .page-total { margin-left: 4px; font-size: 14px; }
+      .results-line { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .contact-main { grid-template-columns: 36px minmax(0, 1fr); gap: 9px 10px; padding: 13px 12px; }
+      .contact-avatar { width: 36px; height: 36px; }
+      .identity h2 { flex-wrap: wrap; white-space: normal; }
+      .identity p { white-space: normal; overflow-wrap: anywhere; }
+      .property { grid-column: 2; grid-row: 2; }
+      .contact-date { grid-column: 2; grid-row: 3; }
+      .contact-controls { grid-column: 2; grid-row: 4; justify-content: flex-start; }
+      .contact-details { padding: 13px 12px; }
+      .chat-dialog { width: 100%; max-height: 100vh; height: 100vh; border: 0; border-radius: 0; }
+      .chat-window { min-height: 100vh; max-height: 100vh; }
+      .chat-header { padding: 13px 14px; }
+      .chat-thread { padding: 14px; }
+      .chat-message { max-width: 92%; }
+      .chat-compose { padding: 11px 12px max(11px, env(safe-area-inset-bottom)); }
+      .pagination { align-items: flex-start; flex-direction: column; }
+      .toast { right: 14px; bottom: 78px; left: 14px; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="casas.ao início"><span class="brand-mark"><i class="ph ph-house-line" aria-hidden="true"></i></span><span>casas.ao</span></a>
+      <div class="side-scroll">
+        <p class="side-label">O meu espaço</p>
+        <nav class="nav" aria-label="O meu espaço">
+          <a href="dashboard-anunciante-redesign.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Visão geral</a>
+          <a href="anuncios-anunciante-redesign.html"><i class="ph ph-buildings" aria-hidden="true"></i>Os meus anúncios <span class="nav-count">06</span></a>
+          <a class="active" href="#contactos" aria-current="page"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Contactos <span class="nav-count" data-open-count>02</span></a>
+          <a href="/anuncios/estatisticas"><i class="ph ph-chart-bar" aria-hidden="true"></i>Estatísticas</a>
+        </nav>
+        <p class="side-label">Descobrir</p>
+        <nav class="nav" aria-label="Descobrir">
+          <a href="/imoveis"><i class="ph ph-compass" aria-hidden="true"></i>Explorar imóveis</a>
+          <a href="/planos"><i class="ph ph-briefcase" aria-hidden="true"></i>Planos e destaque</a>
+        </nav>
+        <a class="help-link" href="/planos"><i class="ph ph-sparkle" aria-hidden="true"></i><span>Dê mais visibilidade aos seus imóveis<br><strong>Conhecer os planos</strong></span></a>
+      </div>
+      <div class="profile"><span class="avatar" aria-hidden="true">AS</span><span class="profile-name"><strong>Ana Simão</strong><span>Conta anunciante</span></span><i class="ph ph-dots-three" aria-hidden="true"></i></div>
+    </aside>
+
+    <div class="workspace" id="inicio">
+      <header class="topbar">
+        <a class="mobile-brand" href="#inicio"><span class="brand-mark"><i class="ph ph-house-line" aria-hidden="true"></i></span>casas.ao</a>
+        <span class="crumb">O meu espaço <span aria-hidden="true">/</span> Contactos recebidos</span>
+        <div class="top-actions">
+          <label class="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input aria-label="Pesquisar contactos" placeholder="Pesquisar contactos" data-search></label>
+          <button class="icon-button" type="button" aria-label="Notificações" data-toast="Tem 2 contactos novos."><i class="ph ph-bell" aria-hidden="true"></i><span class="notice-dot" aria-hidden="true"></span></button>
+          <a class="avatar top-avatar" href="/conta" aria-label="Definições da conta de Ana Simão">AS</a>
+        </div>
+      </header>
+
+      <main id="contactos">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">Acompanhe os interessados</p>
+            <h1>Contactos recebidos <span class="page-total">(<strong data-total>4</strong>)</span></h1>
+            <p>Responda aos pedidos e acompanhe cada conversa sobre os seus imóveis.</p>
+          </div>
+          <a class="button-secondary" href="anuncios-anunciante-redesign.html"><i class="ph ph-buildings" aria-hidden="true"></i> Ver anúncios</a>
+        </section>
+
+        <section class="toolbar" aria-label="Filtrar contactos">
+          <div class="filters" role="tablist" aria-label="Filtrar contactos por estado">
+            <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-filter="all">Todos <span class="filter-count" data-count="all">04</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="new">Novos <span class="filter-count" data-count="new">02</span></button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="treated">Tratados <span class="filter-count" data-count="treated">02</span></button>
+          </div>
+          <label class="search toolbar-search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><input type="search" aria-label="Pesquisar por nome, email ou imóvel" placeholder="Pesquisar por nome, email ou imóvel" data-search></label>
+        </section>
+
+        <div class="results-line">
+          <span><strong data-visible-count>4 contactos</strong><span class="hint"> · Os mais recentes aparecem primeiro</span></span>
+          <span>Novos por responder: <strong data-open-count>02</strong></span>
+        </div>
+
+        <section class="contact-list" aria-label="Lista de contactos recebidos">
+          <article class="contact-card is-new" data-status="new" data-contact-name="João Manuel" data-email="joao.manuel@email.ao" data-phone="+244 923 456 789" data-search="joão manuel joao.manuel@email.ao moradia t4 com piscina kilamba">
+            <div class="contact-main">
+              <span class="contact-avatar" aria-hidden="true">JM</span>
+              <div class="identity">
+                <h2><button class="contact-name-button" type="button" data-chat-open>João Manuel</button><span class="status new" data-status-label>Novo</span></h2>
+                <p>joao.manuel@email.ao · +244 923 456 789</p>
+              </div>
+              <div class="property"><span class="property-label">Imóvel de interesse</span><a href="/imovel/2481">Moradia T4 com piscina</a></div>
+              <time class="contact-date" datetime="2026-11-13T09:42">Hoje, 09:42</time>
+              <div class="contact-controls">
+                <button class="chat-launch" type="button" data-chat-open aria-label="Responder a João Manuel"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><span>Responder</span></button>
+                <button class="details-toggle" type="button" aria-expanded="false" aria-controls="lead-joao"><span>Detalhes</span><i class="ph ph-caret-down" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="contact-details" id="lead-joao" hidden>
+              <div><span class="message-label">Mensagem</span><p class="message">Bom dia, gostaria de saber se a moradia ainda está disponível e se é possível agendar uma visita este fim de semana.</p></div>
+              <div class="detail-actions">
+                <button class="button-primary" type="button" data-chat-open aria-label="Responder a João Manuel"><i class="ph ph-chat-circle-text" aria-hidden="true"></i> Abrir conversa</button>
+                <a class="button-secondary" href="tel:+244923456789"><i class="ph ph-phone" aria-hidden="true"></i> Ligar</a>
+                <button class="button-secondary" type="button" data-treated>Marcar tratado</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="contact-card is-new" data-status="new" data-contact-name="Carla Domingos" data-email="carla.domingos@email.ao" data-phone="+244 934 567 890" data-search="carla domingos carla.domingos@email.ao apartamento t2 mobilado talatona">
+            <div class="contact-main">
+              <span class="contact-avatar" aria-hidden="true">CD</span>
+              <div class="identity">
+                <h2><button class="contact-name-button" type="button" data-chat-open>Carla Domingos</button><span class="status new" data-status-label>Novo</span></h2>
+                <p>carla.domingos@email.ao · +244 934 567 890</p>
+              </div>
+              <div class="property"><span class="property-label">Imóvel de interesse</span><a href="/imovel/1937">Apartamento T2 mobilado</a></div>
+              <time class="contact-date" datetime="2026-11-12T16:18">Ontem, 16:18</time>
+              <div class="contact-controls">
+                <button class="chat-launch" type="button" data-chat-open aria-label="Responder a Carla Domingos"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><span>Responder</span></button>
+                <button class="details-toggle" type="button" aria-expanded="false" aria-controls="lead-carla"><span>Detalhes</span><i class="ph ph-caret-down" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="contact-details" id="lead-carla" hidden>
+              <div><span class="message-label">Mensagem</span><p class="message">Tenho interesse no apartamento. Pode confirmar se o valor inclui condomínio e quais são as condições do arrendamento?</p></div>
+              <div class="detail-actions">
+                <button class="button-primary" type="button" data-chat-open aria-label="Responder a Carla Domingos"><i class="ph ph-chat-circle-text" aria-hidden="true"></i> Abrir conversa</button>
+                <a class="button-secondary" href="tel:+244934567890"><i class="ph ph-phone" aria-hidden="true"></i> Ligar</a>
+                <button class="button-secondary" type="button" data-treated>Marcar tratado</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="contact-card is-treated" data-status="treated" data-contact-name="Mateus Santos" data-email="mateus.santos@email.ao" data-phone="+244 945 678 901" data-search="mateus santos mateus.santos@email.ao escritorio moderno maianga">
+            <div class="contact-main">
+              <span class="contact-avatar" aria-hidden="true">MS</span>
+              <div class="identity">
+                <h2><button class="contact-name-button" type="button" data-chat-open>Mateus Santos</button><span class="status" data-status-label>Tratado</span></h2>
+                <p>mateus.santos@email.ao · +244 945 678 901</p>
+              </div>
+              <div class="property"><span class="property-label">Imóvel de interesse</span><a href="/imovel/1732">Escritório moderno e luminoso</a></div>
+              <time class="contact-date" datetime="2026-11-11T11:05">11 nov., 11:05</time>
+              <div class="contact-controls">
+                <button class="chat-launch" type="button" data-chat-open aria-label="Abrir conversa com Mateus Santos"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><span>Conversa</span></button>
+                <button class="details-toggle" type="button" aria-expanded="false" aria-controls="lead-mateus"><span>Detalhes</span><i class="ph ph-caret-down" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="contact-details" id="lead-mateus" hidden>
+              <div><span class="message-label">Mensagem</span><p class="message">Procuro um espaço para escritório com boa iluminação. Gostaria de visitar na próxima semana.</p></div>
+              <div class="detail-actions">
+                <button class="button-primary" type="button" data-chat-open aria-label="Responder a Mateus Santos"><i class="ph ph-chat-circle-text" aria-hidden="true"></i> Abrir conversa</button>
+                <a class="button-secondary" href="tel:+244945678901"><i class="ph ph-phone" aria-hidden="true"></i> Ligar</a>
+                <span class="treated-label"><i class="ph ph-check-circle" aria-hidden="true"></i> Tratado</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="contact-card is-treated" data-status="treated" data-contact-name="Paula José" data-email="paula.jose@email.ao" data-phone="+244 956 789 012" data-search="paula jose paula.jose@email.ao contacto geral">
+            <div class="contact-main">
+              <span class="contact-avatar" aria-hidden="true">PJ</span>
+              <div class="identity">
+                <h2><button class="contact-name-button" type="button" data-chat-open>Paula José</button><span class="status" data-status-label>Tratado</span></h2>
+                <p>paula.jose@email.ao · +244 956 789 012</p>
+              </div>
+              <div class="property"><span class="property-label">Imóvel de interesse</span><a href="/anuncios">Contacto geral</a></div>
+              <time class="contact-date" datetime="2026-11-10T14:32">10 nov., 14:32</time>
+              <div class="contact-controls">
+                <button class="chat-launch" type="button" data-chat-open aria-label="Abrir conversa com Paula José"><i class="ph ph-chat-circle-text" aria-hidden="true"></i><span>Conversa</span></button>
+                <button class="details-toggle" type="button" aria-expanded="false" aria-controls="lead-paula"><span>Detalhes</span><i class="ph ph-caret-down" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="contact-details" id="lead-paula" hidden>
+              <div><span class="message-label">Mensagem</span><p class="message">Olá, gostaria de apresentar um imóvel para avaliação e perceber como funciona a publicação.</p></div>
+              <div class="detail-actions">
+                <button class="button-primary" type="button" data-chat-open aria-label="Responder a Paula José"><i class="ph ph-chat-circle-text" aria-hidden="true"></i> Abrir conversa</button>
+                <a class="button-secondary" href="tel:+244956789012"><i class="ph ph-phone" aria-hidden="true"></i> Ligar</a>
+                <span class="treated-label"><i class="ph ph-check-circle" aria-hidden="true"></i> Tratado</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="empty" aria-live="polite" data-empty>
+          <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+          <h2>Nenhum contacto encontrado</h2>
+          <p>Experimente outro filtro ou pesquise um nome, email ou imóvel diferente.</p>
+          <button class="button-secondary" type="button" data-reset>Limpar filtros</button>
+        </section>
+        <div class="pagination"><span data-pagination-label>A mostrar 1–4 de 4 contactos</span><div class="pagination-actions"><button class="page-button" type="button" disabled aria-label="Página anterior"><i class="ph ph-caret-left" aria-hidden="true"></i></button><button class="page-button" type="button" disabled aria-label="Página seguinte"><i class="ph ph-caret-right" aria-hidden="true"></i></button></div></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="chat-dialog" aria-labelledby="chat-title" data-chat-dialog>
+    <div class="chat-window">
+      <header class="chat-header">
+        <div class="chat-contact">
+          <span class="contact-avatar" aria-hidden="true" data-chat-avatar>JM</span>
+          <div class="chat-contact-copy">
+            <strong id="chat-title" data-chat-name>João Manuel</strong>
+            <span data-chat-email>joao.manuel@email.ao</span>
+          </div>
+        </div>
+        <button class="chat-close" type="button" aria-label="Fechar conversa" data-chat-close><i class="ph ph-x" aria-hidden="true"></i></button>
+      </header>
+      <div class="chat-property"><i class="ph ph-house-line" aria-hidden="true"></i><span>Sobre:</span><a href="/imovel/2481" data-chat-property>Moradia T4 com piscina</a></div>
+      <div class="chat-thread" role="log" aria-live="polite" aria-relevant="additions" data-chat-thread></div>
+      <form class="chat-compose" data-chat-form>
+        <label class="visually-hidden" for="chat-reply">Escreva uma resposta</label>
+        <textarea id="chat-reply" rows="1" placeholder="Escreva uma resposta…" required data-chat-input></textarea>
+        <button class="chat-send" type="submit" aria-label="Enviar mensagem" title="Enviar mensagem"><i class="ph ph-paper-plane-right" aria-hidden="true"></i></button>
+      </form>
+    </div>
+  </dialog>
+
+  <nav class="mobile-nav" aria-label="Navegação móvel">
+    <a href="dashboard-anunciante-redesign.html"><i class="ph ph-squares-four" aria-hidden="true"></i>Início</a>
+    <a href="anuncios-anunciante-redesign.html"><i class="ph ph-buildings" aria-hidden="true"></i>Anúncios</a>
+    <a class="active" href="#contactos" aria-current="page"><i class="ph ph-chat-circle-text" aria-hidden="true"></i>Contactos</a>
+    <a href="/anuncios/estatisticas"><i class="ph ph-chart-bar" aria-hidden="true"></i>Estatísticas</a>
+  </nav>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const contactRows = [...document.querySelectorAll(".contact-card")];
+    const filterTabs = [...document.querySelectorAll("[data-filter]")];
+    const searchInputs = [...document.querySelectorAll("[data-search]")];
+    const emptyState = document.querySelector("[data-empty]");
+    const toast = document.querySelector(".toast");
+    const chatDialog = document.querySelector("[data-chat-dialog]");
+    const chatName = document.querySelector("[data-chat-name]");
+    const chatAvatar = document.querySelector("[data-chat-avatar]");
+    const chatEmail = document.querySelector("[data-chat-email]");
+    const chatProperty = document.querySelector("[data-chat-property]");
+    const chatThread = document.querySelector("[data-chat-thread]");
+    const chatForm = document.querySelector("[data-chat-form]");
+    const chatInput = document.querySelector("[data-chat-input]");
+    let activeFilter = "all";
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+    function updateCounts() {
+      const counts = { all: contactRows.length, new: 0, treated: 0 };
+      contactRows.forEach((row) => { counts[row.dataset.status] += 1; });
+      Object.entries(counts).forEach(([status, count]) => {
+        const tabCount = document.querySelector(`[data-count="${status}"]`);
+        if (tabCount) tabCount.textContent = String(count).padStart(2, "0");
+      });
+      document.querySelectorAll("[data-open-count]").forEach((node) => {
+        node.textContent = String(counts.new).padStart(2, "0");
+      });
+      document.querySelector("[data-total]").textContent = String(counts.all);
+    }
+    function applyFilters() {
+      const activeSearch = searchInputs.find((input) => input.getClientRects().length) || searchInputs[0];
+      const query = activeSearch.value.trim().toLocaleLowerCase("pt-AO");
+      let visibleRows = contactRows.filter((row) => {
+        const matchesStatus = activeFilter === "all" || row.dataset.status === activeFilter;
+        const matchesSearch = row.dataset.search.toLocaleLowerCase("pt-AO").includes(query);
+        return matchesStatus && matchesSearch;
+      });
+      contactRows.forEach((row) => { row.hidden = !visibleRows.includes(row); });
+      emptyState.style.display = visibleRows.length ? "none" : "block";
+      document.querySelector("[data-visible-count]").textContent = `${visibleRows.length} contacto${visibleRows.length === 1 ? "" : "s"}`;
+      document.querySelector("[data-pagination-label]").textContent = visibleRows.length ? `A mostrar 1–${visibleRows.length} de ${visibleRows.length} contacto${visibleRows.length === 1 ? "" : "s"}` : "Sem contactos para mostrar";
+    }
+    function appendChatMessage(text, direction, timestamp) {
+      const message = document.createElement("article");
+      message.className = `chat-message ${direction}`;
+      const body = document.createElement("p");
+      body.textContent = text;
+      const time = document.createElement("time");
+      time.textContent = timestamp;
+      message.append(body, time);
+      chatThread.append(message);
+      chatThread.scrollTop = chatThread.scrollHeight;
+    }
+    function openChat(trigger) {
+      const row = trigger.closest(".contact-card");
+      if (!row) return;
+      const property = row.querySelector(".property a");
+      const originalMessage = row.querySelector(".message")?.textContent.trim();
+      const initials = row.dataset.contactName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+      chatName.textContent = row.dataset.contactName;
+      chatAvatar.textContent = initials;
+      chatEmail.textContent = row.dataset.email;
+      chatProperty.textContent = property.textContent;
+      chatProperty.href = property.href;
+      chatThread.replaceChildren();
+      const day = document.createElement("span");
+      day.className = "chat-day";
+      day.textContent = row.querySelector(".contact-date").textContent;
+      chatThread.append(day);
+      if (originalMessage) appendChatMessage(originalMessage, "incoming", row.querySelector(".contact-date").textContent);
+      chatInput.value = "";
+      chatDialog.showModal();
+      chatInput.focus();
+    }
+    filterTabs.forEach((tab) => tab.addEventListener("click", () => {
+      activeFilter = tab.dataset.filter;
+      filterTabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      applyFilters();
+    }));
+    searchInputs.forEach((input) => input.addEventListener("input", () => {
+      searchInputs.forEach((otherInput) => { if (otherInput !== input) otherInput.value = input.value; });
+      applyFilters();
+    }));
+    document.querySelectorAll(".details-toggle").forEach((button) => button.addEventListener("click", () => {
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      const details = document.getElementById(button.getAttribute("aria-controls"));
+      button.setAttribute("aria-expanded", String(!expanded));
+      button.querySelector("span").textContent = expanded ? "Detalhes" : "Fechar";
+      details.hidden = expanded;
+    }));
+    document.querySelectorAll("[data-chat-open]").forEach((button) => button.addEventListener("click", () => openChat(button)));
+    document.querySelectorAll("[data-chat-close]").forEach((button) => button.addEventListener("click", () => chatDialog.close()));
+    chatDialog.addEventListener("click", (event) => { if (event.target === chatDialog) chatDialog.close(); });
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const reply = chatInput.value.trim();
+      if (!reply) return;
+      appendChatMessage(reply, "outgoing", "Agora");
+      chatInput.value = "";
+      showToast("Mensagem enviada no protótipo.");
+    });
+    document.querySelectorAll("[data-treated]").forEach((button) => button.addEventListener("click", () => {
+      const row = button.closest(".contact-card");
+      row.dataset.status = "treated";
+      row.classList.remove("is-new");
+      row.classList.add("is-treated");
+      const badge = row.querySelector("[data-status-label]");
+      badge.className = "status";
+      badge.textContent = "Tratado";
+      const treated = document.createElement("span");
+      treated.className = "treated-label";
+      treated.innerHTML = '<i class="ph ph-check-circle" aria-hidden="true"></i> Tratado';
+      button.replaceWith(treated);
+      updateCounts();
+      applyFilters();
+      showToast("Contacto marcado como tratado.");
+    }));
+    document.querySelectorAll("[data-reset]").forEach((button) => button.addEventListener("click", () => {
+      activeFilter = "all";
+      searchInputs.forEach((input) => { input.value = ""; });
+      filterTabs.forEach((tab) => {
+        const active = tab.dataset.filter === "all";
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      applyFilters();
+    }));
+    document.querySelectorAll("[data-toast]").forEach((button) => button.addEventListener("click", () => showToast(button.dataset.toast)));
+    updateCounts();
+    applyFilters();
+  </script>
+</body>
+</html>

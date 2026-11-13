@@ -65,6 +65,32 @@ export function criarThread({ imovel, comprador, anunciante, texto }) {
   return thread;
 }
 
+export function threadDeLead({ lead, anunciante }) {
+  if (typeof window === "undefined") return null;
+  const leadId = String(lead?.id || "");
+  const emailComprador = String(lead?.email || "").trim().toLowerCase();
+  const emailAnunciante = String(anunciante?.email || "").trim().toLowerCase();
+  if (!leadId || !emailComprador || !emailAnunciante) return null;
+
+  const threads = readThreads();
+  const existente = threads.find((thread) => String(thread.leadId || "") === leadId);
+  if (existente) return existente;
+
+  const timestamp = new Date(lead.criado_em).getTime() || Date.now();
+  const thread = {
+    id: idThread(),
+    leadId,
+    imovel: lead.imovel ? { id: lead.imovel.id, titulo: lead.imovel.titulo } : null,
+    comprador: { email: emailComprador, nome: lead.nome || emailComprador },
+    anunciante: { email: emailAnunciante, nome: anunciante.nome || emailAnunciante },
+    criadoPor: emailComprador,
+    lidoPor: [],
+    msgs: lead.mensagem ? [{ de: "comprador", deEmail: emailComprador, texto: lead.mensagem, ts: timestamp }] : [],
+  };
+  writeThreads([...threads, thread]);
+  return thread;
+}
+
 export function responder(threadId, papel, email, texto) {
   if (typeof window === "undefined") return null;
   const todos = readThreads();

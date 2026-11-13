@@ -1,8 +1,7 @@
-/* Autenticação local do casas.ao (via localStorage — substituir por backend real depois) */
+/* Autenticação do casas.ao: backend nativo Next.js + SQLite com fallback/cache em localStorage */
 export const USER_KEY = "casas-user";
 export const CONTAS_KEY = "casas-contas";
 
-/* tipo define o modo inicial do painel: "comprador" | "anunciante" (qualquer conta usa os dois) */
 export function tipoNormalizado(tipo) {
   return tipo === "anunciante" ? "anunciante" : "comprador";
 }
@@ -35,25 +34,66 @@ export function clearLocalUser() {
   window.localStorage.removeItem(USER_KEY);
 }
 
-export function readContas() {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(CONTAS_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+export async function loginApi({ identifier, password }) {
+  const res = await fetch("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ identifier, password }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || "Erro ao entrar");
   }
+  saveLocalUser(data.user);
+  return data.user;
 }
 
+export async function registerApi({ username, email, password, tipo, nome, telefone }) {
+  const res = await fetch("/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, email, password, tipo, nome, telefone }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.error || "Erro ao criar conta");
+  }
+  saveLocalUser(data.user);
+  return data.user;
+}
+
+export async function logoutApi() {
+  try {
+    await fetch("/api/auth/logout", { method: "POST" });
+  } catch {}
+  clearLocalUser();
+}
+
+export async function syncSession() {
+  try {
+    const res = await fetch("/api/auth/me");
+    if (res.ok) {
+      const data = await res.json();
+      if (data.user) {
+        saveLocalUser(data.user);
+        return data.user;
+      }
+      clearLocalUser();
+      return null;
+    }
+    if (res.status === 401 || res.status === 403) {
+      clearLocalUser();
+      return null;
+    }
+  } catch {}
+  return readLocalUser();
+}
+
+// Fallback compatibility helpers
+export function readContas() {
+  return [];
+}
 export function findConta(email) {
-  const alvo = (email || "").trim().toLowerCase();
-  return readContas().find((c) => (c.email || "").toLowerCase() === alvo) || null;
+  return null;
 }
-
-export function saveConta(conta) {
-  if (typeof window === "undefined") return;
-  const contas = readContas().filter((c) => (c.email || "").toLowerCase() !== (conta.email || "").toLowerCase());
-  contas.push(conta);
-  window.localStorage.setItem(CONTAS_KEY, JSON.stringify(contas));
-}
+export function saveConta(conta) {}

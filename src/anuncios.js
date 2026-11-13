@@ -1,4 +1,4 @@
-/* Anúncios locais do anunciante (via localStorage — substituir por backend real depois) */
+/* Anúncios do anunciante: sincronizado com a base de dados SQLite via API + fallback local */
 export const ANUNCIOS_KEY = "casas-anuncios";
 
 const TIPOS = ["Apartamento", "Vivenda", "Moradia", "Terreno", "Loja", "Escritório", "Armazém", "Quinta"];
@@ -26,14 +26,15 @@ export function readMeusAnuncios(email) {
   return readTodosAnuncios().filter((a) => (a.anunciante || "").toLowerCase() === alvo);
 }
 
-export function addAnuncio(dados, emailAnunciante) {
+export async function addAnuncio(dados, emailAnunciante) {
   if (typeof window === "undefined") return null;
+  const isVenda = dados.transacao !== "arrendar";
   const anuncio = {
     id: idNovo(),
     anunciante: emailAnunciante,
     titulo: String(dados.titulo || "").trim(),
     tipo: TIPOS.includes(dados.tipo) ? dados.tipo : "Apartamento",
-    transacao: dados.transacao === "arrendar" ? "arrendar" : "vender",
+    transacao: isVenda ? "vender" : "arrendar",
     preco: Math.max(0, Math.round(+(dados.preco || 0))),
     provincia: String(dados.provincia || "").trim(),
     bairro: String(dados.bairro || "").trim(),
@@ -44,73 +45,101 @@ export function addAnuncio(dados, emailAnunciante) {
     estado: "Pendente de revisão",
     publicadoEm: Date.now(),
   };
+
   const todos = readTodosAnuncios();
   todos.push(anuncio);
   window.localStorage.setItem(ANUNCIOS_KEY, JSON.stringify(todos));
+
+  // Grava também na base de dados SQLite
+  try {
+    const local = [dados.provincia, dados.bairro].filter(Boolean).join(" · ") || "Luanda";
+    const res = await fetch("/api/imoveis", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        titulo: anuncio.titulo,
+        tipo: isVenda ? "comprar" : "arrendar",
+        preco: anuncio.preco,
+        local,
+        tipologia: anuncio.quartos > 0 ? `T${anuncio.quartos}` : "T1",
+        quartos: anuncio.quartos,
+        area: anuncio.area,
+        descricao: anuncio.descricao,
+        telefone_contacto: anuncio.telefone,
+        estado: "em_revisao",
+      }),
+    });
+    if (res.ok) {
+      const dbProp = await res.json();
+      if (dbProp && dbProp.id) {
+        anuncio.dbId = dbProp.id;
+      }
+    }
+  } catch (err) {
+    console.warn("Aviso ao guardar na BD:", err);
+  }
+
   return anuncio;
 }
 
-export function removerAnuncio(id, emailAnunciante) {
+export async function removerAnuncio(id, emailAnunciante) {
   if (typeof window === "undefined") return;
   const alvo = (emailAnunciante || "").toLowerCase();
-  const restantes = readTodosAnuncios().filter(
+  const todos = readTodosAnuncios();
+  const alvoAnuncio = todos.find((a) => a.id === id);
+  const restantes = todos.filter(
     (a) => !(a.id === id && (a.anunciante || "").toLowerCase() === alvo)
   );
   window.localStorage.setItem(ANUNCIOS_KEY, JSON.stringify(restantes));
-}
 
-/* Edita os campos editáveis de um anúncio do próprio anunciante */
-export function updateAnuncio(id, emailAnunciante, campos) {
-  if (typeof window === "undefined") return null;
-  const alvo = (emailAnunciante || "").toLowerCase();
-  const todos = readTodosAnuncios();
-  const a = todos.find((x) => x.id === id && (x.anunciante || "").toLowerCase() === alvo);
-  if (!a) return null;
-  const editaveis = ["titulo", "tipo", "transacao", "preco", "provincia", "bairro", "quartos", "area", "descricao", "telefone"];
-  for (const k of editaveis) {
-    if (campos[k] === undefined) continue;
-    a[k] = typeof a[k] === "number" ? Math.max(0, Math.round(+(campos[k] || 0))) : String(campos[k]).trim();
+  if (alvoAnuncio?.dbId || !isNaN(Number(id))) {
+    try {
+      await fetch(`/api/imoveis/${alvoAnuncio?.dbId || id}`, { method: "DELETE" });
+    } catch {}
   }
-  a.estado = "Pendente de revisão";
-  a.editadoEm = Date.now();
-  window.localStorage.setItem(ANUNCIOS_KEY, JSON.stringify(todos));
-  return a;
 }
 
-/* Duplica (cópia rascunho para reanunciar) */
-export function duplicarAnuncio(id, emailAnunciante) {
+export async function updateAnuncio(id, emailAnunciante, patch) {
   if (typeof window === "undefined") return null;
-  const alvo = (emailAnunciante || "").toLowerCase();
   const todos = readTodosAnuncios();
-  const a = todos.find((x) => x.id === id && (x.anunciante || "").toLowerCase() === alvo);
-  if (!a) return null;
-  const copia = {
-    ...a,
-    id: idNovo(),
-    titulo: a.titulo + " (cópia)",
-    estado: "Pendente de revisão",
-    publicadoEm: Date.now(),
-    destaqueAte: null,
-  };
-  todos.push(copia);
+  const idx = todos.findIndex(
+    (a) => a.id === id && (a.anunciante || "").toLowerCase() === (emailAnunciante || "").toLowerCase()
+  );
+  if (idx === -1) return null;
+  todos[idx] = { ...todos[idx], ...patch, atualizadoEm: Date.now() };
   window.localStorage.setItem(ANUNCIOS_KEY, JSON.stringify(todos));
-  return copia;
-}
 
-/* Destacar por 30 dias (demo — no real cobre com plano) */
-const DIA = 24 * 60 * 60 * 1000;
+  const alvoAnuncio = todos[idx];
+  if (alvoAnuncio?.dbId || !isNaN(Number(id))) {
+    try {
+      await fetch(`/api/imoveis/${alvoAnuncio?.dbId || id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+    } catch {}
+  }
+
+  return todos[idx];
+}
 
 export function setDestaque(id, emailAnunciante, ativo) {
-  if (typeof window === "undefined") return null;
-  const alvo = (emailAnunciante || "").toLowerCase();
-  const todos = readTodosAnuncios();
-  const a = todos.find((x) => x.id === id && (x.anunciante || "").toLowerCase() === alvo);
-  if (!a) return null;
-  a.destaqueAte = ativo ? Date.now() + 30 * DIA : null;
-  window.localStorage.setItem(ANUNCIOS_KEY, JSON.stringify(todos));
-  return a;
+  return updateAnuncio(id, emailAnunciante, { destaque: Boolean(ativo) });
 }
 
-export function destaqueAtivo(a) {
-  return Boolean(a.destaqueAte && a.destaqueAte > Date.now());
+export function destaqueAtivo(anuncio) {
+  return Boolean(anuncio?.destaque);
+}
+
+export function duplicarAnuncio(id, emailAnunciante) {
+  const alvo = readMeusAnuncios(emailAnunciante).find((a) => a.id === id);
+  if (!alvo) return null;
+  const novo = { ...alvo, id: idNovo(), titulo: alvo.titulo + " (cópia)", publicadoEm: Date.now() };
+  delete novo.dbId;
+  const todos = readTodosAnuncios();
+  todos.push(novo);
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(ANUNCIOS_KEY, JSON.stringify(todos));
+  }
+  return novo;
 }

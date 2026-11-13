@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Viva — Casas para comprar e arrendar em Angola</title>
+<meta name="description" content="Imóveis de consultores e imobiliárias em Luanda, Benguela e Cabinda. Bairro, preço e fotografias reais antes de marcares a visita.">
+<meta name="theme-color" content="#0a0d14">
+<meta property="og:title" content="Casa Viva — Casas em Angola">
+<meta property="og:description" content="Casas para comprar e arrendar em Angola. Bairro, preço e fotografias reais antes da visita.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&h=900&q=80">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d14;
+    --surface:#131824;
+    --ink:#e9edf3;
+    --muted:#8891a1;
+    --accent:#5a9bfc;
+    --accent-ink:#0a0d14;
+    --paper:#e9edf3;
+    --paper-ink:#0a0d14;
+    --paper-muted:#475569;
+    --gutter:clamp(20px,5vw,76px);
+    --page:1440px;
+    --step-small:clamp(0.8125rem,0.79rem + 0.1vw,0.875rem);
+    --step-body:clamp(1.0625rem,1rem + 0.25vw,1.1875rem);
+    --step-lead:clamp(1.25rem,1.1rem + 0.7vw,1.625rem);
+    --step-head:clamp(2rem,1.3rem + 3.2vw,4rem);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",ui-sans-serif,system-ui,sans-serif;
+    font-size:var(--step-body);line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    position:relative;display:flow-root;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink);}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,p,figure{margin:0;}
+  h1,h2{font-weight:400;letter-spacing:-0.02em;}
+  .visually-hidden{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+  .skip{
+    position:fixed;left:16px;top:-80px;z-index:100;
+    background:var(--ink);color:var(--bg);padding:12px 18px;
+    font-size:var(--step-small);font-weight:600;transition:top .2s var(--ease-out);
+  }
+  .skip:focus{top:16px;}
+  .wrap{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter);}
+
+  /* ---------- rail ---------- */
+  .rail-wrap{
+    position:sticky;top:0;z-index:40;
+    margin-top:calc(50svh - 32px);
+    height:64px;
+    transition:background-color .35s ease;
+  }
+  .rail-wrap.is-docked{background:var(--bg);}
+  .rail-inner{
+    max-width:var(--page);margin-inline:auto;height:100%;
+    padding-inline:var(--gutter);
+    display:grid;grid-template-columns:repeat(12,1fr);
+    align-items:center;column-gap:24px;
+    animation:rail-in .8s var(--ease-out) both;
+  }
+  @keyframes rail-in{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .brand{
+    grid-column:1 / span 3;display:inline-flex;align-items:center;gap:10px;
+    font-size:clamp(1.75rem,2.6vw,2.5rem);line-height:1;font-weight:500;
+    letter-spacing:-0.02em;white-space:nowrap;
+  }
+  .brand svg{width:.86em;height:.86em;flex:none;}
+  .rail-line{
+    grid-column:4 / span 4;max-width:44ch;
+    font-size:1.125rem;line-height:1.4;color:var(--ink);
+  }
+  .rail-nav{
+    grid-column:9 / span 4;display:flex;align-items:center;justify-content:flex-end;gap:28px;
+    font-size:.9375rem;
+  }
+  .rail-link{position:relative;padding-block:4px;color:var(--ink);}
+  .rail-link::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:currentColor;transform:scaleX(0);transform-origin:left;
+    transition:transform .3s var(--ease-out);
+  }
+  .rail-link:hover::after,.rail-link:focus-visible::after{transform:scaleX(1);}
+  .rail-action{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);
+    font-weight:600;font-size:.9375rem;white-space:nowrap;
+    transition:background-color .25s,color .25s,transform .15s;
+  }
+  .rail-action:hover{background:var(--accent);color:var(--accent-ink);}
+  .rail-action:active{transform:translateY(1px);}
+  .menu-btn{
+    display:none;justify-self:end;align-items:center;gap:10px;
+    min-height:44px;padding:0;background:none;border:0;color:var(--ink);
+    font:inherit;font-size:.9375rem;cursor:pointer;
+  }
+  .menu-btn .bars{display:inline-flex;flex-direction:column;gap:5px;width:20px;}
+  .menu-btn .bars::before,.menu-btn .bars::after{content:"";height:1.5px;background:currentColor;}
+
+  /* ---------- hero ---------- */
+  .hero{position:absolute;inset:0 0 auto 0;height:100vh;height:100svh;overflow:hidden;z-index:0;}
+  .hero-media{position:absolute;inset:0;}
+  .hero-img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity 1.6s ease-in-out;
+  }
+  .hero-img.is-active{opacity:1;}
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;top:calc(50% - 90px);height:180px;z-index:1;
+    background:linear-gradient(180deg,rgba(10,13,20,0) 0%,rgba(10,13,20,.64) 30%,rgba(10,13,20,.64) 70%,rgba(10,13,20,0) 100%);
+  }
+  .hero-mobile{display:none;}
+
+  main{position:relative;z-index:1;background:var(--bg);margin-top:calc(50svh - 32px);}
+
+  /* ---------- intro ---------- */
+  .intro{padding-block:160px;background:var(--bg);}
+  .intro-grid{
+    display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start;
+  }
+  .intro-copy{
+    grid-column:7 / span 6;
+    font-size:clamp(1.5rem,2.2vw,2.125rem);line-height:1.25;letter-spacing:-0.015em;
+    text-indent:3em;
+  }
+  .intro-left{grid-column:1 / span 4;padding-top:clamp(96px,14vw,210px);}
+  .intro-figure{width:min(20vw,280px);aspect-ratio:1;overflow:hidden;}
+  .intro-figure img{width:100%;height:100%;object-fit:cover;}
+  .intro-note{
+    margin-top:96px;width:180px;max-width:100%;
+    font-size:var(--step-small);line-height:1.7;color:var(--muted);
+  }
+  .intro-note span{display:block;}
+
+  /* ---------- homes row ---------- */
+  .homes{padding-block:140px 120px;background:var(--bg);}
+  .homes-head{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  }
+  .homes-head h2{font-size:clamp(1.75rem,2.6vw,2.5rem);line-height:1.05;}
+  .homes-controls{display:flex;gap:8px;}
+  .row-btn{
+    width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--surface);color:var(--ink);border:0;cursor:pointer;
+    transition:background-color .25s,color .25s,transform .15s;
+  }
+  .row-btn:hover{background:var(--accent);color:var(--accent-ink);}
+  .row-btn:active{transform:translateY(1px);}
+  .row-btn svg{width:20px;height:20px;}
+  .row-progress{margin-top:18px;height:6px;background:var(--surface);overflow:hidden;}
+  .row-progress span{display:block;height:100%;width:16%;background:var(--ink);transition:width .12s linear;}
+  .row{
+    display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:48px calc(-1 * var(--gutter)) 0;
+    padding:0 var(--gutter) 8px;
+    scroll-padding-inline:var(--gutter);
+    scrollbar-width:thin;scrollbar-color:var(--muted) transparent;
+    cursor:grab;
+  }
+  .row.is-dragging{cursor:grabbing;scroll-snap-type:none;}
+  .row::-webkit-scrollbar{height:6px;}
+  .row::-webkit-scrollbar-track{background:transparent;}
+  .row::-webkit-scrollbar-thumb{background:var(--muted);}
+  .home{
+    flex:0 0 280px;scroll-snap-align:start;display:flex;flex-direction:column;
+    min-height:560px;
+  }
+  .home-price{
+    font-size:1.125rem;font-weight:600;letter-spacing:-0.01em;line-height:1.3;
+    transition:color .25s;
+  }
+  .home-price small{font-size:.8125rem;font-weight:400;color:var(--muted);}
+  .home-title{margin-top:10px;font-size:1.25rem;line-height:1.3;}
+  .home-meta{margin-top:8px;font-size:.9375rem;line-height:1.5;color:var(--muted);}
+  .home-space{flex:1;min-height:var(--gap,96px);}
+  .home-photo{aspect-ratio:4 / 5;overflow:hidden;background:var(--surface);}
+  .home-photo img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .6s var(--ease-out),filter .6s;
+  }
+  .home:hover .home-photo img{transform:scale(1.03);}
+  .home:hover .home-price{color:var(--accent);}
+
+  /* ---------- features ---------- */
+  .features{position:relative;height:420vh;background:var(--bg);}
+  .features-pin{position:sticky;top:0;height:100svh;overflow:hidden;}
+  .features-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .features-scrim{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,13,20,.82) 0%,rgba(10,13,20,.28) 45%,rgba(10,13,20,.78) 100%);
+  }
+  .statement-stack{
+    position:absolute;top:96px;left:0;right:0;z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    text-align:center;padding-inline:24px;
+  }
+  .statement{
+    font-size:1.1875rem;line-height:1.4;color:var(--muted);
+    transition:color .35s ease,font-weight .35s;
+  }
+  .statement.is-active{color:var(--ink);font-weight:600;}
+  h2.statement{font-size:1.25rem;font-weight:500;letter-spacing:-0.01em;}
+  h2.statement.is-active{font-weight:600;}
+  .feature-shots{position:absolute;inset:0;z-index:1;pointer-events:none;}
+  .feature-shot{
+    position:absolute;overflow:hidden;opacity:0;transform:translateY(18px) scale(.985);
+    transition:opacity .9s ease,transform .9s var(--ease-out);
+  }
+  .feature-shot img{width:100%;height:100%;object-fit:cover;}
+  .feature-shot.is-active{opacity:1;transform:none;}
+  .features-steps{position:absolute;inset:0;pointer-events:none;}
+  .step-marker{height:84vh;}
+
+  /* ---------- proof ---------- */
+  .proof{display:flex;align-items:center;min-height:100svh;padding-block:150px;background:var(--bg);}
+  .proof-grid{width:100%;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;}
+  .proof-grid h2{
+    grid-column:1 / span 3;font-size:clamp(1.75rem,2.2vw,2rem);
+    line-height:1.1;align-self:start;
+  }
+  .name-columns{
+    grid-column:5 / span 8;
+    columns:4;column-gap:32px;
+    font-size:1.3125rem;line-height:1.5;
+  }
+  .name-group{break-inside:avoid-column;padding-bottom:28px;}
+  .name-group h3{
+    font-size:1.3125rem;font-weight:400;line-height:1.5;color:var(--muted);
+    margin:0 0 2px;
+  }
+  .name-group p{font-size:1.3125rem;line-height:1.5;color:var(--ink);}
+
+  /* ---------- cta ---------- */
+  .cta{
+    position:relative;overflow:hidden;background:var(--accent);color:var(--accent-ink);
+    min-height:80svh;display:grid;grid-template-columns:repeat(12,1fr);
+    column-gap:24px;padding:120px var(--gutter) 0;
+  }
+  .cta-copy{
+    grid-column:1 / span 4;align-self:end;padding-bottom:124px;
+    font-size:clamp(1.25rem,1.9vw,1.625rem);line-height:1.35;letter-spacing:-0.01em;
+  }
+  .cta-card{
+    grid-column:6 / span 7;align-self:end;
+    width:44vw;max-width:640px;aspect-ratio:7 / 5;
+    margin-bottom:-60px;padding:48px;
+    background:var(--paper);color:var(--paper-ink);
+    transform:rotate(2deg);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;
+  }
+  .cta-card h2{font-size:2rem;line-height:1.1;}
+  .cta-card p{margin-top:14px;font-size:1.0625rem;line-height:1.5;color:var(--paper-muted);max-width:36ch;}
+  .cta-card .card-action{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;height:56px;margin-top:32px;
+    background:var(--accent-ink);color:var(--paper);
+    font-weight:600;font-size:1rem;
+    transition:background-color .25s,color .25s;
+  }
+  .cta-card .card-action:hover{background:var(--accent);color:var(--accent-ink);}
+
+  /* ---------- footer ---------- */
+  .site-footer{background:var(--bg);padding:96px 0 72px;}
+  .footer-wrap{width:83.333%;max-width:1200px;margin-inline:auto;}
+  .scallops{display:block;width:100%;height:24px;}
+  .footer-card{
+    background:var(--paper);color:var(--paper-ink);
+    padding:52px 56px 24px;
+    min-height:420px;display:flex;flex-direction:column;
+  }
+  .footer-main{display:grid;grid-template-columns:1.1fr 1fr;column-gap:56px;flex:1;}
+  .footer-sign h2{font-size:2rem;line-height:1.1;letter-spacing:-0.02em;}
+  .footer-sign p{margin-top:18px;font-size:1rem;line-height:1.6;color:var(--paper-muted);max-width:34ch;}
+  .footer-address{position:relative;padding-right:120px;}
+  .stamp{
+    position:absolute;top:0;right:0;width:88px;padding:6px;background:#fff;
+  }
+  .stamp img{width:100%;aspect-ratio:3 / 4;object-fit:cover;}
+  .footer-address ul{list-style:none;margin:0;padding:0;font-size:1.125rem;line-height:1.9;}
+  .footer-address a{position:relative;}
+  .footer-address a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
+    background:currentColor;transform:scaleX(0);transform-origin:left;
+    transition:transform .3s var(--ease-out);
+  }
+  .footer-address a:hover::after,.footer-address a:focus-visible::after{transform:scaleX(1);}
+  .imprint{
+    margin-top:40px;font-size:var(--step-small);color:var(--paper-muted);
+    text-align:center;
+  }
+
+  /* ---------- mobile menu ---------- */
+  .mobile-menu{
+    position:fixed;inset:0;z-index:60;background:var(--bg);
+    display:none;flex-direction:column;justify-content:center;
+    padding:80px var(--gutter) 40px;
+  }
+  .mobile-menu[data-open="true"]{display:flex;}
+  .mobile-menu nav{display:flex;flex-direction:column;gap:18px;}
+  .mobile-menu a{font-size:2rem;line-height:1.2;letter-spacing:-0.02em;}
+  .mobile-menu .menu-action{margin-top:24px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--ink);color:var(--bg);font-size:1rem;font-weight:600;}
+  .menu-close{
+    position:absolute;top:20px;right:var(--gutter);min-height:44px;
+    background:none;border:0;color:var(--ink);font:inherit;font-size:.9375rem;cursor:pointer;
+  }
+
+  /* ---------- breakpoints ---------- */
+  @media (max-width:1100px){
+    .rail-line{display:none;}
+    .rail-nav{grid-column:6 / span 7;}
+    .name-columns{columns:3;}
+    .cta-card{grid-column:6 / span 7;width:48vw;}
+  }
+  @media (max-width:900px){
+    .rail-inner{display:flex;justify-content:space-between;gap:16px;}
+    .brand{font-size:1.75rem;}
+    .rail-nav{display:none;}
+    .menu-btn{display:inline-flex;}
+    .hero-mobile{
+      display:block;position:absolute;left:20px;right:20px;bottom:20px;z-index:2;
+    }
+    .hero-mobile::before{
+      content:"";position:absolute;inset:-80px -20px -20px;z-index:-1;
+      background:linear-gradient(180deg,rgba(10,13,20,0),rgba(10,13,20,.82));
+    }
+    .hero-mobile p{font-size:1.0625rem;line-height:1.5;max-width:28ch;}
+    .hero-mobile .rail-action{margin-top:16px;width:100%;min-height:52px;}
+    main{margin-top:calc(50svh - 32px);}
+    .intro{padding-block:96px;}
+    .intro-grid{display:flex;flex-direction:column;}
+    .intro-copy{order:-1;font-size:1.375rem;text-indent:0;}
+    .intro-left{
+      padding-top:0;margin-top:40px;display:grid;grid-template-columns:30% 62%;
+      gap:8%;align-items:end;
+    }
+    .intro-figure{width:100%;aspect-ratio:4 / 5;}
+    .intro-note{margin-top:0;width:100%;font-size:.8125rem;}
+    .homes{padding-block:88px;}
+    .homes-controls{display:none;}
+    .homes-head h2{font-size:1.625rem;}
+    .row{margin-top:32px;gap:16px;}
+    .home{flex-basis:72vw;min-height:520px;}
+    .name-columns{columns:2;column-gap:20px;font-size:1.0625rem;}
+    .name-group h3,.name-group p{font-size:1.0625rem;}
+    .proof{padding-block:96px;}
+    .proof-grid{display:block;}
+    .proof-grid h2{font-size:1.625rem;margin-bottom:40px;}
+    .features{height:420vh;}
+    .statement-stack{
+      top:auto;bottom:15%;left:20px;right:auto;align-items:flex-start;text-align:left;
+      padding-inline:0;gap:8px;
+    }
+    .statement,h2.statement{font-size:1.0625rem;}
+    .statement{color:#b3bccb;text-shadow:0 1px 12px rgba(10,13,20,.85);}
+    .features-scrim{
+      background:linear-gradient(180deg,rgba(10,13,20,.86) 0%,rgba(10,13,20,.46) 45%,rgba(10,13,20,.94) 100%);
+    }
+    .feature-shot{
+      left:auto !important;right:16px !important;top:96px !important;
+      width:44vw !important;height:auto !important;
+    }
+    .feature-shot.b{display:none;}
+    .cta{display:block;min-height:0;padding:80px 20px 120px;}
+    .cta-copy{padding-bottom:0;font-size:1.25rem;max-width:32ch;}
+    .cta-card{
+      width:90%;max-width:none;margin:56px auto -40px;padding:36px 28px;
+      transform:rotate(1deg);
+    }
+    .cta-card h2{font-size:1.5rem;}
+    .cta-card p{font-size:1rem;}
+    .site-footer{padding:64px 0 56px;}
+    .footer-wrap{width:100%;padding-inline:12px;}
+    .footer-card{padding:36px 24px 20px;min-height:0;}
+    .footer-main{display:block;}
+    .footer-address{margin-top:36px;padding-right:80px;}
+    .stamp{width:64px;}
+    .footer-sign h2{font-size:1.625rem;}
+    .footer-sign p{font-size:1rem;}
+    .footer-address ul{font-size:1.0625rem;}
+    .imprint{margin-top:32px;}
+  }
+  @media (max-width:420px){
+    .home{flex-basis:78vw;}
+    .intro-left{grid-template-columns:1fr;gap:20px;}
+    .intro-note{order:2;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+    .hero-img{transition:none;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<div class="rail-wrap" id="railWrap">
+  <div class="rail-inner">
+    <h1 class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5v10h13v-10"/><path d="M10 19.5v-5h4v5"/>
+      </svg>
+      Casa Viva
+    </h1>
+    <p class="rail-line">Casas para comprar e arrendar em Angola.</p>
+    <nav class="rail-nav" aria-label="Principal">
+      <a class="rail-link" href="/imoveis">Imóveis</a>
+      <a class="rail-link" href="/agentes">Agentes</a>
+      <a class="rail-action" href="/anunciar">Anunciar imóvel</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">
+      Menu <span class="bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+
+<div class="hero" aria-label="Casas em Angola">
+  <div class="hero-media">
+    <img class="hero-img is-active" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&amp;fit=crop&amp;w=2400&amp;h=1350&amp;q=80" alt="Moradia com quintal em Cabinda" fetchpriority="high" decoding="async">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=2400&amp;h=1350&amp;q=80" alt="Sala de estar de um apartamento em Luanda" loading="lazy" decoding="async">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=2400&amp;h=1350&amp;q=80" alt="Interior de um apartamento em Benguela" loading="lazy" decoding="async">
+  </div>
+  <div class="hero-mobile">
+    <p>Casas para comprar e arrendar em Angola.</p>
+    <a class="rail-action" href="/anunciar">Anunciar imóvel</a>
+  </div>
+</div>
+
+<main id="conteudo">
+  <section class="intro wrap" aria-labelledby="intro-title">
+    <h2 class="visually-hidden" id="intro-title">A ideia</h2>
+    <div class="intro-grid">
+      <div class="intro-left">
+        <figure class="intro-figure">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&amp;fit=crop&amp;w=900&amp;h=900&amp;q=80" alt="Estúdio renovado com cozinha aberta" loading="lazy" decoding="async" width="900" height="900">
+        </figure>
+        <p class="intro-note">
+          <span>12 imóveis</span>
+          <span>9 imobiliárias</span>
+          <span>6 consultores</span>
+          <span>12 bairros</span>
+          <span>Luanda · Benguela · Cabinda</span>
+        </p>
+      </div>
+      <p class="intro-copy">
+        A Casa Viva reúne imóveis de consultores e imobiliárias que conhecem o país.
+        Mostramos o bairro, o preço e as fotografias reais de cada casa, para decidires
+        com o que vês e não com o que prometem. Depois, ligamos-te directamente a quem
+        tem as chaves.
+      </p>
+    </div>
+  </section>
+
+  <section class="homes" aria-labelledby="homes-title">
+    <div class="wrap">
+      <div class="homes-head">
+        <h2 id="homes-title">Casas para ver</h2>
+        <div class="homes-controls" aria-label="Percorrer imóveis">
+          <button class="row-btn" id="rowPrev" type="button" aria-label="Imóveis anteriores">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+          </button>
+          <button class="row-btn" id="rowNext" type="button" aria-label="Imóveis seguintes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="row-progress" aria-hidden="true"><span id="rowProgress"></span></div>
+
+      <div class="row" id="homesRow">
+        <a class="home" href="/imovel/22" style="--gap:96px">
+          <span class="home-price">Kz 85.000.000,00</span>
+          <span class="home-title">Apartamento T2 renovado</span>
+          <span class="home-meta">Luanda · Kilamba<br>T2 · 78 m²</span>
+          <span class="home-space" aria-hidden="true"></span>
+          <span class="home-photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=80" alt="Sala do Apartamento T2 renovado no Kilamba" loading="lazy" decoding="async" width="900" height="1125"></span>
+        </a>
+        <a class="home" href="/imovel/21" style="--gap:132px">
+          <span class="home-price">Kz 2.400.000,00 <small>/mês</small></span>
+          <span class="home-title">Moradia T4 com jardim e piscina</span>
+          <span class="home-meta">Luanda · Talatona<br>T4+ · 240 m²</span>
+          <span class="home-space" aria-hidden="true"></span>
+          <span class="home-photo"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=80" alt="Fachada da moradia T4 em Talatona" loading="lazy" decoding="async" width="900" height="1125"></span>
+        </a>
+        <a class="home" href="/imovel/20" style="--gap:80px">
+          <span class="home-price">Kz 175.000.000,00</span>
+          <span class="home-title">Apartamento T3 com vista mar</span>
+          <span class="home-meta">Luanda · Miramar<br>T3 · 120 m²</span>
+          <span class="home-space" aria-hidden="true"></span>
+          <span class="home-photo"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=80" alt="Apartamento T3 com vista mar no Miramar" loading="lazy" decoding="async" width="900" height="1125"></span>
+        </a>
+        <a class="home" href="/imovel/31" style="--gap:112px">
+          <span class="home-price">Kz 750.000,00 <small>/mês</small></span>
+          <span class="home-title">Apartamento T2 mobilado</span>
+          <span class="home-meta">Luanda · Viana<br>T2 · 72 m²</span>
+          <span class="home-space" aria-hidden="true"></span>
+          <span class="home-photo"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=80" alt="Sala mobilada do apartamento T2 em Viana" loading="lazy" decoding="async" width="900" height="1125"></span>
+        </a>
+        <a class="home" href="/imovel/28" style="--gap:92px">
+          <span class="home-price">Kz 950.000.000,00</span>
+          <span class="home-title">Villa de luxo com vista mar</span>
+          <span class="home-meta">Benguela · Baía Azul<br>T4+ · 420 m²</span>
+          <span class="home-space" aria-hidden="true"></span>
+          <span class="home-photo"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=80" alt="Villa de luxo na Baía Azul, Benguela" loading="lazy" decoding="async" width="900" height="1125"></span>
+        </a>
+        <a class="home" href="/imovel/25" style="--gap:140px">
+          <span class="home-price">Kz 2.800.000,00 <small>/mês</small></span>
+          <span class="home-title">Penthouse com terraço</span>
+          <span class="home-meta">Luanda · Maianga<br>T3 · 165 m²</span>
+          <span class="home-space" aria-hidden="true"></span>
+          <span class="home-photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;h=1125&amp;q=80" alt="Terraço da penthouse na Maianga" loading="lazy" decoding="async" width="900" height="1125"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="como-funciona" aria-labelledby="features-title">
+    <div class="features-pin">
+      <img class="features-bg" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&amp;fit=crop&amp;w=2000&amp;h=1200&amp;q=80" alt="" loading="lazy" decoding="async">
+      <div class="features-scrim" aria-hidden="true"></div>
+
+      <div class="statement-stack">
+        <h2 class="statement is-active" id="features-title" data-step="0">Tudo começa pelo bairro</h2>
+        <p class="statement" data-step="1">Preços sem letra pequena</p>
+        <p class="statement" data-step="2">Quem mostra a casa</p>
+        <p class="statement" data-step="3">Visitas sem pressa</p>
+        <p class="statement" data-step="4">Fotografias do que existe</p>
+      </div>
+
+      <div class="feature-shots" aria-hidden="true">
+        <figure class="feature-shot a is-active" data-step="0" style="left:7%;top:50%;width:15vw;aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=80" alt="" loading="lazy"></figure>
+        <figure class="feature-shot b is-active" data-step="0" style="right:8%;top:46%;width:12vw;aspect-ratio:1/1"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=80" alt="" loading="lazy"></figure>
+
+        <figure class="feature-shot a" data-step="1" style="left:16%;top:56%;width:12vw;aspect-ratio:1/1"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=80" alt="" loading="lazy"></figure>
+        <figure class="feature-shot b" data-step="1" style="right:5%;top:54%;width:16vw;aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=80" alt="" loading="lazy"></figure>
+
+        <figure class="feature-shot a" data-step="2" style="left:5%;top:47%;width:13vw;aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=80" alt="" loading="lazy"></figure>
+        <figure class="feature-shot b" data-step="2" style="right:14%;top:58%;width:14vw;aspect-ratio:1/1"><img src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=80" alt="" loading="lazy"></figure>
+
+        <figure class="feature-shot a" data-step="3" style="left:10%;top:56%;width:16vw;aspect-ratio:1/1"><img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=80" alt="" loading="lazy"></figure>
+        <figure class="feature-shot b" data-step="3" style="right:8%;top:49%;width:12vw;aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&amp;fit=crop&amp;w=600&amp;h=750&amp;q=80" alt="" loading="lazy"></figure>
+
+        <figure class="feature-shot a" data-step="4" style="left:14%;top:53%;width:18vw;aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&amp;fit=crop&amp;w=700&amp;h=875&amp;q=80" alt="" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="features-steps" aria-hidden="true">
+      <div class="step-marker" data-index="0"></div>
+      <div class="step-marker" data-index="1"></div>
+      <div class="step-marker" data-index="2"></div>
+      <div class="step-marker" data-index="3"></div>
+      <div class="step-marker" data-index="4"></div>
+    </div>
+  </section>
+
+  <section class="proof wrap" aria-labelledby="proof-title">
+    <div class="proof-grid">
+      <h2 id="proof-title">Onde procuramos</h2>
+      <div class="name-columns">
+        <div class="name-group">
+          <h3>Bairros</h3>
+          <p>Talatona<br>Kilamba<br>Miramar<br>Ilha<br>Ingombota<br>Maculusso<br>Maianga<br>Rangel<br>Viana<br>Baía Azul<br>Lobito Jardim<br>Cabinda Centro</p>
+        </div>
+        <div class="name-group">
+          <h3>Imobiliárias</h3>
+          <p>Casa Viva Premium<br>Kwanza Homes<br>Ilha Prime<br>Benguela Living<br>Talatona Estates<br>Lubango Imobiliária<br>Kilamba Casa<br>Cabinda Realty<br>Huambo Estates</p>
+        </div>
+        <div class="name-group">
+          <h3>Consultores</h3>
+          <p>Ana Silva<br>Marta Ferreira<br>Pedro Santos<br>Rui Costa<br>Sofia Almeida<br>Tiago Rocha</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <p class="cta-copy">
+      Publicar é gratuito e leva menos de cinco minutos. Preenches os dados, juntas as
+      fotografias e nós mostramos a casa a quem está a procurar.
+    </p>
+    <div class="cta-card">
+      <h2 id="cta-title">Anuncia a tua casa</h2>
+      <p>Um anúncio claro, com fotografias reais e contacto directo.</p>
+      <a class="card-action" href="/anunciar">Começar agora</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <svg class="scallops" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#e9edf3" d="M0 24V12A50 12 0 0 0 100 12A50 12 0 0 0 200 12A50 12 0 0 0 300 12A50 12 0 0 0 400 12A50 12 0 0 0 500 12A50 12 0 0 0 600 12A50 12 0 0 0 700 12A50 12 0 0 0 800 12A50 12 0 0 0 900 12A50 12 0 0 0 1000 12A50 12 0 0 0 1100 12A50 12 0 0 0 1200 12V24Z"/>
+    </svg>
+    <div class="footer-card">
+      <div class="footer-main">
+        <div class="footer-sign">
+          <h2>Até à próxima visita.</h2>
+          <p>A Casa Viva é feita em Luanda, para quem procura casa em Angola. Se tiveres uma dúvida, escreve-nos — respondemos no dia seguinte.</p>
+        </div>
+        <div class="footer-address">
+          <div class="stamp">
+            <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=200&amp;h=267&amp;q=80" alt="" loading="lazy">
+          </div>
+          <ul>
+            <li><a href="mailto:ola@casaviva.example">ola@casaviva.example</a></li>
+            <li><a href="tel:+244900000000">+244 900 000 000</a></li>
+            <li><a href="/contacto">Talatona, Luanda</a></li>
+            <li><a href="/contacto">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="imprint">© 2026 Casa Viva. Fotografias de imóveis: Unsplash.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-menu" id="mobileMenu" data-open="false">
+  <button class="menu-close" id="menuClose" type="button">Fechar</button>
+  <nav aria-label="Menu principal">
+    <a href="/imoveis">Imóveis</a>
+    <a href="/imobiliarias">Imobiliárias</a>
+    <a href="/agentes">Agentes</a>
+    <a href="/blog">Blog</a>
+    <a class="menu-action" href="/anunciar">Anunciar imóvel</a>
+  </nav>
+</div>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var railWrap = document.getElementById('railWrap');
+
+    function onScroll() {
+      var docked = window.scrollY >= window.innerHeight / 2 - 32;
+      railWrap.classList.toggle('is-docked', docked);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-img'));
+    var current = 0;
+    var timer = null;
+
+    function startSlides() {
+      if (timer || reduce.matches || document.hidden || slides.length < 2) return;
+      timer = window.setInterval(function () {
+        slides[current].classList.remove('is-active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('is-active');
+      }, 6000);
+    }
+    function stopSlides() {
+      if (timer) { window.clearInterval(timer); timer = null; }
+    }
+    document.addEventListener('visibilitychange', function () {
+      document.hidden ? stopSlides() : startSlides();
+    });
+    startSlides();
+
+    var row = document.getElementById('homesRow');
+    var progress = document.getElementById('rowProgress');
+    var prev = document.getElementById('rowPrev');
+    var next = document.getElementById('rowNext');
+
+    function updateProgress() {
+      var max = row.scrollWidth - row.clientWidth;
+      var ratio = max > 0 ? row.scrollLeft / max : 0;
+      progress.style.width = (16 + ratio * 84) + '%';
+    }
+    row.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    prev.addEventListener('click', function () { row.scrollBy({ left: -312, behavior: 'smooth' }); });
+    next.addEventListener('click', function () { row.scrollBy({ left: 312, behavior: 'smooth' }); });
+
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    row.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch') return;
+      down = true; moved = false; startX = e.clientX; startLeft = row.scrollLeft;
+    });
+    row.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) {
+        moved = true;
+        row.classList.add('is-dragging');
+        row.setPointerCapture(e.pointerId);
+        row.scrollLeft = startLeft - dx;
+      }
+    });
+    function endDrag() {
+      if (!down) return;
+      down = false;
+      row.classList.remove('is-dragging');
+    }
+    row.addEventListener('pointerup', endDrag);
+    row.addEventListener('pointercancel', endDrag);
+    row.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); moved = false; }
+    }, true);
+
+    var statements = Array.prototype.slice.call(document.querySelectorAll('.statement'));
+    var shots = Array.prototype.slice.call(document.querySelectorAll('.feature-shot'));
+    var markers = Array.prototype.slice.call(document.querySelectorAll('.step-marker'));
+
+    function setStep(index) {
+      statements.forEach(function (el) { el.classList.toggle('is-active', +el.dataset.step === index); });
+      shots.forEach(function (el) { el.classList.toggle('is-active', +el.dataset.step === index); });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setStep(+entry.target.dataset.index);
+        });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      markers.forEach(function (m) { io.observe(m); });
+    } else {
+      setStep(0);
+    }
+
+    var menu = document.getElementById('mobileMenu');
+    var menuBtn = document.getElementById('menuBtn');
+    var menuClose = document.getElementById('menuClose');
+
+    function setMenu(open) {
+      menu.dataset.open = open ? 'true' : 'false';
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) menuClose.focus();
+    }
+    menuBtn.addEventListener('click', function () { setMenu(true); });
+    menuClose.addEventListener('click', function () { setMenu(false); menuBtn.focus(); });
+    menu.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.dataset.open === 'true') { setMenu(false); menuBtn.focus(); }
+    });
+
+    reduce.addEventListener('change', function () {
+      if (reduce.matches) stopSlides(); else startSlides();
+    });
+  })();
+</script>
+</body>
+</html>

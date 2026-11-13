@@ -1,138 +1,176 @@
-import Image from "next/image";
-import Link from "next/link";
-import { BLOG_POSTS, BLOG_TOP3 } from "../../src/blogData";
+"use client";
+import { useEffect, useMemo, useState } from "react";
 
-export const metadata = {
-  title: "Blog — guias imobiliários em Angola | casas.ao",
-  description: "Guias práticos de compra e arrendamento em Angola: créditos, documentação, zonas e tendências do mercado imobiliário.",
-  alternates: { canonical: "/blog" },
-};
+const HERO_BG =
+  "linear-gradient(120deg, rgba(7,149,214,.92), rgba(6,120,175,.92)), url('https://images.unsplash.com/photo-1449844908441-8829872d2607?w=1600') center/cover";
 
-const fmtShort = (iso) => {
-  const d = new Date(iso + "T12:00:00");
-  const m = d.toLocaleDateString("pt-PT", { month: "short" }).replace(".", "");
-  return d.getDate() + " " + m.charAt(0).toUpperCase() + m.slice(1);
-};
+export default function BlogPage() {
+  const [posts, setPosts] = useState([]);
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("");
+  const [sort, setSort] = useState("recentes");
 
-export default async function BlogPage({ searchParams }) {
-  const sp = await searchParams;
-  const q = (sp?.q || "").toString().trim();
-  const cat = (sp?.categoria || "").toString();
+  useEffect(() => {
+    fetch("/api/blog")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.posts) setPosts(data.posts);
+      })
+      .catch(() => {});
+  }, []);
 
-  const norm = (s) => s.normalize("NFD").replace(/\p{Diacritic}+/gu, "").toLowerCase();
+  const cats = useMemo(() => {
+    const vistas = [];
+    const ordenados = [...posts].sort((a, b) =>
+      String(b.criado_em || "").localeCompare(String(a.criado_em || ""))
+    );
+    for (const p of ordenados) {
+      if (p.cat && !vistas.includes(p.cat)) vistas.push(p.cat);
+    }
+    return vistas;
+  }, [posts]);
 
-  const posts = BLOG_POSTS
-    .filter((p) => !cat || p.category === cat)
-    .filter((p) => !q || norm(p.title + " " + p.excerpt + " " + p.tags.join(" ") + " " + p.author).includes(norm(q)))
-    .sort((a, b) => b.date.localeCompare(a.date));
+  const filtrados = useMemo(() => {
+    const termo = q.trim().toLowerCase();
+    let lista = posts.filter((p) => {
+      if (termo) {
+        const alvo = `${p.titulo || ""} ${p.excerpt || ""} ${p.autor || ""}`.toLowerCase();
+        if (!alvo.includes(termo)) return false;
+      }
+      if (cat && p.cat !== cat) return false;
+      return true;
+    });
 
-  const destaque = !cat && !q ? posts.find((p) => p.featured) : null;
-  const resto = posts.filter((p) => p !== destaque);
+    lista = [...lista];
+    if (sort === "antigos") {
+      lista.sort((a, b) => String(a.criado_em || "").localeCompare(String(b.criado_em || "")));
+    } else if (sort === "az") {
+      lista.sort((a, b) => (String(a.titulo) < String(b.titulo) ? -1 : String(a.titulo) > String(b.titulo) ? 1 : 0));
+    } else if (sort === "za") {
+      lista.sort((a, b) => (String(b.titulo) < String(a.titulo) ? -1 : String(b.titulo) > String(a.titulo) ? 1 : 0));
+    } else {
+      lista.sort((a, b) => String(b.criado_em || "").localeCompare(String(a.criado_em || "")));
+    }
+    return lista;
+  }, [posts, q, cat, sort]);
 
-  const cats = ["Mercado", "Guias", "Financiamento", "Legal", "Dicas"];
-  const catParams = (c) =>
-    "/blog?" + [q ? "q=" + encodeURIComponent(q) : "", c ? "categoria=" + encodeURIComponent(c) : ""].filter(Boolean).join("&");
-  const maisLidos = BLOG_TOP3.map((id) => BLOG_POSTS.find((p) => p.id === id)).filter(Boolean);
+  const limpar = () => {
+    setQ("");
+    setCat("");
+    setSort("recentes");
+  };
 
   return (
     <>
-      <section className="blhero" id="blog" aria-labelledby="blogTitle">
-        <div className="container">
-          <h1 id="blogTitle">Ideias e guias sobre o mercado imobiliário em Angola</h1>
-          <p>Dados de mercado, checklists práticos e legalidade — tudo em linguagem simples, por quem conhece o terreno.</p>
+      <section className="text-white" style={{ background: HERO_BG }}>
+        <div className="max-w-page mx-auto px-6 py-12">
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">Blog Casas.ao</h1>
+          <p className="text-[15px] opacity-90 mt-2">
+            <span className="font-bold">{filtrados.length}</span> artigos — dicas, novidades e tendências do
+            mercado imobiliário.
+          </p>
         </div>
       </section>
-      <section className="container blwrap">
-        <div className="blmain">
-          <div className="blbar">
-            <form className="blform" role="search" action="/blog" method="get">
-              <label className="sr-only" htmlFor="blogQ">Pesquisar artigos</label>
-              <input id="blogQ" type="search" name="q" defaultValue={q} placeholder="Pesquisar por título, tema ou autor…" />
-              {cat && <input type="hidden" name="categoria" value={cat} />}
-              <button type="submit">Pesquisar</button>
-            </form>
-            <nav className="blchips" aria-label="Categorias">
-              <Link className="blchip" aria-current={cat === "" ? "true" : undefined} href={catParams("")}>Todos</Link>
-              {cats.map((c) => (
-                <Link className="blchip" key={c} aria-current={cat === c ? "true" : undefined} href={catParams(c)}>{c}</Link>
-              ))}
-            </nav>
-            {(q || cat) && (
-              <p className="bconta" aria-live="polite">
-                {cat}{cat && q ? " + " : ""}{q ? `"${q}"` : ""} · {posts.length} artigo{posts.length === 1 ? "" : "s"} ·{" "}
-                <Link href="/blog">limpar filtros</Link>
-              </p>
-            )}
-          </div>
 
-          {destaque && (
-            <Link className="bfeat" href={"/blog/" + destaque.id}>
-              <span className="bfeat-img">
-                <Image src={destaque.img} alt="" width={640} height={420} />
-              </span>
-              <span className="bfeat-body">
-                <span className="bmeta">
-                  <span className={"bchip bchip-" + destaque.category.toLowerCase()}>{destaque.category}</span>
-                  <span>{fmtShort(destaque.date)} · {destaque.minutes} min</span>
-                  <span>{destaque.author}</span>
-                </span>
-                <h2 className="bfeat-t">{destaque.title}</h2>
-                <span className="bfeat-ex">{destaque.excerpt}</span>
-                <span className="bbliga">Ler a análise completa →</span>
-              </span>
-            </Link>
+      <section className="py-16">
+        <div className="max-w-page mx-auto px-6">
+          {cats.length > 0 && (
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="sticky top-0 z-40 bg-white border-b border-line shadow-sm"
+            >
+              <div className="flex items-center gap-1.5 py-2">
+                <div className="relative flex-1 min-w-[180px] border border-line rounded-md px-3 flex items-center">
+                  <i className="ph ph-magnifying-glass text-primary text-lg"></i>
+                  <input
+                    type="text"
+                    name="q"
+                    value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    placeholder="Pesquisar artigos..."
+                    className="w-full py-2 pl-2.5 text-sm outline-none"
+                  />
+                </div>
+                <div className="flex items-center gap-1 border border-line rounded-md px-2">
+                  <i className="ph ph-bookmark-simple text-primary text-lg"></i>
+                  <select
+                    name="cat"
+                    value={cat}
+                    onChange={(e) => setCat(e.target.value)}
+                    className="py-2 pl-1 pr-2 text-sm outline-none bg-transparent min-w-[150px] max-sm:min-w-[110px]"
+                  >
+                    <option value="">Todas as categorias</option>
+                    {cats.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex items-center gap-1 border border-line rounded-md px-2 max-sm:hidden">
+                  <i className="ph ph-sort-descending text-primary text-lg"></i>
+                  <select
+                    name="sort"
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value)}
+                    className="py-2 pl-1 pr-2 text-sm outline-none bg-transparent"
+                  >
+                    <option value="recentes">Mais recentes</option>
+                    <option value="antigos">Mais antigos</option>
+                    <option value="az">A-Z</option>
+                    <option value="za">Z-A</option>
+                  </select>
+                </div>
+                <button className="btn btn-primary !px-4 !py-2 text-[13px] flex-shrink-0" type="submit">
+                  <i className="ph ph-funnel"></i> <span className="max-sm:hidden">Filtrar</span>
+                </button>
+                {(q || cat || sort !== "recentes") && (
+                  <button type="button" onClick={limpar} className="btn btn-ghost !px-4 !py-2 text-[13px] flex-shrink-0">
+                    <i className="ph ph-x"></i> <span className="max-sm:hidden">Limpar</span>
+                  </button>
+                )}
+              </div>
+            </form>
           )}
 
-          <div className="blgrid">
-            {resto.map((p) => (
-              <Link className="bpcard" href={"/blog/" + p.id} key={p.id}>
-                <span className="bpcard-img">
-                  <Image src={p.img} alt="" width={400} height={240} loading="lazy" />
-                </span>
-                <span className="bpcard-body">
-                  <span className="bmeta">
-                    <span className={"bchip bchip-" + p.category.toLowerCase()}>{p.category}</span>
-                    <span>{fmtShort(p.date)} · {p.minutes} min</span>
-                  </span>
-                  <span className="bpcard-t">{p.title}</span>
-                  <span className="bpcard-ex">{p.excerpt}</span>
-                  <span className="bpcard-ler">Ler artigo →</span>
-                </span>
-              </Link>
-            ))}
-            {posts.length === 0 && (
-              <p className="prop-note" aria-live="polite">Nenhum artigo encontrado — tenta outra pesquisa.</p>
-            )}
-          </div>
-        </div>
-
-        <aside className="blaside">
-          <div className="basidesc">
-            <h4>Assine e não perca nada</h4>
-            <form className="bnewsform" action="/blog" method="get">
-              <p>Um email por semana com o essencial: novos dados de preços, guias e alterações legais. Sem spam.</p>
-              <label className="sr-only" htmlFor="bnewsEmail">E-mail</label>
-              <input id="bnewsEmail" type="email" name="email" placeholder="O teu melhor email" required />
-              <button type="submit">Subscrever</button>
-              <small>Resumo semanal do mercado.</small>
-            </form>
-          </div>
-          <div className="basidesc">
-            <h4>Mais lidos</h4>
-            <div className="bltop">
-              {maisLidos.map((p) => (
-                <Link href={"/blog/" + p.id} key={p.id}>
-                  <span className="num">{maisLidos.indexOf(p) + 1}</span>
-                  <span>{p.title}</span>
-                </Link>
+          {filtrados.length > 0 ? (
+            <div className="grid md:grid-cols-3 gap-7">
+              {filtrados.map((p) => (
+                <a
+                  key={p.id}
+                  href={`/blog/${p.id}`}
+                  className="bg-white border border-line rounded-md overflow-hidden transition block"
+                >
+                  <div className="aspect-[16/10] overflow-hidden bg-slate-200">
+                    {p.img && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={p.img}
+                        alt={p.titulo}
+                        className="w-full h-full object-cover transition duration-500 hover:scale-105"
+                      />
+                    )}
+                  </div>
+                  <div className="p-5">
+                    <span className="inline-block text-[11px] font-bold text-primary uppercase tracking-widest mb-2">
+                      {p.cat}
+                    </span>
+                    <h3 className="text-[17px] font-bold mb-2 leading-snug">{p.titulo}</h3>
+                    <p className="text-sm text-muted leading-relaxed">{p.excerpt}</p>
+                    <div className="text-xs text-muted mt-3.5 flex items-center gap-3 flex-wrap">
+                      <span className="inline-flex items-center gap-1"><i className="ph ph-user"></i> {p.autor}</span>
+                      <span className="inline-flex items-center gap-1"><i className="ph ph-calendar"></i> {p.data}</span>
+                      <span className="inline-flex items-center gap-1"><i className="ph ph-clock"></i> {p.leitura}</span>
+                    </div>
+                  </div>
+                </a>
               ))}
             </div>
-          </div>
-          <div className="basidesc">
-            <h4>Sobre o blog</h4>
-            <p className="bas-prof">O blog do casas.ao reúne a equipa de dados, agentes e jurídico — a escrever uma vez por semana sobre o mercado nacional.</p>
-          </div>
-        </aside>
+          ) : (
+            <div className="text-center py-20 px-6 bg-white border border-dashed border-line rounded-md text-muted">
+              <h3 className="text-lg text-ink mb-1.5">Nenhum artigo encontrado</h3>
+              <p>Tente outra pesquisa ou limpe os filtros.</p>
+            </div>
+          )}
+        </div>
       </section>
     </>
   );

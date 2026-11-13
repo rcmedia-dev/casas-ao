@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Viva — Redesign da home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+  :root{
+    --primary:#0795d6;
+    --primary-dark:#0678af;
+    --primary-deep:#075e86;
+    --accent:#f6bd05;
+    --accent-dark:#d9a304;
+    --orange:#f57025;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --muted-2:#526077;
+    --line:#e2e8f0;
+    --line-soft:#eef2f7;
+    --body:#f8fafc;
+    --white:#fff;
+    --radius:10px;
+    --radius-card:12px;
+    --radius-panel:18px;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+    --shadow-card:0 4px 16px rgba(15,23,42,.06);
+    --shadow-lg:0 24px 48px -20px rgba(15,23,42,.22);
+    --page:1240px;
+    --gutter:clamp(20px,4vw,24px);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--body);color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  ::selection{background:rgba(7,149,214,.18)}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
+  .skip{
+    position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;
+    padding:10px 16px;border-radius:8px;font-size:13px;transition:top .2s;
+  }
+  .skip:focus{top:12px}
+  .container{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:42px;padding:0 18px;border:1px solid transparent;border-radius:8px;
+    font-size:13.5px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;
+    transition:background-color .2s,color .2s,border-color .2s,transform .15s,box-shadow .2s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+  .btn-accent{background:var(--accent);color:var(--ink)}
+  .btn-accent:hover{background:var(--accent-dark)}
+  .btn i{font-size:16px}
+  .text-link{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14px;font-weight:600;color:var(--primary);
+  }
+  .text-link i{transition:transform .2s var(--ease)}
+  .text-link:hover i{transform:translateX(4px)}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+    transition:box-shadow .25s;
+  }
+  .site-header.is-scrolled{box-shadow:0 10px 30px -20px rgba(15,23,42,.35)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .brand-mark{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--orange));color:#fff;font-size:19px;
+    box-shadow:0 4px 12px -4px rgba(245,112,37,.5);
+  }
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav-link{
+    position:relative;display:inline-flex;align-items:center;gap:4px;
+    font-size:14.5px;font-weight:500;color:#334155;transition:color .2s;
+  }
+  .nav-link:hover{color:var(--primary)}
+  .nav-link.is-active{color:var(--primary);font-weight:600}
+  .nav-link i{font-size:11px;color:#94a3b8;transition:transform .2s}
+  .nav-item{position:relative}
+  .nav-item:hover>.nav-link i{transform:rotate(180deg)}
+  .nav-menu{
+    position:absolute;left:-10px;top:100%;padding-top:12px;
+    opacity:0;visibility:hidden;transform:translateY(6px);
+    transition:opacity .18s,transform .18s,visibility .18s;z-index:60;
+  }
+  .nav-item:hover .nav-menu,.nav-item:focus-within .nav-menu{opacity:1;visibility:visible;transform:none}
+  .nav-menu-inner{
+    min-width:214px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 18px 40px -16px rgba(15,23,42,.28);padding:6px;
+  }
+  .nav-menu a{
+    display:block;padding:10px 12px;border-radius:7px;font-size:13.5px;color:#475569;
+    transition:background-color .15s,color .15s;
+  }
+  .nav-menu a:hover{background:var(--body);color:var(--primary)}
+  .header-actions{display:flex;align-items:center;gap:10px}
+  .header-login{height:40px}
+  .menu-btn{
+    display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink);font-size:20px;place-items:center;cursor:pointer;
+    transition:border-color .2s,color .2s;
+  }
+  .menu-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;isolation:isolate;overflow:hidden;color:#fff;
+    padding:92px 0 82px;text-align:center;
+  }
+  .hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(180deg,rgba(8,20,35,.62) 0%,rgba(8,20,35,.5) 46%,rgba(8,20,35,.8) 100%),
+      radial-gradient(70% 80% at 50% 42%,rgba(8,20,35,.1),rgba(8,20,35,.42));
+  }
+  .hero h1{
+    margin:0;font-size:clamp(2.35rem,4.7vw,3.9rem);line-height:1.05;
+    font-weight:800;letter-spacing:-.04em;text-wrap:balance;
+    text-shadow:0 2px 24px rgba(4,12,24,.25);
+  }
+  .hero h1 .dot{color:var(--accent)}
+  .hero-sub{
+    max-width:580px;margin:18px auto 0;font-size:clamp(1rem,1.3vw,1.125rem);
+    line-height:1.6;color:rgba(255,255,255,.84);
+  }
+
+  .search-card{
+    max-width:980px;margin:34px auto 0;padding:10px;text-align:left;
+    background:#fff;border-radius:14px;color:var(--ink);
+    box-shadow:0 34px 80px -28px rgba(2,12,27,.65),0 2px 6px rgba(2,12,27,.08);
+  }
+  .search-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 10px}
+  .tabs{display:inline-flex;gap:2px;padding:4px;background:#f1f5f9;border-radius:9px}
+  .tab{
+    border:0;background:transparent;border-radius:7px;padding:8px 18px;
+    font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;
+    transition:background-color .2s,color .2s,box-shadow .2s;
+  }
+  .tab[aria-selected="true"]{background:#fff;color:var(--primary);box-shadow:0 1px 4px rgba(15,23,42,.14)}
+  .tab:hover{color:var(--primary)}
+  .search-form{display:grid;grid-template-columns:1.35fr 1fr 1fr auto;gap:8px;align-items:end}
+  .field label{
+    display:block;margin:0 0 6px 2px;font-size:10.5px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  }
+  .control{position:relative}
+  .control input,.control select{
+    width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:500;
+    outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .control input{cursor:text}
+  .control select{padding-right:38px}
+  .control input::placeholder{color:#94a3b8;font-weight:400}
+  .control input:focus,.control select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(7,149,214,.12)}
+  .control>i{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--muted);pointer-events:none}
+  .search-submit{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:48px;padding:0 26px;border:0;border-radius:8px;background:var(--primary);color:#fff;
+    font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;
+    transition:background-color .2s,transform .15s;
+  }
+  .search-submit:hover{background:var(--primary-dark)}
+  .search-submit:active{transform:translateY(1px)}
+  .search-submit i{font-size:17px}
+  .spin{animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .hero-trust{
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    gap:10px 22px;margin-top:22px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.82);
+  }
+  .hero-trust span{display:inline-flex;align-items:center;gap:7px}
+  .hero-trust i{font-size:15px;color:var(--accent)}
+  .hero-trust .sep{width:1px;height:14px;background:rgba(255,255,255,.24)}
+
+  /* ---------- sections ---------- */
+  .section{padding:100px 0}
+  .section-white{background:#fff}
+  .section-head{max-width:640px;margin:0 auto 52px;text-align:center}
+  .eyebrow{
+    display:inline-block;font-size:11.5px;font-weight:800;line-height:1;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--primary);
+  }
+  .section-head h2,.panel h2{
+    margin:12px 0 0;font-size:clamp(1.85rem,3.3vw,2.5rem);line-height:1.1;
+    font-weight:800;letter-spacing:-.035em;text-wrap:balance;
+  }
+  .section-head p{margin:14px auto 0;max-width:520px;font-size:15px;line-height:1.65;color:var(--muted)}
+  .section-more{display:flex;justify-content:center;margin-top:40px}
+
+  /* ---------- property card ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .p-card{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);color:var(--ink);
+    transition:transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s;
+  }
+  .p-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#cbd5e1}
+  .p-link{display:flex;flex-direction:column;flex:1;min-height:0}
+  .p-media{position:relative;aspect-ratio:1.55;overflow:hidden;background:#e2e8f0}
+  .p-media>img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .p-card:hover .p-media>img{transform:scale(1.045)}
+  .badge{
+    position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:5px;
+    padding:5px 10px;border-radius:6px;background:var(--primary);color:#fff;
+    font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    box-shadow:0 2px 8px rgba(0,0,0,.18);
+  }
+  .fav{
+    position:absolute;top:12px;right:12px;z-index:3;display:grid;place-items:center;
+    width:38px;height:38px;border:1px solid rgba(255,255,255,.7);border-radius:50%;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(6px);color:var(--ink);
+    font-size:16px;cursor:pointer;transition:color .2s,transform .2s;
+  }
+  .fav:hover{color:#e11d48;transform:scale(1.06)}
+  .fav.is-active{color:#e11d48}
+  .p-overlay{
+    position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;align-items:center;
+    justify-content:space-between;gap:10px;padding:36px 16px 12px;color:rgba(255,255,255,.92);
+    font-size:11.5px;background:linear-gradient(to top,rgba(4,12,24,.82),transparent);
+  }
+  .p-overlay span{display:inline-flex;align-items:center;gap:5px;min-width:0}
+  .p-overlay span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .p-overlay i{font-size:12px;flex:none}
+  .p-body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+  .p-tags{
+    font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .p-title{
+    margin:7px 0 4px;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.025em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .p-addr{display:flex;align-items:center;gap:5px;font-size:13.5px;color:var(--muted)}
+  .p-addr i{font-size:14px;flex:none}
+  .p-features{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;
+    margin-top:auto;padding-top:16px;border-top:1px solid var(--line-soft);
+  }
+  .p-body .p-features{margin-top:16px}
+  .p-feature{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted-2)}
+  .p-feature i{font-size:16px;color:var(--primary);flex:none}
+  .p-footer{
+    position:relative;display:flex;align-items:center;height:54px;overflow:hidden;
+    background:#252a31;margin-top:auto;
+  }
+  .p-tag{
+    position:absolute;inset:0 auto 0 0;z-index:1;display:flex;align-items:center;
+    width:38%;padding-left:18px;background:var(--primary);color:#fff;
+    font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    clip-path:polygon(0 0,100% 0,86% 100%,0 100%);
+  }
+  .p-price{display:flex;align-items:center;margin-left:auto;padding-right:20px;color:#fff;min-width:0}
+  .p-price strong{font-size:15.5px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .p-price small{
+    margin-left:5px;font-size:9.5px;font-weight:600;letter-spacing:.05em;
+    text-transform:uppercase;color:#cbd5e1;white-space:nowrap;
+  }
+
+  /* ---------- agents ---------- */
+  .agents{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .agent{
+    position:relative;display:flex;align-items:center;gap:13px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);
+    padding:18px;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s;
+  }
+  .agent:hover{transform:translateY(-4px);border-color:#cbd5e1;box-shadow:var(--shadow-card)}
+  .agent img{width:60px;height:60px;border-radius:10px;object-fit:cover;flex:none;background:#e2e8f0}
+  .agent-body{min-width:0;padding-right:16px}
+  .agent h3{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .agent .role{
+    margin-top:2px;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .agent .meta{
+    display:flex;align-items:center;gap:5px;margin-top:5px;
+    font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .agent .meta i{font-size:13px;flex:none}
+  .agent .go{
+    position:absolute;top:14px;right:14px;display:grid;place-items:center;
+    width:26px;height:26px;border-radius:50%;background:var(--body);color:var(--muted);
+    font-size:12px;opacity:0;transform:translateX(-4px);
+    transition:opacity .22s,transform .22s,background-color .22s,color .22s;
+  }
+  .agent:hover .go{opacity:1;transform:none;background:var(--primary);color:#fff}
+
+  /* ---------- agencies ---------- */
+  .agencies{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .agency{
+    display:flex;flex-direction:column;gap:15px;padding:24px;background:#fff;
+    border:1px solid var(--line);border-radius:var(--radius-card);
+    transition:transform .25s var(--ease),border-color .25s,box-shadow .25s;
+  }
+  .agency:hover{transform:translateY(-4px);border-color:#cbd5e1;box-shadow:var(--shadow-card)}
+  .agency-top{display:flex;align-items:center;gap:13px}
+  .agency-logo{
+    width:54px;height:54px;border-radius:12px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--orange));color:#fff;
+    font-size:21px;font-weight:800;box-shadow:0 6px 14px -6px rgba(245,112,37,.55);
+  }
+  .agency h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.02em}
+  .agency .city{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12.5px;color:var(--muted)}
+  .agency .city i{font-size:13px}
+  .agency>p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+  .agency-stats{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding-top:14px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted);
+  }
+  .agency-stats .count{display:inline-flex;align-items:center;gap:6px}
+  .agency-stats .count i{font-size:14px}
+  .agency-stats .count strong{color:var(--primary);font-weight:800}
+  .rating{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ink)}
+  .rating i{font-size:13px;color:var(--accent)}
+  .rating small{font-size:11.5px;font-weight:500;color:var(--muted)}
+  .agency-actions{display:flex;gap:8px;margin-top:auto}
+  .agency-actions .btn{flex:1;height:40px;font-size:12.5px}
+  .agency-actions .btn i{font-size:14px}
+
+  /* ---------- how it works ---------- */
+  .panel{position:relative;overflow:hidden;border-radius:var(--radius-panel);color:#fff;isolation:isolate}
+  .panel::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(62% 76% at 86% 12%,rgba(255,255,255,.22),transparent 62%);
+  }
+  .how-panel{
+    display:grid;grid-template-columns:1.02fr .98fr;
+    background:linear-gradient(135deg,var(--orange) 0%,#f6a805 52%,var(--accent) 100%);
+    box-shadow:0 34px 70px -34px rgba(245,112,37,.55);
+  }
+  .how-copy{padding:56px}
+  .how-copy .eyebrow{color:rgba(255,255,255,.88)}
+  .how-copy h2{margin-top:12px;color:#fff}
+  .steps{display:flex;flex-direction:column;gap:22px;margin-top:30px}
+  .step{display:flex;gap:14px}
+  .step-num{
+    display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:10px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+    font-size:14px;font-weight:800;
+  }
+  .step h3{margin:2px 0 0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .step p{margin:3px 0 0;max-width:40ch;font-size:14px;line-height:1.55;color:rgba(255,255,255,.86)}
+  .how-copy .btn{margin-top:30px;box-shadow:0 10px 24px -10px rgba(6,78,109,.65)}
+  .how-visual{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:44px 48px 38px;
+  }
+  .how-card{width:min(340px,100%);transform:rotate(-2deg);transition:transform .35s var(--ease);filter:drop-shadow(0 30px 40px rgba(74,28,0,.3))}
+  .how-card:hover{transform:rotate(0)}
+  .how-visual .caption{
+    margin-top:20px;padding:5px 12px;border-radius:999px;
+    background:rgba(255,255,255,.45);font-size:12px;font-style:italic;color:#5a3300;
+  }
+
+  /* ---------- cta ---------- */
+  .cta-panel{
+    display:grid;grid-template-columns:1.08fr .92fr;
+    background:linear-gradient(135deg,var(--primary-deep) 0%,var(--primary) 58%,#0aa6e8 100%);
+    box-shadow:0 34px 70px -34px rgba(7,94,134,.6);
+  }
+  .cta-copy{padding:56px}
+  .cta-copy .eyebrow{color:var(--accent)}
+  .cta-copy h2{margin-top:12px;color:#fff}
+  .cta-copy p{margin:14px 0 0;max-width:46ch;font-size:15px;line-height:1.65;color:rgba(255,255,255,.86)}
+  .cta-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+  .cta-actions .btn{height:48px;padding:0 24px;font-size:14px;box-shadow:0 12px 26px -12px rgba(0,0,0,.4)}
+  .cta-checks{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.92)}
+  .cta-checks span{display:inline-flex;align-items:center;gap:6px}
+  .cta-checks i{font-size:15px;color:var(--accent)}
+  .cta-visual{display:flex;align-items:center;justify-content:center;padding:40px}
+  .preview{
+    width:min(312px,100%);overflow:hidden;background:#fff;border-radius:12px;color:var(--ink);
+    transform:rotate(2deg);box-shadow:0 34px 60px -22px rgba(3,25,40,.6);
+  }
+  .preview-media{position:relative;aspect-ratio:1.8;background:#e2e8f0}
+  .preview-media img{width:100%;height:100%;object-fit:cover}
+  .preview-tag{
+    position:absolute;top:12px;left:12px;padding:4px 9px;border-radius:5px;
+    background:var(--orange);color:#fff;font-size:9.5px;font-weight:800;
+    letter-spacing:.07em;text-transform:uppercase;
+  }
+  .preview-body{padding:16px 18px 18px}
+  .preview-body .kind{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--primary)}
+  .preview-body h3{margin:5px 0 3px;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .preview-body .addr{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted)}
+  .preview-body .mini-feats{display:flex;gap:14px;margin-top:10px;font-size:11px;color:var(--muted)}
+  .preview-body .mini-feats span{display:inline-flex;align-items:center;gap:4px}
+  .preview-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .preview-foot strong{font-size:14.5px;color:var(--primary);font-variant-numeric:tabular-nums}
+  .preview-foot small{font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-left:4px}
+  .preview-foot .publish{padding:4px 9px;border-radius:5px;background:var(--orange);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+
+  /* ---------- footer ---------- */
+  .site-footer{background:#0b1526;color:#cbd5e1;padding:72px 0 30px}
+  .newsletter{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding-bottom:38px;margin-bottom:46px;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .newsletter h4{margin:0;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .newsletter p{margin:5px 0 0;font-size:13px;color:rgba(255,255,255,.62)}
+  .newsletter form{display:flex;gap:8px;flex:1;max-width:440px;min-width:320px;justify-content:flex-end}
+  .newsletter input{
+    flex:1;min-width:190px;height:46px;padding:0 15px;border:1px solid rgba(255,255,255,.16);
+    border-radius:8px;background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-size:13px;outline:none;
+    transition:border-color .2s,background-color .2s;
+  }
+  .newsletter input::placeholder{color:#94a3b8}
+  .newsletter input:focus{border-color:var(--accent);background:rgba(255,255,255,.1)}
+  .newsletter .btn{height:46px;font-size:13px}
+  .subscribed{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:14px;font-weight:600}
+  .subscribed i{font-size:18px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+  .footer-brand .brand{color:#fff;margin-bottom:13px}
+  .footer-brand p{margin:0;max-width:310px;font-size:13.5px;line-height:1.65;color:rgba(255,255,255,.62)}
+  .footer-col h4{
+    margin:0 0 14px;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:#fff;
+  }
+  .footer-col a{
+    display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,255,.66);
+    transition:color .18s;
+  }
+  .footer-col a:hover{color:#fff}
+  .footer-bottom{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    margin-top:52px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);
+    font-size:12px;color:rgba(255,255,255,.45);
+  }
+  .footer-bottom .made{display:inline-flex;align-items:center;gap:5px}
+  .footer-bottom .made i{font-size:12px;color:var(--accent)}
+
+  /* ---------- drawer ---------- */
+  .drawer{position:fixed;inset:0;z-index:80;display:none}
+  .drawer[data-open="true"]{display:block}
+  .drawer-overlay{position:absolute;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(3px)}
+  .drawer-panel{
+    position:absolute;top:0;right:0;bottom:0;width:320px;max-width:86vw;
+    display:flex;flex-direction:column;background:#fff;box-shadow:-20px 0 60px rgba(15,23,42,.25);
+  }
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 20px;border-bottom:1px solid var(--line)}
+  .drawer-head strong{font-size:17px;font-weight:800}
+  .drawer-close{width:40px;height:40px;border:0;border-radius:8px;background:transparent;font-size:22px;cursor:pointer;color:var(--ink)}
+  .drawer-close:hover{background:var(--body)}
+  .drawer nav{flex:1;overflow:auto;padding:14px 20px}
+  .drawer nav a{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 10px;border-bottom:1px solid var(--line-soft);
+    font-size:15px;font-weight:500;color:#334155;
+  }
+  .drawer nav a:hover{color:var(--primary)}
+  .drawer nav a i{font-size:13px;color:#94a3b8}
+  .drawer-foot{padding:20px;border-top:1px solid var(--line)}
+  .drawer-foot .btn{width:100%}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1120px){
+    .nav{gap:20px}
+    .header-actions .header-login{display:none}
+  }
+  @media (max-width:1024px){
+    .nav{display:none}
+    .header-cta{display:none}
+    .menu-btn{display:grid}
+    .section{padding:88px 0}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .agents{grid-template-columns:repeat(2,1fr)}
+    .agencies{grid-template-columns:repeat(2,1fr)}
+    .how-panel{grid-template-columns:1fr}
+    .how-copy{padding:44px}
+    .how-visual{padding:0 44px 46px}
+    .how-card{width:min(320px,100%)}
+    .cta-panel{grid-template-columns:1fr}
+    .cta-copy{padding:44px}
+    .cta-visual{display:none}
+  }
+  @media (max-width:860px){
+    .search-form{grid-template-columns:1fr 1fr}
+    .search-submit{grid-column:1 / -1;width:100%}
+    .search-top{padding-bottom:8px}
+    .hero{padding:76px 0 70px}
+    .hero-trust{gap:8px 18px}
+    .footer-grid{grid-template-columns:2fr 1fr 1fr;row-gap:36px}
+    .newsletter{flex-direction:column;align-items:flex-start}
+    .newsletter form{width:100%;max-width:none;justify-content:flex-start}
+  }
+  @media (max-width:640px){
+    .section{padding:72px 0}
+    .section-head{margin-bottom:38px}
+    .hero{padding:64px 0 58px}
+    .hero h1{font-size:clamp(2rem,8vw,2.6rem)}
+    .hero-sub{font-size:15px}
+    .search-card{margin-top:26px;padding:10px;border-radius:12px}
+    .tabs{width:100%}
+    .tab{flex:1;text-align:center}
+    .search-form{grid-template-columns:1fr;gap:8px}
+    .search-submit{grid-column:auto}
+    .hero-trust .sep{display:none}
+    .hero-trust span{font-size:11.5px}
+    .cards,.agents,.agencies{grid-template-columns:1fr}
+    .agent{padding:16px}
+    .how-copy{padding:32px 24px}
+    .how-visual{padding:4px 24px 34px}
+    .how-card{width:min(300px,100%)}
+    .cta-copy{padding:32px 24px}
+    .cta-actions{gap:16px}
+    .cta-checks{gap:12px}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .footer-brand{grid-column:1 / -1}
+    .newsletter form{flex-direction:column}
+    .newsletter input{width:100%}
+    .newsletter .btn{width:100%}
+    .footer-bottom{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Casa Viva — página inicial">
+      <span class="brand-mark"><i class="ph ph-house"></i></span>
+      Casa Viva
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <div class="nav-item">
+        <a class="nav-link" href="/imoveis">Imóveis <i class="ph ph-caret-down"></i></a>
+        <div class="nav-menu">
+          <div class="nav-menu-inner">
+            <a href="/imoveis?tipo=todos">Todos os imóveis</a>
+            <a href="/imoveis?tipo=comprar">Para comprar</a>
+            <a href="/imoveis?tipo=arrendar">Para arrendar</a>
+          </div>
+        </div>
+      </div>
+      <a class="nav-link" href="/imobiliarias">Imobiliárias</a>
+      <a class="nav-link" href="/agentes">Agentes</a>
+      <a class="nav-link" href="/contacto">Contactos</a>
+      <a class="nav-link" href="/blog">Blog</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary header-cta" href="/anunciar"><i class="ph ph-plus"></i> Anunciar imóvel</a>
+      <a class="btn btn-ghost header-login" href="/entrar"><i class="ph ph-sign-in"></i> Entrar</a>
+      <button class="menu-btn" type="button" id="menuOpen" aria-label="Abrir menu">
+        <i class="ph ph-list"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&amp;fit=crop&amp;w=2200&amp;q=80" alt="Moradia moderna ao anoitecer" fetchpriority="high">
+    <div class="container">
+      <h1>Encontre o imóvel<br>que chama por si<span class="dot">.</span></h1>
+      <p class="hero-sub">
+        Milhares de imóveis para comprar e arrendar em Angola. Simples, rápido e sem complicações.
+      </p>
+
+      <div class="search-card">
+        <div class="search-top">
+          <div class="tabs" role="tablist" aria-label="Tipo de transação">
+            <button class="tab" type="button" role="tab" aria-selected="true" data-mode="comprar">Comprar</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-mode="arrendar">Arrendar</button>
+          </div>
+        </div>
+
+        <form class="search-form" id="heroSearch">
+          <div class="field">
+            <label for="local">Localização</label>
+            <div class="control">
+              <input id="local" type="text" placeholder="Luanda, Benguela, Talatona..." autocomplete="off">
+              <i class="ph ph-map-pin"></i>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="tipologia">Tipologia</label>
+            <div class="control">
+              <select id="tipologia">
+                <option value="">Todas</option>
+                <option>T0</option>
+                <option>T1</option>
+                <option>T2</option>
+                <option>T3</option>
+                <option>T4+</option>
+              </select>
+              <i class="ph ph-caret-down"></i>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="preco" id="precoLabel">Preço máximo</label>
+            <div class="control">
+              <select id="preco">
+                <option value="">Sem limite</option>
+                <option>Kz 50.000.000</option>
+                <option>Kz 100.000.000</option>
+                <option>Kz 300.000.000</option>
+                <option>Kz 1.000.000.000</option>
+              </select>
+              <i class="ph ph-caret-down"></i>
+            </div>
+          </div>
+
+          <button class="search-submit" type="submit" id="searchBtn">
+            <i class="ph ph-magnifying-glass"></i> Pesquisar
+          </button>
+        </form>
+      </div>
+
+      <div class="hero-trust">
+        <span><i class="ph ph-seal-check"></i> Anúncios verificados</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span><i class="ph ph-buildings"></i> Imobiliárias parceiras</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span><i class="ph ph-map-pin"></i> Apoio local em Angola</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="section" id="destaques">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Destaques</span>
+        <h2>Imóveis em destaque</h2>
+        <p>Uma seleção dos melhores imóveis disponíveis esta semana.</p>
+      </div>
+
+      <div class="cards">
+        <article class="p-card">
+          <a class="p-link" href="/imovel/22">
+            <div class="p-media">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Apartamento T2 renovado no Kilamba" loading="lazy">
+              <span class="badge"><i class="ph ph-seal-check"></i> Destaque</span>
+              <div class="p-overlay">
+                <span><i class="ph ph-calendar-blank"></i> Há 10 dias</span>
+                <span><i class="ph ph-user"></i> Marta Ferreira</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-tags">Ar condicionado, Certificado energético A +4</div>
+              <h3 class="p-title">Apartamento T2 renovado</h3>
+              <div class="p-addr"><i class="ph ph-map-pin"></i> Luanda · Kilamba</div>
+              <div class="p-features">
+                <div class="p-feature"><i class="ph ph-ruler"></i> 78 m²</div>
+                <div class="p-feature"><i class="ph ph-bed"></i> 2 Quartos</div>
+                <div class="p-feature"><i class="ph ph-bathtub"></i> 1 WC</div>
+                <div class="p-feature"><i class="ph ph-house-line"></i> T2</div>
+              </div>
+            </div>
+            <div class="p-footer">
+              <span class="p-tag">Venda</span>
+              <div class="p-price"><strong>Kz 85.000.000,00</strong></div>
+            </div>
+          </a>
+          <button class="fav" type="button" aria-label="Guardar Apartamento T2 renovado nos favoritos"><i class="ph ph-heart"></i></button>
+        </article>
+
+        <article class="p-card">
+          <a class="p-link" href="/imovel/21">
+            <div class="p-media">
+              <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Moradia T4 com jardim e piscina em Talatona" loading="lazy">
+              <span class="badge"><i class="ph ph-seal-check"></i> Destaque</span>
+              <div class="p-overlay">
+                <span><i class="ph ph-calendar-blank"></i> Há 10 dias</span>
+                <span><i class="ph ph-user"></i> Rui Costa</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-tags">Ar condicionado, Certificado energético A +4</div>
+              <h3 class="p-title">Moradia T4 com jardim e piscina</h3>
+              <div class="p-addr"><i class="ph ph-map-pin"></i> Luanda · Talatona</div>
+              <div class="p-features">
+                <div class="p-feature"><i class="ph ph-ruler"></i> 240 m²</div>
+                <div class="p-feature"><i class="ph ph-bed"></i> 4 Quartos</div>
+                <div class="p-feature"><i class="ph ph-bathtub"></i> 3 WC</div>
+                <div class="p-feature"><i class="ph ph-house-line"></i> T4+</div>
+              </div>
+            </div>
+            <div class="p-footer">
+              <span class="p-tag">Arrendamento</span>
+              <div class="p-price"><strong>Kz 2.400.000,00</strong><small>/ mês</small></div>
+            </div>
+          </a>
+          <button class="fav" type="button" aria-label="Guardar Moradia T4 com jardim e piscina nos favoritos"><i class="ph ph-heart"></i></button>
+        </article>
+
+        <article class="p-card">
+          <a class="p-link" href="/imovel/20">
+            <div class="p-media">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Apartamento T3 com vista mar no Miramar" loading="lazy">
+              <span class="badge"><i class="ph ph-seal-check"></i> Destaque</span>
+              <div class="p-overlay">
+                <span><i class="ph ph-calendar-blank"></i> Há 10 dias</span>
+                <span><i class="ph ph-user"></i> Ana Silva</span>
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-tags">Ar condicionado, Certificado energético A +4</div>
+              <h3 class="p-title">Apartamento T3 com vista mar</h3>
+              <div class="p-addr"><i class="ph ph-map-pin"></i> Luanda · Miramar</div>
+              <div class="p-features">
+                <div class="p-feature"><i class="ph ph-ruler"></i> 120 m²</div>
+                <div class="p-feature"><i class="ph ph-bed"></i> 3 Quartos</div>
+                <div class="p-feature"><i class="ph ph-bathtub"></i> 2 WC</div>
+                <div class="p-feature"><i class="ph ph-house-line"></i> T3</div>
+              </div>
+            </div>
+            <div class="p-footer">
+              <span class="p-tag">Venda</span>
+              <div class="p-price"><strong>Kz 175.000.000,00</strong></div>
+            </div>
+          </a>
+          <button class="fav" type="button" aria-label="Guardar Apartamento T3 com vista mar nos favoritos"><i class="ph ph-heart"></i></button>
+        </article>
+      </div>
+
+      <div class="section-more">
+        <a class="btn btn-ghost" href="/imoveis" style="height:46px;padding:0 22px">Ver todos os imóveis <i class="ph ph-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTES -->
+  <section class="section section-white" id="agentes">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Agentes</span>
+        <h2>Conheça os nossos agentes</h2>
+        <p>Consultores experientes prontos a ajudá-lo em cada etapa.</p>
+      </div>
+
+      <div class="agents">
+        <a class="agent" href="/agente/7">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="Ana Silva" loading="lazy">
+          <div class="agent-body">
+            <h3>Ana Silva</h3>
+            <div class="role">Consultora Sénior</div>
+            <div class="meta"><i class="ph ph-buildings"></i> 8 anos · 24 vendas</div>
+          </div>
+          <span class="go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+        </a>
+
+        <a class="agent" href="/agente/8">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="Rui Costa" loading="lazy">
+          <div class="agent-body">
+            <h3>Rui Costa</h3>
+            <div class="role">Consultor</div>
+            <div class="meta"><i class="ph ph-buildings"></i> 5 anos · 19 vendas</div>
+          </div>
+          <span class="go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+        </a>
+
+        <a class="agent" href="/agente/9">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="Marta Ferreira" loading="lazy">
+          <div class="agent-body">
+            <h3>Marta Ferreira</h3>
+            <div class="role">Consultora Sénior</div>
+            <div class="meta"><i class="ph ph-buildings"></i> 6 anos · 26 vendas</div>
+          </div>
+          <span class="go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+        </a>
+
+        <a class="agent" href="/agente/10">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=240&amp;h=240&amp;q=80" alt="Pedro Santos" loading="lazy">
+          <div class="agent-body">
+            <h3>Pedro Santos</h3>
+            <div class="role">Diretor Comercial</div>
+            <div class="meta"><i class="ph ph-buildings"></i> 12 anos · 38 vendas</div>
+          </div>
+          <span class="go" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+        </a>
+      </div>
+
+      <div class="section-more">
+        <a class="text-link" href="/agentes">Ver todos os agentes <i class="ph ph-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMOBILIÁRIAS -->
+  <section class="section" id="imobiliarias">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Imobiliárias</span>
+        <h2>Parceiros de confiança</h2>
+        <p>Imobiliárias verificadas que publicam os seus imóveis na Casa Viva.</p>
+      </div>
+
+      <div class="agencies">
+        <article class="agency">
+          <div class="agency-top">
+            <span class="agency-logo">C</span>
+            <div>
+              <h3>Casa Viva Premium</h3>
+              <div class="city"><i class="ph ph-map-pin"></i> Luanda</div>
+            </div>
+          </div>
+          <p>Agência especializada em imóveis de luxo e zonas premium de Luanda.</p>
+          <div class="agency-stats">
+            <span class="count"><i class="ph ph-buildings"></i> <strong>142</strong> imóveis</span>
+            <span class="rating"><i class="ph-fill ph-star"></i> 4,9 <small>(328)</small></span>
+          </div>
+          <div class="agency-actions">
+            <a class="btn btn-ghost" href="/contacto"><i class="ph ph-envelope-simple"></i> Contactar</a>
+            <a class="btn btn-primary" href="/imoveis">Ver imóveis <i class="ph ph-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="agency">
+          <div class="agency-top">
+            <span class="agency-logo">T</span>
+            <div>
+              <h3>Talatona Estates</h3>
+              <div class="city"><i class="ph ph-map-pin"></i> Luanda</div>
+            </div>
+          </div>
+          <p>Compra, venda e arrendamento em Talatona e Luanda Sul.</p>
+          <div class="agency-stats">
+            <span class="count"><i class="ph ph-buildings"></i> <strong>98</strong> imóveis</span>
+            <span class="rating"><i class="ph-fill ph-star"></i> 4,7 <small>(214)</small></span>
+          </div>
+          <div class="agency-actions">
+            <a class="btn btn-ghost" href="/contacto"><i class="ph ph-envelope-simple"></i> Contactar</a>
+            <a class="btn btn-primary" href="/imoveis">Ver imóveis <i class="ph ph-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="agency">
+          <div class="agency-top">
+            <span class="agency-logo">I</span>
+            <div>
+              <h3>Ilha Prime</h3>
+              <div class="city"><i class="ph ph-map-pin"></i> Luanda</div>
+            </div>
+          </div>
+          <p>Especialistas em villas e apartamentos à beira-mar na Ilha.</p>
+          <div class="agency-stats">
+            <span class="count"><i class="ph ph-buildings"></i> <strong>76</strong> imóveis</span>
+            <span class="rating"><i class="ph-fill ph-star"></i> 4,8 <small>(189)</small></span>
+          </div>
+          <div class="agency-actions">
+            <a class="btn btn-ghost" href="/contacto"><i class="ph ph-envelope-simple"></i> Contactar</a>
+            <a class="btn btn-primary" href="/imoveis">Ver imóveis <i class="ph ph-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-more">
+        <a class="text-link" href="/imobiliarias">Ver todas as imobiliárias <i class="ph ph-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="panel how-panel">
+        <div class="how-copy">
+          <span class="eyebrow">Como funciona</span>
+          <h2>Anunciar é simples</h2>
+
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Crie o anúncio</h3>
+                <p>Preencha os dados do imóvel, características e adicione fotografias.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Verificamos</h3>
+                <p>A nossa equipa valida as informações em menos de 24h.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Receba contactos</h3>
+                <p>O imóvel fica visível e começa a receber interessados.</p>
+              </div>
+            </div>
+          </div>
+
+          <a class="btn btn-primary" href="/anunciar">Anunciar imóvel gratuitamente <i class="ph ph-arrow-right"></i></a>
+        </div>
+
+        <div class="how-visual">
+          <div class="how-card">
+            <article class="p-card">
+              <div class="p-media">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Pré-visualização de anúncio de apartamento" loading="lazy">
+                <span class="badge"><i class="ph ph-seal-check"></i> Publicado</span>
+                <div class="p-overlay">
+                  <span><i class="ph ph-calendar-blank"></i> Há 2 horas</span>
+                  <span><i class="ph ph-user"></i> Marta Ferreira</span>
+                </div>
+              </div>
+              <div class="p-body">
+                <div class="p-tags">Ar condicionado, Cozinha equipada +4</div>
+                <h3 class="p-title">Apartamento T2 renovado</h3>
+                <div class="p-addr"><i class="ph ph-map-pin"></i> Luanda · Kilamba</div>
+                <div class="p-features">
+                  <div class="p-feature"><i class="ph ph-ruler"></i> 78 m²</div>
+                  <div class="p-feature"><i class="ph ph-bed"></i> 2 Quartos</div>
+                  <div class="p-feature"><i class="ph ph-bathtub"></i> 1 WC</div>
+                  <div class="p-feature"><i class="ph ph-house-line"></i> T2</div>
+                </div>
+              </div>
+              <div class="p-footer">
+                <span class="p-tag">Venda</span>
+                <div class="p-price"><strong>Kz 85.000.000,00</strong></div>
+              </div>
+            </article>
+          </div>
+          <p class="caption">O seu imóvel pode ser este</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="cta">
+    <div class="container">
+      <div class="panel cta-panel">
+        <div class="cta-copy">
+          <span class="eyebrow">Anunciar</span>
+          <h2>Tem um imóvel para vender ou arrendar?</h2>
+          <p>Anuncie gratuitamente e alcance milhares de pessoas. Em três passos, o seu imóvel está online.</p>
+
+          <div class="cta-actions">
+            <a class="btn btn-accent" href="/anunciar">Começar agora <i class="ph ph-arrow-right"></i></a>
+            <div class="cta-checks">
+              <span><i class="ph-fill ph-check-circle"></i> Grátis</span>
+              <span><i class="ph-fill ph-check-circle"></i> 5 min</span>
+              <span><i class="ph-fill ph-check-circle"></i> Sem fidelidade</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-visual">
+          <div class="preview">
+            <div class="preview-media">
+              <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Pré-visualização de anúncio de moradia" loading="lazy">
+              <span class="preview-tag">O seu anúncio</span>
+            </div>
+            <div class="preview-body">
+              <div class="kind">T4+ · Talatona</div>
+              <h3>Moradia T4 com jardim e piscina</h3>
+              <div class="addr"><i class="ph ph-map-pin"></i> Luanda · Talatona</div>
+              <div class="mini-feats">
+                <span><i class="ph ph-bed"></i> 4 quartos</span>
+                <span><i class="ph ph-ruler"></i> 240 m²</span>
+              </div>
+              <div class="preview-foot">
+                <strong>Kz 2.400.000,00<small>/mês</small></strong>
+                <span class="publish">Publicar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="newsletter">
+      <div>
+        <h4>Receba os melhores imóveis por email</h4>
+        <p>Uma newsletter semanal, sem spam. Cancelável a qualquer momento.</p>
+      </div>
+      <div id="newsletterWrap">
+        <form id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="o.seu@email.com" required aria-label="O seu email">
+          <button class="btn btn-accent" type="submit">Subscrever</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark"><i class="ph ph-house"></i></span>
+          Casa Viva
+        </a>
+        <p>Plataforma imobiliária que liga pessoas a casas em Angola. Compra, venda e arrendamento simplificados.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Imóveis</h4>
+        <a href="/imoveis?tipo=comprar">Para comprar</a>
+        <a href="/imoveis?tipo=arrendar">Para arrendar</a>
+        <a href="/imoveis">Todos os imóveis</a>
+        <a href="/anunciar">Anunciar imóvel</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <a href="/imobiliarias">Imobiliárias</a>
+        <a href="/agentes">Agentes</a>
+        <a href="/blog">Blog</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Suporte</h4>
+        <a href="/faq">FAQ</a>
+        <a href="/termos">Termos</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/entrar">Entrar</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Casa Viva. Todos os direitos reservados.</span>
+      <span class="made">Feito com <i class="ph ph-house"></i> em Luanda</span>
+    </div>
+  </div>
+</footer>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer" data-open="false">
+  <div class="drawer-overlay" data-close></div>
+  <aside class="drawer-panel" aria-label="Menu">
+    <div class="drawer-head">
+      <strong>Menu</strong>
+      <button class="drawer-close" type="button" data-close aria-label="Fechar menu"><i class="ph ph-x"></i></button>
+    </div>
+    <nav>
+      <a href="/imoveis">Imóveis <i class="ph ph-caret-right"></i></a>
+      <a href="/imobiliarias">Imobiliárias</a>
+      <a href="/agentes">Agentes</a>
+      <a href="/contacto">Contactos</a>
+      <a href="/blog">Blog</a>
+      <a href="/entrar">Entrar</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-primary" href="/anunciar"><i class="ph ph-plus"></i> Anunciar imóvel</a>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  document.querySelectorAll('.fav').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      btn.classList.toggle('is-active');
+      const icon = btn.querySelector('i');
+      icon.classList.toggle('ph-fill');
+      icon.classList.toggle('ph');
+    });
+  });
+
+  const tabs = [...document.querySelectorAll('.tab')];
+  const preco = document.getElementById('preco');
+  const precoLabel = document.getElementById('precoLabel');
+  const prices = {
+    comprar: ['Sem limite', 'Kz 50.000.000', 'Kz 100.000.000', 'Kz 300.000.000', 'Kz 1.000.000.000'],
+    arrendar: ['Sem limite', 'Kz 350.000', 'Kz 750.000', 'Kz 2.400.000', 'Kz 5.000.000'],
+  };
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      const mode = tab.dataset.mode;
+      precoLabel.textContent = mode === 'arrendar' ? 'Renda máxima' : 'Preço máximo';
+      preco.innerHTML = prices[mode].map((p, i) => `<option value="${i === 0 ? '' : p}">${p}</option>`).join('');
+    });
+  });
+
+  const searchForm = document.getElementById('heroSearch');
+  const searchBtn = document.getElementById('searchBtn');
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (searchBtn.dataset.busy) return;
+    searchBtn.dataset.busy = '1';
+    const original = searchBtn.innerHTML;
+    searchBtn.innerHTML = '<i class="ph ph-circle-notch spin"></i> A pesquisar...';
+    setTimeout(() => {
+      searchBtn.innerHTML = original;
+      delete searchBtn.dataset.busy;
+      document.getElementById('destaques').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 700);
+  });
+
+  const drawer = document.getElementById('drawer');
+  const openBtn = document.getElementById('menuOpen');
+  const setDrawer = (open) => {
+    drawer.dataset.open = String(open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) drawer.querySelector('.drawer-close').focus();
+  };
+  openBtn.addEventListener('click', () => setDrawer(true));
+  drawer.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => setDrawer(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.dataset.open === 'true') setDrawer(false);
+  });
+
+  const newsletter = document.getElementById('newsletterForm');
+  newsletter.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('newsletterEmail').value.trim();
+    if (!email) return;
+    document.getElementById('newsletterWrap').innerHTML =
+      '<span class="subscribed"><i class="ph-fill ph-check-circle"></i> Subscrito! Obrigado por se juntar à newsletter.</span>';
+  });
+</script>
+</body>
+</html>
