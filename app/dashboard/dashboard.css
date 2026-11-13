@@ -171,7 +171,7 @@ body:has(.dashboard-app-shell) > main {
 .dashboard-announcement-action { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--color-dashboard-muted); cursor: pointer; transition: background .16s, border-color .16s, color .16s; }
 .dashboard-announcement-action:hover { border-color: var(--color-dashboard-line); background: white; color: var(--color-dashboard-sidebar); }
 .dashboard-announcement-action > i { font-size: 16px; }
-.dashboard-announcement-action.is-danger:hover { border-color: #f1c7c3; color: var(--color-red-600); }
+.dashboard-announcement-action.is-danger:hover { border-color: color-mix(in srgb, var(--color-red-600) 30%, var(--color-dashboard-line)); color: var(--color-red-600); }
 .dashboard-announcement-confirm { display: flex; align-items: center; gap: 3px; }
 .dashboard-announcement-confirm > button { min-height: 32px; padding: 0 6px; border: 0; background: transparent; color: var(--color-red-600); font-size: 12px; font-weight: 600; cursor: pointer; }
 .dashboard-announcement-confirm > button + button { color: var(--color-dashboard-muted); }

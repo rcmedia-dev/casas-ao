@@ -16,7 +16,7 @@ export default function FaqPage() {
 
   return (
     <>
-      <section className="py-14 text-white" style={{ background: "linear-gradient(135deg, #0F172A, #1E293B)" }}>
+      <section className="py-14 text-white" style={{ background: "linear-gradient(135deg, var(--color-footer), var(--color-primary-deep))" }}>
         <div className="max-w-page mx-auto px-6 text-center">
           <h1 className="text-3xl md:text-[42px] font-extrabold text-white mb-2 tracking-tight">
             Perguntas frequentes

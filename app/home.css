@@ -23,7 +23,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: #fff;
+  color: white;
   padding: 92px 0 82px;
   text-align: center;
 }
@@ -67,7 +67,7 @@
   margin: 34px auto 0;
   padding: 10px;
   text-align: left;
-  background: #fff;
+  background: white;
   border-radius: 14px;
   color: var(--color-ink);
   box-shadow: 0 34px 80px -28px rgba(2,12,27,.65), 0 2px 6px rgba(2,12,27,.08);
@@ -83,7 +83,7 @@
   display: inline-flex;
   gap: 2px;
   padding: 4px;
-  background: #f1f5f9;
+  background: var(--color-line-soft);
   border-radius: 9px;
 }
 .home .h-tab {
@@ -98,7 +98,7 @@
   transition: background-color .2s, color .2s, box-shadow .2s;
 }
 .home .h-tab[aria-selected="true"] {
-  background: #fff;
+  background: white;
   color: var(--color-primary);
   box-shadow: 0 1px 4px rgba(15,23,42,.14);
 }
@@ -127,7 +127,7 @@
   padding: 0 14px;
   border: 1px solid var(--color-line);
   border-radius: 8px;
-  background: #fff;
+  background: white;
   color: var(--color-ink);
   font-family: inherit;
   font-size: 14px;
@@ -140,7 +140,7 @@
 }
 .home .h-control input { cursor: text; }
 .home .h-control select { padding-right: 38px; }
-.home .h-control input::placeholder { color: #94a3b8; font-weight: 400; }
+.home .h-control input::placeholder {   color: var(--color-muted); font-weight: 400; }
 .home .h-control input:focus,
 .home .h-control select:focus {
   border-color: var(--color-primary);
@@ -165,7 +165,7 @@
   border: 0;
   border-radius: 8px;
   background: var(--color-primary);
-  color: #fff;
+  color: white;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -193,7 +193,7 @@
 
 /* ---------- sections ---------- */
 .home .h-section { padding: 100px 0; }
-.home .h-section-white { background: #fff; }
+.home .h-section-white { background: white; }
 .home .h-head { max-width: 640px; margin: 0 auto 52px; text-align: center; }
 .home .h-eyebrow {
   display: inline-block;
@@ -241,7 +241,7 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  background: #fff;
+  background: white;
   border: 1px solid var(--color-line);
   border-radius: 12px;
   padding: 18px;
@@ -249,7 +249,7 @@
 }
 .home .h-agent:hover {
   transform: translateY(-4px);
-  border-color: #cbd5e1;
+  border-color: color-mix(in srgb, var(--color-primary) 25%, var(--color-line));
   box-shadow: var(--shadow-card);
 }
 .home .h-agent > img {
@@ -258,7 +258,7 @@
   border-radius: 10px;
   object-fit: cover;
   flex: none;
-  background: #e2e8f0;
+  background: var(--color-line);
 }
 .home .h-agent-body { min-width: 0; padding-right: 16px; }
 .home .h-agent h3 {
@@ -313,7 +313,7 @@
   opacity: 1;
   transform: none;
   background: var(--color-primary);
-  color: #fff;
+  color: white;
 }
 
 /* ---------- agencies ---------- */
@@ -323,14 +323,14 @@
   flex-direction: column;
   gap: 15px;
   padding: 24px;
-  background: #fff;
+  background: white;
   border: 1px solid var(--color-line);
   border-radius: 12px;
   transition: transform .25s var(--h-ease), border-color .25s, box-shadow .25s;
 }
 .home .h-agency:hover {
   transform: translateY(-4px);
-  border-color: #cbd5e1;
+  border-color: color-mix(in srgb, var(--color-primary) 25%, var(--color-line));
   box-shadow: var(--shadow-card);
 }
 .home .h-agency-top { display: flex; align-items: center; gap: 13px; }
@@ -342,7 +342,7 @@
   display: grid;
   place-items: center;
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
-  color: #fff;
+  color: white;
   font-size: 21px;
   font-weight: 800;
   box-shadow: 0 6px 14px -6px rgba(0,95,184,.55);
@@ -383,7 +383,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 18px;
-  color: #fff;
+  color: white;
   isolation: isolate;
 }
 .home .h-panel::before {
@@ -397,12 +397,12 @@
 .home .h-how {
   display: grid;
   grid-template-columns: 1.02fr .98fr;
-  background: linear-gradient(135deg, var(--color-orange) 0%, #f6a805 52%, var(--color-accent) 100%);
+  background: linear-gradient(135deg, var(--color-orange) 0%, var(--color-accent) 52%, var(--color-accent-dark) 100%);
   box-shadow: 0 34px 70px -34px rgba(245,112,37,.55);
 }
 .home .h-how-copy { padding: 56px; }
 .home .h-how-copy .h-eyebrow { color: rgba(255,255,255,.88); }
-.home .h-how-copy h2 { margin-top: 12px; color: #fff; }
+.home .h-how-copy h2 { margin-top: 12px; color: white; }
 .home .h-steps { display: flex; flex-direction: column; gap: 22px; margin-top: 30px; }
 .home .h-step { display: flex; gap: 14px; }
 .home .h-step-num {
@@ -451,7 +451,7 @@
   background: rgba(255,255,255,.45);
   font-size: 12px;
   font-style: italic;
-  color: #5a3300;
+  color: var(--color-ink);
 }
 
 /* ---------- cta ---------- */
@@ -463,7 +463,7 @@
 }
 .home .h-cta-copy { padding: 56px; }
 .home .h-cta-copy .h-eyebrow { color: var(--color-accent); }
-.home .h-cta-copy h2 { margin-top: 12px; color: #fff; }
+.home .h-cta-copy h2 { margin-top: 12px; color: white; }
 .home .h-cta-copy p { margin: 14px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.86); }
 .home .h-cta-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 28px; }
 .home .h-cta-actions .btn { height: 48px; padding: 0 24px; font-size: 14px; box-shadow: 0 12px 26px -12px rgba(0,0,0,.4); }
@@ -474,13 +474,13 @@
 .home .h-preview {
   width: min(312px, 100%);
   overflow: hidden;
-  background: #fff;
+  background: white;
   border-radius: 12px;
   color: var(--color-ink);
   transform: rotate(2deg);
   box-shadow: 0 34px 60px -22px rgba(3,25,40,.6);
 }
-.home .h-preview-media { position: relative; aspect-ratio: 1.8; background: #e2e8f0; }
+.home .h-preview-media { position: relative; aspect-ratio: 1.8; background: var(--color-line); }
 .home .h-preview-media img { width: 100%; height: 100%; object-fit: cover; }
 .home .h-preview-tag {
   position: absolute;
@@ -489,7 +489,7 @@
   padding: 4px 9px;
   border-radius: 5px;
   background: var(--color-orange);
-  color: #fff;
+  color: white;
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: .07em;
@@ -524,7 +524,7 @@
   padding: 4px 9px;
   border-radius: 5px;
   background: var(--color-orange);
-  color: #fff;
+  color: white;
   font-size: 9.5px;
   font-weight: 800;
   letter-spacing: .06em;

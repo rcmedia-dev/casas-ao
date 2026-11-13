@@ -38,7 +38,7 @@ export default function ResultsMap({ imoveis = [], altura = 480 }) {
         const marker = L.marker([p.lat, p.lng], { icon, title: p.titulo }).addTo(map);
         marker.bindPopup(
           `<strong>${p.titulo || "Imóvel"}</strong><br/>${p.local || ""}<br/>
-           <a href="/imovel/${p.id}" style="color:#0795d6;font-weight:600">Ver anúncio</a>`
+           <a href="/imovel/${p.id}" style="color:var(--color-primary-light);font-weight:600">Ver anúncio</a>`
         );
         bounds.push([p.lat, p.lng]);
       }

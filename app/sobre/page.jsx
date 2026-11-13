@@ -11,7 +11,7 @@ const WHY = [
   { icon: "ph-handshake", title: "Confiança", text: "Agentes verificados e acompanhamento personalizado." },
 ];
 
-const TEAM_BORDER = ["var(--primary)", "var(--orange)", "var(--accent)", "#94a3b8"];
+const TEAM_BORDER = ["var(--color-primary)", "var(--color-orange)", "var(--color-accent)", "var(--color-muted)"];
 
 export default function SobrePage() {
   return (
@@ -94,7 +94,7 @@ export default function SobrePage() {
       </section>
 
       {/* HISTÓRIA — linha do tempo editorial com foto única */}
-      <section className="py-24" style={{ background: "linear-gradient(180deg, #fff 0%, #F1F5F9 100%)" }}>
+      <section className="py-24" style={{ background: "linear-gradient(180deg, white 0%, var(--color-body) 100%)" }}>
         <div className="max-w-page mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <article>
@@ -108,7 +108,7 @@ export default function SobrePage() {
                     className="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2"
                     style={{
                       background: "var(--primary)",
-                      borderColor: "#fff",
+                      borderColor: "white",
                       boxShadow: "0 0 0 2px rgba(7,149,214,.25)",
                     }}
                   ></span>
@@ -126,7 +126,7 @@ export default function SobrePage() {
                     className="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2"
                     style={{
                       background: "var(--orange)",
-                      borderColor: "#fff",
+                      borderColor: "white",
                       boxShadow: "0 0 0 2px rgba(245,112,37,.25)",
                     }}
                   ></span>
@@ -148,13 +148,13 @@ export default function SobrePage() {
                     className="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2"
                     style={{
                       background: "var(--accent)",
-                      borderColor: "#fff",
+                      borderColor: "white",
                       boxShadow: "0 0 0 2px rgba(246,189,5,.3)",
                     }}
                   ></span>
                   <time
                     className="text-[12px] font-bold uppercase tracking-widest"
-                    style={{ color: "#a38104" }}
+                    style={{ color: "var(--color-ink)" }}
                     datetime="2025"
                   >
                     A nossa resposta
@@ -219,7 +219,7 @@ export default function SobrePage() {
         <div className="max-w-page mx-auto px-6">
           <div
             className="rounded-md text-white p-12 lg:p-14 text-center shadow-card"
-            style={{ background: "linear-gradient(135deg, #0795d6, #0678af)" }}
+            style={{ background: "linear-gradient(135deg, var(--color-primary-light), var(--color-primary))" }}
           >
             <h2 className="text-2xl md:text-[34px] font-extrabold tracking-tight max-w-2xl mx-auto leading-snug">
               Pronto para encontrar — ou anunciar — o seu próximo imóvel?

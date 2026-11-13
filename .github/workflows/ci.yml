@@ -7,6 +7,8 @@ on:
 
 jobs:
   spec-link:
+    # O gate P1 valida o título/descrição de um PR; em pushes não existem esses campos.
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
