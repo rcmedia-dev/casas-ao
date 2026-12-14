@@ -1,9 +1,17 @@
 import { cookies } from "next/headers";
 import crypto from "node:crypto";
 import { getUserById } from "./db.js";
+import { papelDoUtilizador, temPapel } from "./regras.js";
+
+export { papelDoUtilizador, temPapel };
 
 const COOKIE_NAME = "casas_session";
-const SECRET = process.env.SESSION_SECRET || "casas-ao-secret-key-super-secure-2026";
+const SECRET =
+  process.env.SESSION_SECRET ||
+  (process.env.NODE_ENV === "production" ? "" : "casas-ao-secret-key-super-secure-2026");
+if (process.env.NODE_ENV === "production" && !SECRET) {
+  throw new Error("SESSION_SECRET em falta: defina a variável no ambiente de produção.");
+}
 
 function sign(payload) {
   const data = Buffer.from(JSON.stringify(payload)).toString("base64url");
@@ -63,6 +71,8 @@ export async function getSessionUser() {
     last_name: user.last_name,
     tipo: user.tipo || "comprador",
     telefone: user.telefone || "",
-    is_superuser: Boolean(user.is_superuser),
+    papel: papelDoUtilizador(user),
+    is_superuser: papelDoUtilizador(user) === "administrador",
+    suspenso: Boolean(user.suspenso),
   };
 }

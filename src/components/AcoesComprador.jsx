@@ -1,21 +1,21 @@
-﻿/* Ações do comprador na página do imóvel: falar com o anunciante, pedir visita, denunciar (demo local) */
+/* Ações do comprador na página do imóvel: falar com o anunciante (lead),
+   pedir visita e denunciar — tudo contra as APIs reais. */
 "use client";
 import { useEffect, useState } from "react";
 import { readLocalUser } from "../auth.js";
 import { registarVisto } from "../historico.js";
-import { criarThread } from "../mensagens.js";
-import { pedirVisita, slotsSugeridos } from "../visitas.js";
-import { addNotificacao } from "../notificacoes.js";
-
-const ANUNCIANTE_DEMO = { email: "demo-anunciante@casas.ao", nome: "Anunciante (demo)" };
+import { apiFetch, janelasDeVisita } from "../clienteApi.js";
 
 export default function AcoesComprador({ imovel }) {
   const [user, setUser] = useState(null);
   const [texto, setTexto] = useState("");
-  const [estadoMsg, setEstadoMsg] = useState(""); // pronto|enviado
-  const [slot, setSlot] = useState("");
-  const [estadoVisita, setEstadoVisita] = useState(""); // pronto|pedida
+  const [estadoMsg, setEstadoMsg] = useState(""); // pronto|enviado|erro
+  const [janelaRotulo, setJanelaRotulo] = useState("");
+  const [estadoVisita, setEstadoVisita] = useState(""); // pronto|pedida|erro
   const [denunciado, setDenunciado] = useState(false);
+  const [erroDenuncia, setErroDenuncia] = useState("");
+  const [aEnviar, setAEnviar] = useState(false);
+  const janelas = janelasDeVisita();
 
   useEffect(() => {
     setUser(readLocalUser());
@@ -23,32 +23,69 @@ export default function AcoesComprador({ imovel }) {
   }, [imovel.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    setSlot(slotsSugeridos()[0] || "");
+    setJanelaRotulo(janelas[0]?.rotulo || "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const enviar = () => {
-    if (!texto.trim()) return;
-    criarThread({
-      imovel: { id: imovel.id, titulo: imovel.title },
-      comprador: user,
-      anunciante: ANUNCIANTE_DEMO,
-      texto,
-    });
-    addNotificacao(user.email, `Mensagem enviada sobre "${imovel.title}".`, "✉");
-    setTexto("");
-    setEstadoMsg("enviado");
+  const imovelId = imovel.numeric_id || imovel.id;
+
+  const enviar = async () => {
+    if (!texto.trim() || aEnviar) return;
+    setAEnviar(true);
+    setEstadoMsg("");
+    try {
+      await apiFetch(`/api/imoveis/${imovelId}/lead`, {
+        method: "POST",
+        body: { mensagem: texto.trim(), origem: "detalhe_imovel" },
+      });
+      setTexto("");
+      setEstadoMsg("enviado");
+    } catch (e) {
+      setEstadoMsg("erro");
+    } finally {
+      setAEnviar(false);
+    }
   };
 
-  const pedir = () => {
-    if (!slot) return;
-    pedirVisita({
-      imovel: { id: imovel.id, titulo: imovel.title },
-      comprador: user,
-      anuncianteEmail: ANUNCIANTE_DEMO.email,
-      slot,
-    });
-    addNotificacao(user.email, `Visita pedida para ${slot} — "${imovel.title}".`, "▣");
-    setEstadoVisita("pedida");
+  const pedir = async () => {
+    const escolhida = janelas.find((j) => j.rotulo === janelaRotulo) || janelas[0];
+    if (!escolhida || aEnviar) return;
+    setAEnviar(true);
+    setEstadoVisita("");
+    try {
+      await apiFetch("/api/visitas", {
+        method: "POST",
+        body: {
+          imovel_id: imovelId,
+          agente_id: imovel.agent?.id || imovel.agent_id || "",
+          inicio: escolhida.inicio,
+          fim: escolhida.fim,
+          nota: `Pedido de visita: ${imovel.title || imovel.titulo || ""}`,
+        },
+      });
+      setEstadoVisita("pedida");
+    } catch (e) {
+      setEstadoVisita("erro");
+    } finally {
+      setAEnviar(false);
+    }
+  };
+
+  const denunciar = async () => {
+    if (denunciado || aEnviar) return;
+    setAEnviar(true);
+    setErroDenuncia("");
+    try {
+      await apiFetch(`/api/imoveis/${imovelId}/denuncia`, {
+        method: "POST",
+        body: { motivo: "Denúncia registada a partir do anúncio" },
+      });
+      setDenunciado(true);
+    } catch {
+      setErroDenuncia("Não foi possível registar a denúncia. Tenta novamente.");
+    } finally {
+      setAEnviar(false);
+    }
   };
 
   if (!user) {
@@ -64,7 +101,7 @@ export default function AcoesComprador({ imovel }) {
       <div className="dacoes-bloco">
         <b>Falar com o anunciante</b>
         {estadoMsg === "enviado" ? (
-          <p className="dfine">Mensagem enviada ✓ — o anunciante responde no teu painel.</p>
+          <p className="dfine">Mensagem enviada ✓ — o anunciante recebe o teu contacto.</p>
         ) : (
           <>
             <textarea
@@ -75,7 +112,10 @@ export default function AcoesComprador({ imovel }) {
               onChange={(e) => setTexto(e.target.value)}
               maxLength="600"
             />
-            <button className="dbtn prim" type="button" onClick={enviar}>Enviar mensagem</button>
+            {estadoMsg === "erro" && <p role="alert" className="dfine" style={{ color: "#b42318" }}>Não foi possível enviar. Tenta novamente.</p>}
+            <button className="dbtn prim" type="button" onClick={enviar} disabled={aEnviar || !texto.trim()}>
+              {aEnviar ? "A enviar…" : "Enviar mensagem"}
+            </button>
           </>
         )}
       </div>
@@ -83,22 +123,26 @@ export default function AcoesComprador({ imovel }) {
       <div className="dacoes-bloco">
         <b>Marcar visita</b>
         {estadoVisita === "pedida" ? (
-          <p className="dfine">Visita pedida ✓ — aparece no teu painel.</p>
+          <p className="dfine">Visita pedida ✓ — acompanha em <a href="/visitas">Visitas</a>.</p>
         ) : (
           <>
-            <select className="dfield" value={slot} onChange={(e) => setSlot(e.target.value)} aria-label="Escolher janela de visita">
-              {slotsSugeridos().map((s) => (
-                <option key={s} value={s}>{s}</option>
+            <select className="dfield" value={janelaRotulo} onChange={(e) => setJanelaRotulo(e.target.value)} aria-label="Escolher janela de visita">
+              {janelas.map((j) => (
+                <option key={j.rotulo} value={j.rotulo}>{j.rotulo}</option>
               ))}
             </select>
-            <button className="dbtn" type="button" onClick={pedir}>Pedir nesta janela</button>
+            {estadoVisita === "erro" && <p role="alert" className="dfine" style={{ color: "#b42318" }}>Não foi possível pedir a visita. Escolhe outra janela.</p>}
+            <button className="dbtn" type="button" onClick={pedir} disabled={aEnviar || !janelaRotulo}>
+              {aEnviar ? "A enviar…" : "Pedir nesta janela"}
+            </button>
           </>
         )}
       </div>
 
-      <button className="ddenuncia" type="button" onClick={() => { setDenunciado(true); addNotificacao(user.email, "Denúncia registada — a equipa vai revisar o anúncio.", "⚖"); }}>
+      <button className="ddenuncia" type="button" onClick={denunciar} disabled={denunciado || aEnviar}>
         {denunciado ? "Denúncia registada ✓" : "Denunciar este anúncio"}
       </button>
+      {erroDenuncia && <p role="alert" className="dfine" style={{ color: "#b42318" }}>{erroDenuncia}</p>}
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import {
   getFavoriteProperties,
+  listVisitasDoUtilizador,
+  listSavedSearches,
   getOwnerProperties,
   getOwnerProperty,
   getPropertyPhotos,
@@ -10,10 +12,18 @@ import {
   getUserCounts,
 } from "./db.js";
 import { getSessionUser } from "./session.js";
+import { normalizarPapel, PAPEIS_STAFF } from "./regras.js";
 
 export const TIPO_LABEL = {
   comprador: "Comprador / Arrendador",
   anunciante: "Anunciante",
+};
+
+export const PAPEL_LABEL = {
+  administrador: "Administrador",
+  moderador: "Moderador",
+  gestor_comercial: "Gestor Comercial",
+  suporte: "Suporte",
 };
 
 export const ESTADO_LABEL = {
@@ -35,12 +45,20 @@ export async function utilizadorOuEntrar(nextPath) {
 export async function getProfile(userId) {
   const user = await getUserById(userId);
   const tipo = user?.tipo || "comprador";
+  // O papel (staff) tem prioridade sobre o tipo comprador/anunciante:
+  // administradores/moderadores veem a sidebar de admin, não a de comprador.
+  const papel = normalizarPapel(user);
+  const is_admin = papel === "administrador";
+  const is_staff = PAPEIS_STAFF.includes(papel);
   return {
     ...(user || {}),
     user_id: user?.id || String(userId),
     tipo,
+    papel,
+    is_admin,
+    is_staff,
     telefone: user?.telefone || "",
-    get_tipo_display: TIPO_LABEL[tipo] || TIPO_LABEL.comprador,
+    get_tipo_display: is_staff ? PAPEL_LABEL[papel] || "Administrador" : TIPO_LABEL[tipo] || TIPO_LABEL.comprador,
     is_anunciante: tipo === "anunciante",
   };
 }
@@ -160,4 +178,30 @@ export async function getEstatisticas(userId) {
     total_favs: imoveis.reduce((s, p) => s + (p.favoritos_count || 0), 0),
     total_contactos: imoveis.reduce((s, p) => s + (p.leads_count || 0), 0),
   };
+}
+
+export async function listVisitasDoUtilizadorSeguro(userId) {
+  const visitas = await listVisitasDoUtilizador(userId);
+  return visitas.map((v) => ({
+    id: v.$id || v.id,
+    imovel_id: v.imovel_id,
+    agente_id: v.agente_id || "",
+    inicio: v.inicio,
+    fim: v.fim,
+    estado: v.estado || "pedido",
+    nota: v.nota || "",
+    comoComprador: String(v.comprador_id || "") === String(userId),
+  }));
+}
+
+export async function listPesquisasDoUtilizador(userId) {
+  const pesquisas = await listSavedSearches(userId);
+  return pesquisas.map((p) => ({
+    id: p.id || p.$id,
+    filtros: p.filtros || {},
+    canal: p.canal || "email",
+    frequencia: p.frequencia || "diaria",
+    ativo: Boolean(p.ativo),
+    criado_em: p.criado_em || "",
+  }));
 }

@@ -20,6 +20,7 @@ import {
   updateUserPassword,
   updateUserProfile,
   updateUserTipo,
+  validarImovelParaRevisao,
   verifyUserPassword,
 } from "../src/lib/db.js";
 import { clearSession, getSessionUser } from "../src/lib/session.js";
@@ -59,13 +60,18 @@ export async function acaoAnuncio(formData) {
   const imovel = await getOwnerProperty(user.id, id);
 
   if (imovel) {
+    // Pausar (spec F01): substitui o antigo "inativo"; backend normaliza.
     if (acao === "inativar" && imovel.estado === "publicado") {
-      await updateProperty(id, { estado: "inativo" }, user.id);
+      await updateProperty(id, { estado: "pausado" }, user.id, { autorId: user.id });
       revalidatePath("/anuncios");
-      redirect(comMensagem("/anuncios", "Anúncio inativado."));
+      redirect(comMensagem("/anuncios", "Anúncio pausado."));
     }
     if (acao === "ativar") {
-      await updateProperty(id, { estado: "em_revisao" }, user.id);
+      const erros = await validarImovelParaRevisao(id, { contacto: user.telefone }).catch(() => []);
+      if (erros.length) {
+        redirect(comMensagem("/anuncios", `Não foi possível submeter: ${erros[0]}`, "error"));
+      }
+      await updateProperty(id, { estado: "em_revisao" }, user.id, { autorId: user.id, bypassTransicao: true });
       revalidatePath("/anuncios");
       redirect(comMensagem("/anuncios", "Anúncio enviado para revisão."));
     }
@@ -215,9 +221,10 @@ function lerCampos(formData) {
   };
 }
 
-function validarCampos(d) {
+function validarCampos(d, isRascunho = false) {
   if (!d.titulo) return "Este campo é obrigatório.";
   if (!d.local) return "Este campo é obrigatório.";
+  if (!isRascunho && !(Number(d.preco) > 0)) return "O preço deve ser maior que 0 para submeter.";
   if (!(d.preco >= 0)) return "Introduza um número válido.";
   return null;
 }
@@ -241,11 +248,17 @@ export async function criarAnuncio(prevState, formData) {
   }
 
   const d = lerCampos(formData);
-  const erro = validarCampos(d);
+  const erro = validarCampos(d, formData.get("guardar_rascunho") ? true : false);
   if (erro) return { erro };
 
   const capa = await guardarFicheiro(formData.get("foto_capa"), "imoveis-capa");
   const estado = formData.get("guardar_rascunho") ? "rascunho" : "em_revisao";
+  if (estado === "em_revisao") {
+    const galeriaInicial = formData.getAll("galeria").filter((f) => f && typeof f !== "string" && f.size > 0).length + (capa ? 1 : 0);
+    const { validarSubmissaoImovel } = await import("../src/lib/regras.js");
+    const erros = validarSubmissaoImovel(d, { fotos: Math.max(0, galeriaInicial - (capa ? 1 : 0)), temCapa: Boolean(capa), contacto: d.telefone_contacto || user.telefone });
+    if (erros.length) return { erro: erros[0] };
+  }
 
   const imovel = await createProperty(
     {

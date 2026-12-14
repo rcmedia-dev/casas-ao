@@ -5,6 +5,24 @@ export const APPWRITE_PROJECT = process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID;
 export const DATABASE_ID = process.env.APPWRITE_DATABASE_ID || "casas_ao";
 export const BUCKET_ID = process.env.APPWRITE_BUCKET_ID || "casas-media";
 
+/**
+ * Verdadeiro só quando endpoint, projeto e API key existem no ambiente
+ * (.env.local). Sem isto, as rotas de leitura usam o snapshot local
+ * (src/data.js) em desenvolvimento — ver useLocalData em db.js.
+ */
+export function isAppwriteConfigured() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT &&
+      process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID &&
+      process.env.APPWRITE_API_KEY
+  );
+}
+
+/** Fallback de leitura apenas fora de produção; em produção falha como antes. */
+export function useLocalData() {
+  return !isAppwriteConfigured() && process.env.NODE_ENV !== "production";
+}
+
 let _admin = null;
 let _public = null;
 

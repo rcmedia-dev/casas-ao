@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { notificacoesDe, marcarTodasLidas } from "../notificacoes";
+import { apiFetch } from "../clienteApi.js";
 
 export default function DashboardTopActions({
   email,
@@ -20,7 +20,17 @@ export default function DashboardTopActions({
   const painelRef = useRef(null);
 
   useEffect(() => {
-    setNotificacoes(email ? notificacoesDe(email) : []);
+    if (!email) { setNotificacoes([]); return; }
+    let vivo = true;
+    apiFetch("/api/notificacoes")
+      .then((d) => { if (vivo) setNotificacoes((d.notificacoes || []).map((n) => ({
+        id: n.id || n.$id,
+        texto: n.mensagem || n.titulo || "Notificação",
+        lida: Boolean(n.lida_em),
+        ts: n.criado_em ? new Date(n.criado_em).getTime() : Date.now(),
+      }))); })
+      .catch(() => { if (vivo) setNotificacoes([]); });
+    return () => { vivo = false; };
   }, [email]);
 
   useEffect(() => {
@@ -46,10 +56,12 @@ export default function DashboardTopActions({
   const nPorLer = porLer + (nPendencias > 0 ? 1 : 0);
   const total = notificacoes.length + (nPendencias > 0 ? 1 : 0);
 
-  function marcarLidas() {
-    if (!email) return;
-    marcarTodasLidas(email);
-    setNotificacoes(notificacoesDe(email));
+  async function marcarLidas() {
+    const porMarcar = notificacoes.filter((n) => !n.lida);
+    setNotificacoes(notificacoes.map((n) => ({ ...n, lida: true })));
+    for (const n of porMarcar) {
+      try { await apiFetch("/api/notificacoes", { method: "POST", body: { id: n.id } }); } catch {}
+    }
   }
 
   return (

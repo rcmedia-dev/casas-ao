@@ -6,7 +6,7 @@ import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { readLocalUser, clearLocalUser, tipoNormalizado } from "../../src/auth";
-import { notificacoesDe, naoLidasConta, marcarTodasLidas } from "../../src/notificacoes";
+import { apiFetch } from "../../src/clienteApi.js";
 import ModalLogin from "./LoginModal";
 import ModalAnunciante from "./ModalAnunciante";
 
@@ -40,7 +40,16 @@ export default function AppShell({ children }) {
   useEffect(() => {
     const u = readLocalUser();
     setUser(u);
-    if (u?.email) setNotifs(notificacoesDe(u.email));
+    if (u?.email) {
+      apiFetch("/api/notificacoes")
+        .then((d) => setNotifs((d.notificacoes || []).map((n) => ({
+          id: n.id || n.$id,
+          texto: n.mensagem || n.titulo || "Notificação",
+          lida: Boolean(n.lida_em),
+          ts: n.criado_em ? new Date(n.criado_em).getTime() : Date.now(),
+        }))))
+        .catch(() => {});
+    }
   }, []);
   useEffect(() => {
     const tap = (e) => {
@@ -51,11 +60,13 @@ export default function AppShell({ children }) {
     return () => document.removeEventListener("click", tap);
   }, [sino, menuUser]);
 
-  const nLidas = user?.email ? naoLidasConta(user.email) : 0;
-  function marcarLidas() {
-    if (!user?.email) return;
-    marcarTodasLidas(user.email);
-    setNotifs(notificacoesDe(user.email));
+  const nLidas = notifs.filter((n) => !n.lida).length;
+  async function marcarLidas() {
+    const porMarcar = notifs.filter((n) => !n.lida);
+    setNotifs(notifs.map((n) => ({ ...n, lida: true })));
+    for (const n of porMarcar) {
+      try { await apiFetch("/api/notificacoes", { method: "POST", body: { id: n.id } }); } catch {}
+    }
   }
   function sair() {
     setMenuUser(false);

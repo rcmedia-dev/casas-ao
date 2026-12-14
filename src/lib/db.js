@@ -7,7 +7,24 @@
  */
 import crypto from "node:crypto";
 import { Query, ID } from "node-appwrite";
-import { tables, users, account, DATABASE_ID, publicFileUrl } from "./appwrite.js";
+import { tables, users, account, DATABASE_ID, publicFileUrl, useLocalData } from "./appwrite.js";
+import { listings as localListings } from "../data.js";
+import {
+  normalizarEstadoImovel,
+  normalizarPapel,
+  normalizarEstadoLead,
+  podeTransicionar,
+  podeTransicionarLead,
+  validarSubmissaoImovel,
+  conflitaVisita,
+  validarJanelaVisita,
+  normalizarTelefone,
+  MOTIVOS_REJEICAO,
+  TRANSICOES_VISITA,
+  PAPEIS,
+} from "./regras.js";
+
+export { ESTADOS_IMOVEL, ESTADOS_LEAD, ESTADOS_VISITA, PAPEIS } from "./regras.js";
 
 const T = {
   profiles: "profiles",
@@ -24,6 +41,13 @@ const T = {
   favorites: "favorites",
   newsletter: "newsletter",
   geocache: "geocache",
+  eventos: "propriedade_eventos",
+  notificacoes: "notificacoes",
+  pesquisas: "pesquisas_guardadas",
+  contactoEventos: "contacto_eventos",
+  visitas: "visitas",
+  bloqueios: "agenda_bloqueios",
+  denuncias: "denuncias",
 };
 
 const PAGE = 100;
@@ -36,6 +60,83 @@ function compact(obj) {
   );
 }
 
+// ----------------------------------------------------------------
+// Fallback local (sem Appwrite configurado, só desenvolvimento)
+// Reconstrói as linhas das tabelas a partir do snapshot em src/data.js
+// (listings já traz agent/agency embutidos). Tabelas sem dados locais
+// (profiles, leads, favorites, posts, faqs, geocache…) devolvem [].
+// ----------------------------------------------------------------
+function localPropertyRow(listing) {
+  const { features_list, agent, agency, price, title, cover_image, ...rest } = listing;
+  return {
+    ...rest,
+    $id: String(listing.numeric_id ?? listing.id),
+    numeric_id: listing.numeric_id ?? Number(listing.id),
+    preco: listing.preco ?? price?.amount ?? 0,
+    agent_id: agent ? String(agent.id) : undefined,
+    agency_id: agency ? String(agency.id) : undefined,
+    foto_capa: listing.foto_capa || listing.img || "",
+  };
+}
+
+function localRowsMap() {
+  const properties = localListings.map(localPropertyRow);
+  const agentsById = new Map();
+  const agenciesById = new Map();
+  const featuresByKey = new Map();
+  for (const l of localListings) {
+    if (l.agent) agentsById.set(String(l.agent.id), { ...l.agent, $id: String(l.agent.id), numeric_id: l.agent.id });
+    if (l.agency)
+      agenciesById.set(String(l.agency.id), { ...l.agency, $id: String(l.agency.id), numeric_id: l.agency.id });
+    for (const f of l.features_list || []) {
+      const key = `${f.id}:${f.name}`;
+      if (!featuresByKey.has(key)) featuresByKey.set(key, { ...f, $id: String(f.id), name: f.name, icon: f.icon });
+    }
+  }
+  return {
+    properties,
+    agents: [...agentsById.values()],
+    agencies: [...agenciesById.values()],
+    features: [...featuresByKey.values()],
+  };
+}
+
+function localRows(tableId, queries = []) {
+  const map = localRowsMap();
+  let rows = map[tableId] || [];
+  // Queries usados em db.js são Object.assign-style descriptors de
+  // node-appwrite (Query.equal) — objetos com método toString() do tipo
+  // `equal("campo", [valores…])`. Aplicamos só equal/orderAsc/limit/offset
+  // de forma defensiva; qualquer outra query é ignorada.
+  let offset = 0;
+  let limit = null;
+  for (const q of queries || []) {
+    let s = "";
+    try { s = q?.toString?.() || JSON.stringify(q); } catch { s = ""; }
+    const eq = s.match(/equal\("([^"]+)",\s*\[([^\]]*)\]\)/);
+    if (eq) {
+      const field = eq[1];
+      const vals = [...eq[2].matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+      if (vals.length) rows = rows.filter((r) => vals.includes(String(r[field] ?? "")));
+      continue;
+    }
+    const lm = s.match(/limit\((\d+)\)/);
+    if (lm) limit = Number(lm[1]);
+    const om = s.match(/offset\((\d+)\)/);
+    if (om) offset = Number(om[1]);
+  }
+  rows = [...rows].sort((a, b) => String(a.$id).localeCompare(String(b.$id)));
+  // feature_ids: ids numéricos das features do anúncio (para hasFeature).
+  if (tableId === T.properties) {
+    rows = rows.map((r) => {
+      const src = localListings.find((l) => String(l.numeric_id ?? l.id) === String(r.$id));
+      return { ...r, feature_ids: (src?.features_list || []).map((f) => String(f.id)) };
+    });
+  }
+  if (limit != null) rows = rows.slice(offset, offset + limit);
+  return rows;
+}
+
 function numericId(row) {
   const n = Number(row?.numeric_id);
   if (Number.isFinite(n) && n > 0) return n;
@@ -45,6 +146,7 @@ function numericId(row) {
 
 /** Lista todas as linhas de uma tabela, paginando em blocos de 100. */
 export async function fetchRows(tableId, queries = []) {
+  if (useLocalData()) return localRows(tableId, queries);
   const rows = [];
   for (let offset = 0; ; offset += PAGE) {
     const res = await tables().listRows(DATABASE_ID, tableId, [
@@ -60,6 +162,10 @@ export async function fetchRows(tableId, queries = []) {
 }
 
 export async function getRowById(tableId, rowId) {
+  if (useLocalData()) {
+    const rows = await fetchRows(tableId);
+    return rows.find((r) => String(r.$id) === String(rowId)) || null;
+  }
   try {
     return await tables().getRow(DATABASE_ID, tableId, String(rowId));
   } catch (e) {
@@ -225,9 +331,10 @@ export function mapProperty(row, features = [], agent = null, agency = null) {
     },
     img: coverUrl,
     verification: {
-      badge: true,
-      level: "contact_verified",
+      badge: Boolean(row.selo_verificado),
+      level: row.selo_verificado ? "verified" : row.telefone_contacto ? "contact_verified" : "none",
     },
+    selo_verificado: Boolean(row.selo_verificado),
     sponsored: Boolean(row.destaque),
     destaque: Boolean(row.destaque),
     is_novo: isNovo,
@@ -240,7 +347,7 @@ export function mapProperty(row, features = [], agent = null, agency = null) {
     agent: ag,
     agency: ac,
     owner_id: row.owner_id || null,
-    estado: row.estado || "publicado",
+    estado: normalizarEstadoImovel(row.estado),
     foto_capa: row.foto_capa || null,
     views_count: row.views_count || 0,
     telefone_contacto: row.telefone_contacto || (ag ? ag.telefone : ""),
@@ -366,7 +473,7 @@ export async function queryProperties(options = {}) {
 
   let rows = allRows;
 
-  if (estado && estado !== "all") rows = rows.filter((r) => (r.estado || "publicado") === estado);
+  if (estado && estado !== "all") rows = rows.filter((r) => normalizarEstadoImovel(r.estado) === normalizarEstadoImovel(estado));
   if (owner_id) rows = rows.filter((r) => String(r.owner_id || "") === String(owner_id));
 
   const tipoFinal = transacao || tipo;
@@ -436,6 +543,19 @@ export async function listPropertiesPaged(options = {}) {
 export async function getPropertyById(id, { incrementViews = true } = {}) {
   const numId = Number(id);
   if (!numId) return null;
+  if (useLocalData()) {
+    const row = await getRowById(T.properties, numId);
+    if (!row) return null;
+    const [agent, agency, features, gallery] = await Promise.all([
+      row.agent_id ? getRowById(T.agents, row.agent_id) : null,
+      row.agency_id ? getRowById(T.agencies, row.agency_id) : null,
+      featureRowsFor(row),
+      getPropertyPhotos(numId),
+    ]);
+    const prop = mapProperty(row, features, agent, agency);
+    prop.gallery = gallery;
+    return prop;
+  }
   const row = await getRowById(T.properties, numId);
   if (!row) return null;
 
@@ -489,7 +609,17 @@ export async function createProperty(data, ownerId = null) {
       criado_em: new Date().toISOString(),
       agent_id: data.agent_id ? String(data.agent_id) : undefined,
       agency_id: data.agency_id ? String(data.agency_id) : undefined,
-      estado: data.estado || "publicado",
+      estado: normalizarEstadoImovel(data.estado || "rascunho"),
+      selo_verificado: Boolean(data.selo_verificado),
+      moderador_id: data.moderador_id || undefined,
+      nota_correcao: data.nota_correcao || undefined,
+      motivo_rejeicao: data.motivo_rejeicao || undefined,
+      submetido_em: data.estado === "em_revisao" ? new Date().toISOString() : data.submetido_em || undefined,
+      publicado_em: data.estado === "publicado" ? new Date().toISOString() : undefined,
+      expira_em: data.expira_em || undefined,
+      preco_anterior: Number(data.preco_anterior) || Number(data.preco) || 0,
+      latitude: data.latitude !== undefined && data.latitude !== null ? Number(data.latitude) : undefined,
+      longitude: data.longitude !== undefined && data.longitude !== null ? Number(data.longitude) : undefined,
       owner_id: ownerId || data.owner_id || undefined,
       telefone_contacto: data.telefone_contacto || "",
       views_count: 0,
@@ -504,10 +634,35 @@ export async function createProperty(data, ownerId = null) {
   return getPropertyById(row.$id);
 }
 
-export async function updateProperty(id, data, ownerId = null) {
+export async function updateProperty(id, data, ownerId = null, meta = {}) {
   const existing = await getRowById(T.properties, Number(id));
   if (!existing) return null;
-  if (ownerId && String(existing.owner_id || "") !== String(ownerId)) return null;
+  if (ownerId && String(existing.owner_id || "") !== String(ownerId) && !meta.papelStaff) return null;
+
+  if (data.estado !== undefined) {
+    const de = normalizarEstadoImovel(existing.estado);
+    const para = normalizarEstadoImovel(data.estado);
+    if (para !== de) {
+      const staff = Boolean(meta.papelStaff);
+      if (!meta.bypassTransicao && !podeTransicionar(de, para, staff) && !(staff && podeTransicionar(de, para, false))) {
+        throw new Error(`Transição não permitida: ${de} → ${para}.`);
+      }
+      if (para === "correcao_pedida" && !String(data.nota_correcao || existing.nota_correcao || "").trim()) {
+        throw new Error("Pedir correção exige uma nota obrigatória.");
+      }
+      if (para === "rejeitado") {
+        const motivo = data.motivo_rejeicao || existing.motivo_rejeicao || "outro";
+        if (!MOTIVOS_REJEICAO.includes(motivo)) throw new Error("Motivo de rejeição inválido.");
+        data = { ...data, motivo_rejeicao: motivo };
+      }
+      data = {
+        ...data,
+        ...(para === "em_revisao" ? { submetido_em: new Date().toISOString() } : {}),
+        ...(para === "publicado" ? { publicado_em: new Date().toISOString(), selo_verificado: true } : {}),
+        ...(para === "pausado" ? { selo_verificado: false } : {}),
+      };
+    }
+  }
 
   const patch = {};
   const campos = [
@@ -530,16 +685,115 @@ export async function updateProperty(id, data, ownerId = null) {
   if (data.foto_capa !== undefined) patch.foto_capa = data.foto_capa || "";
   if (Array.isArray(data.feature_ids)) patch.feature_ids = data.feature_ids.map(String);
 
+  for (const campo of ["selo_verificado", "moderador_id", "nota_correcao", "motivo_rejeicao"] ) {
+    if (data[campo] !== undefined) patch[campo] = campo === "selo_verificado" ? Boolean(data[campo]) : data[campo];
+  }
+  for (const campo of ["submetido_em", "publicado_em", "expira_em"]) {
+    if (data[campo] !== undefined) patch[campo] = data[campo];
+  }
+  if (data.preco_anterior !== undefined) patch.preco_anterior = Number(data.preco_anterior);
+  else if (data.preco !== undefined && Number(existing.preco) > 0 && Number(data.preco) !== Number(existing.preco)) {
+    patch.preco_anterior = Number(existing.preco);
+  }
+  if (data.latitude !== undefined) patch.latitude = Number(data.latitude);
+  if (data.longitude !== undefined) patch.longitude = Number(data.longitude);
+  const estadoAntes = normalizarEstadoImovel(existing.estado);
+  const estadoDepois = data.estado !== undefined ? normalizarEstadoImovel(data.estado) : estadoAntes;
   await patchRow(T.properties, existing.$id, patch);
+  if (estadoDepois !== estadoAntes) {
+    await registarEventoPropriedade(existing.$id, {
+      de_estado: estadoAntes,
+      para_estado: estadoDepois,
+      autor_id: meta.autorId || ownerId || existing.owner_id || "",
+      papel: meta.papel || (meta.papelStaff ? "moderacao" : "anunciante"),
+      nota: data.nota_correcao || meta.nota || "",
+      motivo: data.motivo_rejeicao || meta.motivo || "",
+    }).catch(() => {});
+    const dono = existing.owner_id;
+    if (dono && String(dono) !== String(meta.autorId || "")) {
+      await criarNotificacao(dono, {
+        evento: `imovel_${estadoDepois}`,
+        titulo: "Anúncio atualizado",
+        mensagem: `O anúncio "${existing.titulo || ""}" passou para ${estadoDepois}.`,
+        payload: { imovel_id: String(existing.$id), estado: estadoDepois },
+      }).catch(() => {});
+    }
+  }
   return getPropertyById(existing.$id);
 }
 
-export async function deleteProperty(id, ownerId = null) {
+export async function deleteProperty(id, ownerId = null, meta = {}) {
   const row = await getRowById(T.properties, Number(id));
   if (!row) return false;
-  if (ownerId && String(row.owner_id || "") !== String(ownerId)) return false;
+  if (ownerId && String(row.owner_id || "") !== String(ownerId) && !meta.papelStaff) return false;
   await removePropertyData(row.$id);
   return true;
+}
+
+// -------------------------------------------------------------
+// EVENTOS / AUDITORIA (append-only, Fase 0/F02)
+// -------------------------------------------------------------
+export async function registarEventoPropriedade(imovelId, { de_estado = "", para_estado, autor_id = "", papel = "", nota = "", motivo = "" } = {}) {
+  if (useLocalData()) return null;
+  return insertRow(T.eventos, {
+    imovel_id: String(imovelId),
+    de_estado: de_estado || undefined,
+    para_estado,
+    autor_id: autor_id ? String(autor_id) : undefined,
+    papel: papel || undefined,
+    nota: nota || undefined,
+    motivo: motivo || undefined,
+    criado_em: new Date().toISOString(),
+  });
+}
+
+export async function listPropertyEvents(imovelId, { desdeMeses = 24 } = {}) {
+  const rows = await fetchRows(T.eventos, [Query.equal("imovel_id", String(imovelId))]);
+  const desde = Date.now() - desdeMeses * 30 * 24 * 60 * 60 * 1000;
+  return rows
+    .map((r) => ({ id: r.$id, ...r }))
+    .filter((r) => !r.criado_em || new Date(r.criado_em).getTime() >= desde)
+    .sort((a, b) => String(a.criado_em || "").localeCompare(String(b.criado_em || "")));
+}
+
+/** Valida submissão (F01) a partir da linha atual + galeria. */
+export async function validarImovelParaRevisao(imovelId, { contacto = "" } = {}) {
+  const row = await getRowById(T.properties, Number(imovelId));
+  if (!row) return ["Imóvel não encontrado."];
+  const fotos = await countPropertyPhotos(row.$id).catch(() => 0);
+  return validarSubmissaoImovel(row, { fotos, temCapa: Boolean(row.foto_capa), contacto });
+}
+
+/** Fila de moderação (F02): anúncios em revisão, mais antigos primeiro (SLA 24h). */
+export async function listModerationQueue({ limite = 100 } = {}) {
+  const rows = await fetchRows(T.properties, [Query.equal("estado", "em_revisao")]);
+  const refs = await lookupTables();
+  const now = Date.now();
+  return rows
+    .map((r) => enrich(r, refs))
+    .sort((a, b) => String(a.submetido_em || a.criado_em || "").localeCompare(String(b.submetido_em || b.criado_em || "")))
+    .slice(0, limite)
+    .map((p) => ({ ...p, sla_excedido: p.submetido_em ? now - new Date(p.submetido_em).getTime() > 24 * 60 * 60 * 1000 : false }));
+}
+
+/** Acções de moderador (F02). papelStaff=true ignora owner check. */
+export async function moderarImovel(id, { acao, nota = "", motivo = "outro", destaque, moderadorId = "" } = {}) {
+  const row = await getRowById(T.properties, Number(id));
+  if (!row) return null;
+  const mapa = {
+    aprovar: { estado: "publicado", selo_verificado: true, ...(destaque !== undefined ? { destaque: Boolean(destaque) } : {}) },
+    pedir_correcao: { estado: "correcao_pedida", nota_correcao: nota, selo_verificado: false },
+    rejeitar: { estado: "rejeitado", motivo_rejeicao: motivo, selo_verificado: false },
+    suspender: { estado: "pausado", nota_correcao: nota || undefined, selo_verificado: false },
+    atribuir: { moderador_id: moderadorId || undefined },
+    expirar: { estado: "expirado", selo_verificado: false },
+    republicar: { estado: "publicado", selo_verificado: true, ...(destaque !== undefined ? { destaque: Boolean(destaque) } : {}) },
+  };
+  const patch = mapa[acao];
+  if (!patch) throw new Error("Ação de moderação desconhecida.");
+  if (acao === "pedir_correcao" && !String(nota).trim()) throw new Error("Pedir correção exige uma nota obrigatória.");
+  if (acao === "rejeitar" && !MOTIVOS_REJEICAO.includes(motivo)) throw new Error("Motivo de rejeição inválido.");
+  return updateProperty(id, patch, null, { papelStaff: true, autorId: moderadorId, papel: "moderacao", bypassTransicao: acao === "atribuir" });
 }
 
 async function removePropertyData(propertyId) {
@@ -566,12 +820,14 @@ export async function getPropertyOwnerId(id) {
 // GEOCACHE
 // -------------------------------------------------------------
 export async function getGeocache(chave) {
+  if (useLocalData()) return null;
   const key = String(chave).toLowerCase();
   const res = await tables().listRows(DATABASE_ID, T.geocache, [Query.equal("chave", key), Query.limit(1)]);
   return res.rows[0] || null;
 }
 
 export async function setGeocache(chave, lat, lng) {
+  if (useLocalData()) return;
   const key = String(chave).toLowerCase();
   const existing = await getGeocache(key);
   const data = { chave: key, lat: lat ?? undefined, lng: lng ?? undefined, criado_em: new Date().toISOString() };
@@ -644,19 +900,113 @@ export async function createLead({
   mensagem = "",
   origem = "contacto",
   user_id = null,
+  canal = "",
+  agente_id = "",
+  campanha = "",
 }) {
+  const canalFinal = canal || (origem === "visita_agendada" ? "visita" : origem === "whatsapp" ? "whatsapp" : "formulario");
+  // Dedupe (F03): mesmo contacto + mesmo imóvel -> agrega no lead existente.
+  const tel = normalizarTelefone(telefone);
+  const mail = String(email || "").trim().toLowerCase();
+  if (imovel_id && (tel || mail)) {
+    const existentes = await fetchRows(T.leads, [Query.equal("imovel_id", String(imovel_id))]);
+    const dup = existentes.find((l) => {
+      const agora = new Date(l.criado_em || 0).getTime();
+      if (Date.now() - agora > 30 * 24 * 60 * 60 * 1000) return false;
+      return (tel && normalizarTelefone(l.telefone) === tel) || (mail && String(l.email || "").toLowerCase() === mail);
+    });
+    if (dup) return dup.$id;
+  }
+  const propRow = imovel_id ? await getRowById(T.properties, Number(imovel_id)).catch(() => null) : null;
   const row = await insertRow(T.leads, {
     nome,
     email: email || "sem-email@casas.ao",
     telefone,
     mensagem,
     origem,
+    canal: canalFinal,
+    agente_id: agente_id || propRow?.agent_id || undefined,
+    campanha: campanha || undefined,
+    estado: "novo",
     criado_em: new Date().toISOString(),
     imovel_id: imovel_id ? String(imovel_id) : undefined,
     tratado: false,
     user_id: user_id ? String(user_id) : undefined,
   });
+  const dono = propRow?.owner_id;
+  if (dono && String(dono) !== String(user_id || "")) {
+    await criarNotificacao(dono, {
+      evento: "lead_novo",
+      titulo: "Novo contacto",
+      mensagem: `${nome || "Um interessado"} contactou o anúncio "${propRow?.titulo || ""}".`,
+      payload: { lead_id: String(row.$id), imovel_id: String(imovel_id || ""), canal: canalFinal },
+    }).catch(() => {});
+  }
   return row.$id;
+}
+
+/** Regista clique de contacto (WhatsApp/telefone) como intenção (F03). */
+export async function registarContactoEvento(imovelId, canal, userId = null) {
+  await insertRow(T.contactoEventos, {
+    imovel_id: String(imovelId),
+    canal,
+    utilizador_id: userId ? String(userId) : undefined,
+    criado_em: new Date().toISOString(),
+  }).catch(() => null);
+  return true;
+}
+
+export async function getLeadMetrics(imovelId) {
+  const [leads, eventos, visitas] = await Promise.all([
+    fetchRows(T.leads, [Query.equal("imovel_id", String(imovelId))]),
+    fetchRows(T.contactoEventos, [Query.equal("imovel_id", String(imovelId))]).catch(() => []),
+    fetchRows(T.visitas, [Query.equal("imovel_id", String(imovelId))]).catch(() => []),
+  ]);
+  const porCanal = {};
+  for (const l of leads) porCanal[l.canal || l.origem || "formulario"] = (porCanal[l.canal || l.origem || "formulario"] || 0) + 1;
+  const tempos = leads.filter((l) => l.primeira_resposta_em && l.criado_em).map((l) => new Date(l.primeira_resposta_em) - new Date(l.criado_em));
+  return {
+    imovel_id: String(imovelId),
+    total_leads: leads.length,
+    leads_por_estado: ESTADOS_LEAD().reduce((acc, e) => ({ ...acc, [e]: leads.filter((l) => normalizarEstadoLead(l) === e).length }), {}),
+    leads_por_canal: porCanal,
+    cliques_whatsapp: eventos.filter((e) => e.canal === "whatsapp").length,
+    cliques_telefone: eventos.filter((e) => e.canal === "telefone").length,
+    visitas: visitas.length,
+    tempo_medio_primeira_resposta_horas: tempos.length ? Math.round((tempos.reduce((a, b) => a + b, 0) / tempos.length / 3600000) * 10) / 10 : null,
+    taxa_visita_sobre_contactos: leads.length ? Math.round((visitas.length / leads.length) * 1000) / 10 : 0,
+  };
+  function ESTADOS_LEAD() { return ["novo", "contactado", "negociacao", "visita_marcada", "ganho", "perdido"]; }
+}
+
+/** Transição de estado do lead (F03); marca primeira resposta. */
+export async function updateLeadEstado(leadId, novoEstado, userId = null) {
+  const row = await getRowById(T.leads, String(leadId));
+  if (!row) return null;
+  if (userId) {
+    const owner = row.imovel_id ? await getPropertyOwnerId(row.imovel_id) : null;
+    const isDono = String(owner || "") === String(userId);
+    const isComprador = String(row.user_id || "") === String(userId);
+    if (!isDono && !isComprador) return null;
+  }
+  const atual = normalizarEstadoLead(row);
+  if (!podeTransicionarLead(atual, novoEstado)) throw new Error(`Transição não permitida: ${atual} → ${novoEstado}.`);
+  const patch = { estado: novoEstado, tratado: ["contactado", "negociacao", "visita_marcada", "ganho"].includes(novoEstado) };
+  if (!row.primeira_resposta_em && novoEstado !== "novo") patch.primeira_resposta_em = new Date().toISOString();
+  await patchRow(T.leads, row.$id, patch);
+  return { ...row, ...patch, id: row.$id };
+}
+
+/** Marca leads parados >48h sem resposta (SLA F03) e notifica responsáveis. */
+export async function sinalizarLeadsParados({ horas = 48 } = {}) {
+  const leads = await fetchRows(T.leads);
+  const limite = Date.now() - horas * 60 * 60 * 1000;
+  const parados = leads.filter((l) => normalizarEstadoLead(l) === "novo" && new Date(l.criado_em || 0).getTime() < limite);
+  for (const l of parados) {
+    const dono = l.imovel_id ? await getPropertyOwnerId(l.imovel_id).catch(() => null) : null;
+    if (dono) await criarNotificacao(dono, { evento: "lead_sem_resposta", titulo: "Lead sem resposta", mensagem: `O contacto de ${l.nome || ""} aguarda resposta há mais de ${horas}h.`, payload: { lead_id: String(l.$id) } }).catch(() => {});
+  }
+  return { sinalizados: parados.length, ids: parados.map((l) => l.$id) };
 }
 
 function mapLeadRow(row, property = null) {
@@ -664,7 +1014,8 @@ function mapLeadRow(row, property = null) {
     ...row,
     id: row.$id,
     numeric_id: numericId(row),
-    tratado: Boolean(row.tratado),
+    estado: normalizarEstadoLead(row),
+    tratado: Boolean(row.tratado) || normalizarEstadoLead(row) !== "novo",
     imovel: property ? { id: numericId(property), titulo: property.titulo } : null,
     imovel_titulo: property?.titulo || null,
   };
@@ -695,7 +1046,7 @@ export async function getReceivedLeads(userId, filtro = "") {
   const byId = new Map(properties.map((p) => [String(p.$id), p]));
   const rows = leads.filter((l) => String(byId.get(String(l.imovel_id))?.owner_id || "") === uid);
   const filtrados =
-    filtro === "novos" ? rows.filter((l) => !l.tratado) : filtro === "tratados" ? rows.filter((l) => l.tratado) : rows;
+    filtro === "novos" ? rows.filter((l) => normalizarEstadoLead(l) === "novo") : filtro === "tratados" ? rows.filter((l) => normalizarEstadoLead(l) !== "novo") : rows;
   return filtrados
     .map((l) => mapLeadRow(l, byId.get(String(l.imovel_id))))
     .sort((a, b) => String(b.criado_em || "").localeCompare(String(a.criado_em || "")));
@@ -783,8 +1134,284 @@ export async function markLeadTreated(leadId, userId = null) {
 }
 
 // -------------------------------------------------------------
-// FAVORITOS
+// NOTIFICAÇÕES (outbox, Fase 0) — canal interno funcional; email/whatsapp
+// ficam registados como pendentes até haver provedor (decisão §6 do plano).
 // -------------------------------------------------------------
+export async function criarNotificacao(utilizadorId, { canal = "interno", evento = "geral", titulo = "", mensagem = "", payload = {} } = {}) {
+  if (!utilizadorId) return null;
+  return insertRow(T.notificacoes, {
+    utilizador_id: String(utilizadorId),
+    canal,
+    evento,
+    titulo: titulo || undefined,
+    mensagem: mensagem || undefined,
+    payload: JSON.stringify(payload || {}),
+    estado: "pendente",
+    tentativas: 0,
+    criado_em: new Date().toISOString(),
+  });
+}
+
+export async function listNotificacoes(utilizadorId, { apenasNaoLidas = false, limite = 50 } = {}) {
+  const rows = await fetchRows(T.notificacoes, [Query.equal("utilizador_id", String(utilizadorId))]);
+  return rows
+    .filter((r) => !apenasNaoLidas || !r.lida_em)
+    .sort((a, b) => String(b.criado_em || "").localeCompare(String(a.criado_em || "")))
+    .slice(0, limite)
+    .map((r) => { try { return { ...r, id: r.$id, payload: r.payload ? JSON.parse(r.payload) : {} }; } catch { return { ...r, id: r.$id, payload: {} }; } });
+}
+
+export async function marcarNotificacaoLida(id, utilizadorId) {
+  const row = await getRowById(T.notificacoes, String(id));
+  if (!row || String(row.utilizador_id) !== String(utilizadorId)) return false;
+  await patchRow(T.notificacoes, row.$id, { lida_em: new Date().toISOString() });
+  return true;
+}
+
+export async function contarNaoLidas(utilizadorId) {
+  const rows = await fetchRows(T.notificacoes, [Query.equal("utilizador_id", String(utilizadorId))]);
+  return rows.filter((r) => !r.lida_em).length;
+}
+
+/**
+ * Processa a outbox: marca internas como entregues; email/whatsapp ficam
+ * pendentes (sem provedor) e são devolvidos para inspeção/logs.
+ */
+export async function processarNotificacoes({ limite = 50 } = {}) {
+  const rows = await fetchRows(T.notificacoes, [Query.equal("estado", "pendente")]);
+  const lote = rows.slice(0, limite);
+  let entregues = 0;
+  const semProvedor = [];
+  for (const n of lote) {
+    const canal = n.canal || "interno";
+    if (canal === "interno") {
+      await patchRow(T.notificacoes, n.$id, { estado: "enviada", enviada_em: new Date().toISOString(), tentativas: Number(n.tentativas || 0) + 1 });
+      entregues++;
+    } else {
+      semProvedor.push({ id: n.$id, canal, evento: n.evento });
+      await patchRow(T.notificacoes, n.$id, { tentativas: Number(n.tentativas || 0) + 1 });
+    }
+  }
+  return { processadas: lote.length, entregues, aguardando_provedor: semProvedor.length, detalhes: semProvedor };
+}
+
+// -------------------------------------------------------------
+// PESQUISAS GUARDADAS & ALERTAS (F04)
+// -------------------------------------------------------------
+export async function createSavedSearch(userId, { filtros = {}, canal = "email", frequencia = "diaria" } = {}) {
+  const token = crypto.randomBytes(24).toString("hex");
+  const row = await insertRow(T.pesquisas, {
+    utilizador_id: String(userId),
+    filtros: JSON.stringify(filtros),
+    canal,
+    frequencia,
+    ativo: true,
+    token_descadastro: token,
+    criado_em: new Date().toISOString(),
+  });
+  return { id: row.$id, token_descadastro: token, ...row };
+}
+
+export async function listSavedSearches(userId) {
+  const rows = await fetchRows(T.pesquisas, [Query.equal("utilizador_id", String(userId))]);
+  return rows.map((r) => { try { return { ...r, id: r.$id, filtros: JSON.parse(r.filtros || "{}") }; } catch { return { ...r, id: r.$id, filtros: {} }; } });
+}
+
+export async function deleteSavedSearch(id, userId) {
+  const row = await getRowById(T.pesquisas, String(id));
+  if (!row || String(row.utilizador_id) !== String(userId)) return false;
+  return removeRow(T.pesquisas, row.$id);
+}
+
+export async function desativarPesquisaPorToken(token) {
+  if (!token) return false;
+  const rows = await fetchRows(T.pesquisas, [Query.equal("token_descadastro", String(token))]);
+  const row = rows[0];
+  if (!row) return false;
+  await patchRow(T.pesquisas, row.$id, { ativo: false });
+  return true;
+}
+
+/** Motor de alertas (F04): nova correspondência, descida de preço em favoritos. */
+export async function executarAlertas() {
+  const [pesquisas, favoritos, propriedades] = await Promise.all([
+    fetchRows(T.pesquisas).catch(() => []),
+    fetchRows(T.favorites).catch(() => []),
+    fetchRows(T.properties),
+  ]);
+  const publicados = propriedades.filter((p) => normalizarEstadoImovel(p.estado) === "publicado");
+  let alertas = 0;
+  const porUtilizador = new Map();
+  // correspondências de pesquisas ativas
+  for (const s of pesquisas.filter((x) => x.ativo)) {
+    let filtros = {};
+    try { filtros = JSON.parse(s.filtros || "{}"); } catch {}
+    const matches = publicados.filter((p) => {
+      if (filtros.tipo && p.tipo !== filtros.tipo) return false;
+      if (filtros.preco_max && Number(p.preco) > Number(filtros.preco_max)) return false;
+      if (filtros.preco_min && Number(p.preco) < Number(filtros.preco_min)) return false;
+      if (filtros.tipologia && p.tipologia !== filtros.tipologia) return false;
+      if (filtros.local && !String(p.local || "").toLowerCase().includes(String(filtros.local).toLowerCase())) return false;
+      const desde = s.ultimo_envio_em ? new Date(s.ultimo_envio_em).getTime() : 0;
+      return new Date(p.criado_em || 0).getTime() > desde;
+    });
+    if (matches.length) {
+      const lista = porUtilizador.get(String(s.utilizador_id)) || [];
+      lista.push(...matches.map((m) => ({ tipo: "novo_imovel", imovel_id: String(m.$id), titulo: m.titulo })));
+      porUtilizador.set(String(s.utilizador_id), lista);
+      await patchRow(T.pesquisas, s.$id, { ultimo_envio_em: new Date().toISOString() });
+    }
+  }
+  // descidas de preço >=5% em favoritos
+  const porId = new Map(publicados.map((p) => [String(p.$id), p]));
+  for (const f of favoritos) {
+    const p = porId.get(String(f.imovel_id));
+    if (!p || !(Number(p.preco_anterior) > 0)) continue;
+    const queda = (Number(p.preco_anterior) - Number(p.preco)) / Number(p.preco_anterior);
+    if (queda >= 0.05) {
+      const lista = porUtilizador.get(String(f.user_id)) || [];
+      lista.push({ tipo: "descida_preco", imovel_id: String(p.$id), titulo: p.titulo, queda_pct: Math.round(queda * 1000) / 10 });
+      porUtilizador.set(String(f.user_id), lista);
+    }
+  }
+  // regra: máx. 1 email/dia -> agrupar por utilizador (canal email pendente sem provedor; interno entregue)
+  for (const [uid, itens] of porUtilizador.entries()) {
+    await criarNotificacao(uid, { canal: "email", evento: "alerta_resumo", titulo: "Novos imóveis para ti", mensagem: `${itens.length} novidade(s) nas tuas preferências.`, payload: { itens } }).catch(() => {});
+    alertas++;
+  }
+  return { utilizadores_alertados: porUtilizador.size, alertas, detalhe: [...porUtilizador.entries()].map(([uid, itens]) => ({ uid, total: itens.length })) };
+}
+
+// -------------------------------------------------------------
+// VISITAS (F05)
+// -------------------------------------------------------------
+export async function pedirVisita({ imovel_id, comprador_id, agente_id = "", lead_id = "", inicio, fim, nota = "" }) {
+  const erroJanela = validarJanelaVisita(inicio, fim);
+  if (erroJanela) throw new Error(erroJanela);
+    const existentesAgente = agente_id ? await fetchRows(T.visitas, [Query.equal("agente_id", String(agente_id))]) : [];
+  const existentesImovel = await fetchRows(T.visitas, [Query.equal("imovel_id", String(imovel_id))]);
+  if (conflitaVisita(existentesImovel, inicio, fim)) throw new Error("Já existe uma visita para este imóvel nesse horário.");
+  if (conflitaVisita(existentesAgente, inicio, fim)) throw new Error("O agente já tem uma visita sobreposta.");
+  const ini = new Date(inicio).getTime();
+  const mesmoBloco = existentesAgente.filter((v) => ["pedido", "confirmada", "reagendada"].includes(v.estado) && Math.abs(new Date(v.inicio).getTime() - ini) < 2 * 60 * 60 * 1000).length;
+  if (mesmoBloco >= 3) throw new Error("Limite de 3 visitas por bloco de 2h atingido.");
+  if (agente_id) {
+    const bloqueios = await fetchRows(T.bloqueios, [Query.equal("agente_id", String(agente_id))]).catch(() => []);
+    const bloqueado = bloqueios.some((b) => ini < new Date(b.ate).getTime() && new Date(fim).getTime() > new Date(b.de).getTime());
+    if (bloqueado) throw new Error("Horário bloqueado na agenda do agente.");
+  }
+  const row = await insertRow(T.visitas, {
+    imovel_id: String(imovel_id),
+    lead_id: lead_id || undefined,
+    comprador_id: String(comprador_id),
+    agente_id: agente_id || undefined,
+    inicio: new Date(inicio).toISOString(),
+    fim: new Date(fim).toISOString(),
+    estado: "pedido",
+    nota: nota || undefined,
+    criado_em: new Date().toISOString(),
+  });
+  const prop = await getRowById(T.properties, Number(imovel_id)).catch(() => null);
+  const destino = agente_id || prop?.agent_id || prop?.owner_id;
+  if (destino && String(destino) !== String(comprador_id)) {
+    await criarNotificacao(destino, { evento: "visita_pedida", titulo: "Pedido de visita", mensagem: `Nova visita pedida para ${new Date(inicio).toLocaleString("pt-AO")}.`, payload: { visita_id: String(row.$id) } }).catch(() => {});
+  }
+  return row;
+}
+
+export async function listVisitasDoUtilizador(userId) {
+  const [comoComprador, comoAgente] = await Promise.all([
+    fetchRows(T.visitas, [Query.equal("comprador_id", String(userId))]).catch(() => []),
+    fetchRows(T.visitas, [Query.equal("agente_id", String(userId))]).catch(() => []),
+  ]);
+  const todas = [...comoComprador, ...comoAgente];
+  const vistos = new Set();
+  return todas.filter((v) => { const k = String(v.$id); if (vistos.has(k)) return false; vistos.add(k); return true; }).sort((a, b) => String(b.inicio || "").localeCompare(String(a.inicio || "")));
+}
+
+export async function atualizarVisita(id, novoEstado, userId = null, { motivo = "" } = {}) {
+  const row = await getRowById(T.visitas, String(id));
+  if (!row) return null;
+  if (userId && ![String(row.comprador_id), String(row.agente_id || "")].includes(String(userId))) {
+    const dono = row.imovel_id ? await getPropertyOwnerId(row.imovel_id).catch(() => null) : null;
+    if (String(dono || "") !== String(userId)) return null;
+  }
+  const atual = row.estado || "pedido";
+  if (!(TRANSICOES_VISITA[atual] || []).includes(novoEstado)) throw new Error(`Transição não permitida: ${atual} → ${novoEstado}.`);
+  if (novoEstado === "cancelada" && String(row.comprador_id) === String(userId)) {
+    const horas = (new Date(row.inicio).getTime() - Date.now()) / 3600000;
+    if (horas < 4) throw new Error("Cancelamento só até 4h antes da visita.");
+  }
+  const patch = { estado: novoEstado, ...(motivo ? { motivo } : {}) };
+  await patchRow(T.visitas, row.$id, patch);
+  if (novoEstado === "confirmada" && row.lead_id) {
+    await patchRow(T.leads, String(row.lead_id), { estado: "visita_marcada" }).catch(() => {});
+  }
+  const outro = String(row.comprador_id) === String(userId) ? (row.agente_id || row.imovel_id) : row.comprador_id;
+  if (outro) await criarNotificacao(outro, { evento: `visita_${novoEstado}`, titulo: "Visita atualizada", mensagem: `A visita passou para ${novoEstado}.`, payload: { visita_id: String(row.$id) } }).catch(() => {});
+  return { ...row, ...patch };
+}
+
+export async function criarBloqueioAgenda(agenteId, { de, ate, motivo = "" }) {
+  return insertRow(T.bloqueios, { agente_id: String(agenteId), de: new Date(de).toISOString(), ate: new Date(ate).toISOString(), motivo: motivo || undefined, criado_em: new Date().toISOString() });
+}
+
+export async function gerarLembretesVisitas() {
+  const visitas = await fetchRows(T.visitas).catch(() => []);
+  const agora = Date.now();
+  let gerados = 0;
+  for (const v of visitas.filter((x) => x.estado === "confirmada")) {
+    const horas = (new Date(v.inicio).getTime() - agora) / 3600000;
+    const janela = (horas > 22 && horas <= 26) || (horas > 1 && horas <= 3);
+    if (!janela) continue;
+    await criarNotificacao(v.comprador_id, { canal: "email", evento: "visita_lembrete", titulo: "Lembrete de visita", mensagem: `Visita em ${Math.round(horas)}h.`, payload: { visita_id: String(v.$id) } }).catch(() => {});
+    gerados++;
+  }
+  return { gerados };
+}
+
+// -------------------------------------------------------------
+// DENÚNCIAS (F06)
+// -------------------------------------------------------------
+export async function criarDenuncia({ imovel_id, autor_id = "", motivo }) {
+  if (!String(motivo || "").trim()) throw new Error("Indique o motivo da denúncia.");
+  return insertRow(T.denuncias, { imovel_id: String(imovel_id), autor_id: autor_id || undefined, motivo: String(motivo).trim().slice(0, 500), estado: "pendente", criado_em: new Date().toISOString() });
+}
+
+export async function listDenuncias(estado = "") {
+  const rows = await fetchRows(T.denuncias).catch(() => []);
+  return rows.filter((d) => !estado || d.estado === estado).sort((a, b) => String(b.criado_em || "").localeCompare(String(a.criado_em || "")));
+}
+
+export async function resolverDenuncia(id, { decisao = "", estado = "resolvida" } = {}) {
+  const row = await getRowById(T.denuncias, String(id));
+  if (!row) return null;
+  await patchRow(T.denuncias, row.$id, { estado, decisao: decisao || undefined });
+  return { ...row, estado, decisao };
+}
+
+// -------------------------------------------------------------
+// BACKOFFICE helpers (F06)
+// -------------------------------------------------------------
+export async function listUtilizadores({ papel = "", limite = 200 } = {}) {
+  const rows = await fetchRows(T.profiles);
+  return rows.map(toUser).filter((u) => !papel || u.papel === papel).slice(0, limite);
+}
+
+export async function definirPapelUtilizador(userId, papel) {
+  if (!PAPEIS.includes(papel)) throw new Error("Papel inválido.");
+  const profile = await findProfile(userId);
+  if (!profile) return null;
+  const updated = await patchRow(T.profiles, profile.$id, { papel });
+  return toUser(updated);
+}
+
+export async function suspenderUtilizador(userId, suspenso) {
+  const profile = await findProfile(userId);
+  if (!profile) return null;
+  const updated = await patchRow(T.profiles, profile.$id, { suspenso: Boolean(suspenso) });
+  return toUser(updated);
+}
 export async function toggleFavorite(userId, propertyId) {
   const uid = String(userId);
   const pid = String(Number(propertyId));
@@ -910,7 +1537,10 @@ function toUser(profile) {
     nome: profile.nome || `${first} ${last}`.trim() || profile.username || "",
     tipo: profile.tipo || "comprador",
     telefone: profile.telefone || "",
-    is_superuser: false,
+    papel: normalizarPapel(profile),
+    is_superuser: normalizarPapel(profile) === "administrador",
+    suspenso: Boolean(profile.suspenso),
+    telefone_verificado: Boolean(profile.telefone_verificado),
   };
 }
 

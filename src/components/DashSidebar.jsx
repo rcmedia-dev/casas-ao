@@ -4,10 +4,26 @@ import SidebarUserMenu from "./SidebarUserMenu";
 
 export default function DashSidebar({ aba, profile, contadores = {}, variant }) {
   const { n_favoritos = 0, n_pedidos = 0, leads_novos = 0 } = contadores;
-  const dashboardShell = variant === "buyer-dashboard" || variant === "advertiser-dashboard";
+  // Staff usa SEMPRE a variante admin, mesmo se o tipo for comprador/anunciante.
+  const isAdmin = variant === "admin-dashboard" || profile.is_admin || profile.is_staff;
+  const dashboardShell = variant === "buyer-dashboard" || variant === "advertiser-dashboard" || variant === "admin-dashboard";
   const nome = profile.nome || profile.username || "Utilizador";
   const iniciais = nome.split(/\s+/).slice(0, 2).map((parte) => parte[0]).join("").toUpperCase();
-  const dashboardLinks = profile.is_anunciante
+  const papel = profile.papel || "";
+  const dashboardLinks = isAdmin
+    ? [
+        { href: "/admin", label: "Backoffice", icon: "ph-shield-check", active: aba === "admin" || aba === "resumo", section: "Administração" },
+        ...(papel === "administrador" || papel === "moderador"
+          ? [{ href: "/admin#moderacao", label: "Moderação de imóveis", icon: "ph-gavel", active: aba === "moderacao", count: contadores.fila_moderacao, section: "Administração" }]
+          : []),
+        ...(papel === "administrador" || papel === "moderador"
+          ? [{ href: "/admin#denuncias", label: "Denúncias", icon: "ph-flag", active: aba === "denuncias", count: contadores.denuncias_pendentes, section: "Administração" }]
+          : []),
+        ...(papel === "administrador"
+          ? [{ href: "/admin#utilizadores", label: "Utilizadores", icon: "ph-users-three", active: aba === "utilizadores", section: "Administração" }]
+          : []),
+      ]
+    : profile.is_anunciante
     ? [
         { href: "/dashboard", label: "Visão geral", icon: "ph-squares-four", active: aba === "resumo" },
         { href: "/anuncios", label: "Os meus anúncios", icon: "ph-buildings", active: aba === "anuncios", count: contadores.n_anuncios },
@@ -18,11 +34,27 @@ export default function DashSidebar({ aba, profile, contadores = {}, variant }) 
         { href: "/dashboard", label: "Visão geral", icon: "ph-squares-four", active: aba === "resumo" },
         { href: "/favoritos", label: "Favoritos", icon: "ph-heart", active: aba === "favoritos", count: n_favoritos },
         { href: "/pedidos", label: "Pedidos", icon: "ph-chat-circle-text", active: aba === "pedidos", count: n_pedidos },
+        { href: "/visitas", label: "Visitas", icon: "ph-calendar-blank", active: aba === "visitas" },
+        { href: "/pesquisas", label: "Pesquisas guardadas", icon: "ph-magnifying-glass", active: aba === "pesquisas" },
         { href: "/conta", label: "Definições", icon: "ph-gear-six", active: aba === "conta" },
       ];
 
   if (dashboardShell) {
-    const mobileLinks = profile.is_anunciante
+    const mobileLinks = isAdmin
+      ? [
+          { href: "/admin", label: "Backoffice", icon: "ph-shield-check", active: aba === "admin" || aba === "resumo" },
+          ...(papel === "administrador" || papel === "moderador"
+            ? [{ href: "/admin#moderacao", label: "Moderação", icon: "ph-gavel", active: aba === "moderacao", count: contadores.fila_moderacao }]
+            : []),
+          ...(papel === "administrador" || papel === "moderador"
+            ? [{ href: "/admin#denuncias", label: "Denúncias", icon: "ph-flag", active: aba === "denuncias", count: contadores.denuncias_pendentes }]
+            : []),
+          ...(papel === "administrador"
+            ? [{ href: "/admin#utilizadores", label: "Utilizadores", icon: "ph-users-three", active: aba === "utilizadores" }]
+            : []),
+          { href: "/dashboard", label: "Painel", icon: "ph-squares-four", active: aba === "dashboard" },
+        ]
+      : profile.is_anunciante
       ? [
           { href: "/dashboard", label: "Início", icon: "ph-squares-four", active: aba === "resumo" },
           { href: "/anuncios", label: "Anúncios", icon: "ph-buildings", active: aba === "anuncios", count: contadores.n_anuncios },
@@ -33,31 +65,44 @@ export default function DashSidebar({ aba, profile, contadores = {}, variant }) 
           { href: "/dashboard", label: "Início", icon: "ph-squares-four", active: aba === "resumo" },
           { href: "/favoritos", label: "Favoritos", icon: "ph-heart", active: aba === "favoritos", count: n_favoritos },
           { href: "/pedidos", label: "Pedidos", icon: "ph-chat-circle-text", active: aba === "pedidos", count: n_pedidos },
+          { href: "/visitas", label: "Visitas", icon: "ph-calendar-blank", active: aba === "visitas" },
+          { href: "/pesquisas", label: "Pesquisas", icon: "ph-magnifying-glass", active: aba === "pesquisas" },
           { href: "/conta", label: "Conta", icon: "ph-user-circle", active: aba === "conta" },
         ];
 
     return (
       <>
         <aside className="dashboard-sidebar" aria-label="Navegação principal">
-          <Link className="dashboard-brand" href="/dashboard" aria-label="casas.ao início">
+          <Link className="dashboard-brand" href={isAdmin ? "/admin" : "/dashboard"} aria-label="casas.ao início">
             <span className="dashboard-brand-mark"><i className="ph ph-house-line" aria-hidden="true"></i></span>
             <span>casas<span>.ao</span></span>
           </Link>
           <div className="dashboard-sidebar-scroll">
-            <p className="dashboard-side-label">O meu espaço</p>
-            <nav className="dashboard-nav" aria-label="O meu espaço">
+            <p className="dashboard-side-label">{isAdmin ? "Administração" : "O meu espaço"}</p>
+            <nav className="dashboard-nav" aria-label={isAdmin ? "Administração" : "O meu espaço"}>
               {dashboardLinks.map((item) => (
                 <Link key={item.href} href={item.href} className={item.active ? "active" : ""} aria-current={item.active ? "page" : undefined}>
                   <i className={`ph ${item.icon}`} aria-hidden="true"></i>{item.label}
                   {item.count > 0 && <span className="dashboard-nav-count">{item.count}</span>}
                 </Link>
               ))}
-              {profile.is_anunciante && (
+              {!isAdmin && profile.is_anunciante && (
                 <Link href="/conta" className={aba === "conta" ? "active" : ""} aria-current={aba === "conta" ? "page" : undefined}>
                   <i className="ph ph-gear-six" aria-hidden="true"></i>Definições
                 </Link>
               )}
             </nav>
+            {isAdmin ? (
+              <>
+                <p className="dashboard-side-label">Plataforma</p>
+                <nav className="dashboard-nav" aria-label="Plataforma">
+                  <Link href="/imoveis"><i className="ph ph-buildings" aria-hidden="true"></i>Ver site público</Link>
+                  <Link href="/dashboard"><i className="ph ph-squares-four" aria-hidden="true"></i>Meu painel pessoal</Link>
+                  <Link href="/conta"><i className="ph ph-gear-six" aria-hidden="true"></i>Definições da conta</Link>
+                </nav>
+              </>
+            ) : (
+            <>
             <p className="dashboard-side-label">Descobrir</p>
             <nav className="dashboard-nav" aria-label="Descobrir">
               {profile.is_anunciante ? (
@@ -76,6 +121,8 @@ export default function DashSidebar({ aba, profile, contadores = {}, variant }) 
               <i className="ph ph-sparkle" aria-hidden="true"></i>
               <span>{profile.is_anunciante ? <>Dê mais visibilidade aos seus imóveis<br /><strong>Conhecer os planos</strong></> : <>Encontre o seu próximo lar<br /><strong>Explorar recomendações</strong></>}</span>
             </Link>
+            </>
+            )}
           </div>
           <div className="dashboard-profile">
             <span className="dashboard-avatar" aria-hidden="true">{iniciais}</span>
@@ -111,11 +158,32 @@ export default function DashSidebar({ aba, profile, contadores = {}, variant }) 
           }`}
         >
           <p className={`mb-2 px-3 text-[11px] font-bold uppercase tracking-widest ${dashboardShell ? "text-white/70" : "text-muted"}`}>
-            {profile.is_anunciante ? "Anunciante" : "Comprador / Arrendador"}
+            {isAdmin ? "Administração" : profile.is_anunciante ? "Anunciante" : "Comprador / Arrendador"}
           </p>
 
           <nav className="space-y-1">
-            {profile.is_anunciante ? (
+            {isAdmin ? (
+              <>
+                <Link href="/admin" className={navClass(aba === "admin" || aba === "resumo")}>
+                  <i className="ph ph-shield-check text-lg"></i> Backoffice
+                </Link>
+                {(papel === "administrador" || papel === "moderador") && (
+                  <Link href="/admin#moderacao" className={navClass(aba === "moderacao")}>
+                    <i className="ph ph-gavel text-lg"></i> Moderação de imóveis
+                  </Link>
+                )}
+                {(papel === "administrador" || papel === "moderador") && (
+                  <Link href="/admin#denuncias" className={navClass(aba === "denuncias")}>
+                    <i className="ph ph-flag text-lg"></i> Denúncias
+                  </Link>
+                )}
+                {papel === "administrador" && (
+                  <Link href="/admin#utilizadores" className={navClass(aba === "utilizadores")}>
+                    <i className="ph ph-users-three text-lg"></i> Utilizadores
+                  </Link>
+                )}
+              </>
+            ) : profile.is_anunciante ? (
               <>
                 <Link href="/dashboard" className={navClass(aba === "resumo")}>
                   <i className="ph ph-squares-four text-lg"></i> Resumo
@@ -168,7 +236,7 @@ export default function DashSidebar({ aba, profile, contadores = {}, variant }) 
               <i className="ph ph-gear-six text-lg"></i> Definições
             </Link>
 
-            {!profile.is_anunciante && (
+            {!isAdmin && !profile.is_anunciante && (
               <div className={`!mt-6 border-t pt-4 ${dashboardShell ? "border-white/20" : "border-line"}`}>
                 <div className={`rounded-md p-4 ${dashboardShell ? "border border-white/15 bg-white/10 text-white" : "bg-gradient-to-br from-accent to-orange text-white"}`}>
                   <i className="ph ph-briefcase text-2xl" aria-hidden="true"></i>

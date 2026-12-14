@@ -17,6 +17,7 @@ export default function DashHeader({
   searchLabel = "Pesquisar imóveis",
   searchValue = "",
   showSearch = true,
+  crumbRoot = "O meu espaço",
 }) {
   const nome = user.nome || user.username;
   const inicial = nome.split(/\s+/).slice(0, 2).map((parte) => parte[0]).join("").toUpperCase();
@@ -24,10 +25,10 @@ export default function DashHeader({
     <div className={dashboardShell ? "dashboard-topbar" : "mb-6 flex flex-wrap items-center justify-between gap-4"}>
       {dashboardShell ? (
         <>
-          <Link className="dashboard-mobile-brand" href="/dashboard" aria-label="casas.ao início">
+          <Link className="dashboard-mobile-brand" href={profile.is_admin || profile.is_staff ? "/admin" : "/dashboard"} aria-label="casas.ao início">
             <span className="dashboard-brand-mark"><i className="ph ph-house-line" aria-hidden="true"></i></span>casas.ao
           </Link>
-          <p className="dashboard-crumb">O meu espaço <span aria-hidden="true">/</span> {pageTitle}</p>
+          <p className="dashboard-crumb">{crumbRoot} <span aria-hidden="true">/</span> {pageTitle}</p>
           <DashboardTopActions
             email={user.email}
             nome={nome}

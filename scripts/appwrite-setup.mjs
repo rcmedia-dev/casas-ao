@@ -7,6 +7,7 @@
  */
 import { DatabaseSync } from "node:sqlite";
 import crypto from "node:crypto";
+import { existsSync } from "node:fs";
 import {
   Client,
   TablesDB,
@@ -63,6 +64,10 @@ const SCHEMA = {
       S("telefone", 30),
       S("legacy_password", 512),
       S("created_at", 40),
+      S("papel", 24),
+      S("verificado_em", 40),
+      B("suspenso"),
+      B("telefone_verificado"),
     ],
     indexes: [
       { key: "username_idx", type: TablesDBIndexType.Key, columns: ["username"] },
@@ -94,6 +99,16 @@ const SCHEMA = {
       S("conservacao", 30),
       S("mobiliario", 30),
       S("feature_ids", 64, false, true),
+      B("selo_verificado"),
+      S("moderador_id", 64),
+      S("nota_correcao", 1000),
+      S("motivo_rejeicao", 64),
+      D("submetido_em"),
+      D("publicado_em"),
+      D("expira_em"),
+      F("preco_anterior"),
+      F("latitude"),
+      F("longitude"),
     ],
     indexes: [
       { key: "estado_idx", type: TablesDBIndexType.Key, columns: ["estado"] },
@@ -188,11 +203,121 @@ const SCHEMA = {
       S("imovel_id", 64),
       B("tratado"),
       S("user_id", 64),
+      S("estado", 30),
+      S("canal", 30),
+      S("agente_id", 64),
+      D("primeira_resposta_em"),
+      S("campanha", 100),
+      S("deduplicado_de", 64),
     ],
     indexes: [
       { key: "lead_user_idx", type: TablesDBIndexType.Key, columns: ["user_id"] },
       { key: "lead_imovel_idx", type: TablesDBIndexType.Key, columns: ["imovel_id"] },
+      { key: "lead_estado_idx", type: TablesDBIndexType.Key, columns: ["estado"] },
     ],
+  },
+  lead_messages: {
+    attributes: [
+      S("lead_id", 64, true),
+      S("sender_id", 64, true),
+      S("sender_email", 254),
+      S("sender_name", 150),
+      S("body", 4000, true),
+      S("created_at", 40),
+    ],
+    indexes: [{ key: "lead_msg_idx", type: TablesDBIndexType.Key, columns: ["lead_id"] }],
+  },
+  propriedade_eventos: {
+    attributes: [
+      S("imovel_id", 64, true),
+      S("de_estado", 30),
+      S("para_estado", 30, true),
+      S("autor_id", 64),
+      S("papel", 24),
+      S("nota", 1000),
+      S("motivo", 64),
+      S("criado_em", 40),
+    ],
+    indexes: [
+      { key: "evento_imovel_idx", type: TablesDBIndexType.Key, columns: ["imovel_id"] },
+      { key: "evento_data_idx", type: TablesDBIndexType.Key, columns: ["criado_em"] },
+    ],
+  },
+  notificacoes: {
+    attributes: [
+      S("utilizador_id", 64, true),
+      S("canal", 20, true),
+      S("evento", 64),
+      S("titulo", 250),
+      S("mensagem", 1000),
+      S("payload", 5000),
+      S("estado", 20, true),
+      I("tentativas"),
+      D("enviada_em"),
+      D("lida_em"),
+      S("criado_em", 40),
+    ],
+    indexes: [
+      { key: "notif_user_idx", type: TablesDBIndexType.Key, columns: ["utilizador_id"] },
+      { key: "notif_estado_idx", type: TablesDBIndexType.Key, columns: ["estado"] },
+    ],
+  },
+  pesquisas_guardadas: {
+    attributes: [
+      S("utilizador_id", 64, true),
+      S("filtros", 2000, true),
+      S("canal", 20),
+      S("frequencia", 20),
+      B("ativo"),
+      S("token_descadastro", 128),
+      S("ultimo_envio_em", 40),
+      S("criado_em", 40),
+    ],
+    indexes: [{ key: "pesquisa_user_idx", type: TablesDBIndexType.Key, columns: ["utilizador_id"] }],
+  },
+  contacto_eventos: {
+    attributes: [
+      S("imovel_id", 64, true),
+      S("canal", 30, true),
+      S("utilizador_id", 64),
+      S("criado_em", 40),
+    ],
+    indexes: [{ key: "contacto_imovel_idx", type: TablesDBIndexType.Key, columns: ["imovel_id"] }],
+  },
+  visitas: {
+    attributes: [
+      S("imovel_id", 64, true),
+      S("lead_id", 64),
+      S("comprador_id", 64, true),
+      S("agente_id", 64),
+      D("inicio", true),
+      D("fim", true),
+      S("estado", 24, true),
+      S("motivo", 500),
+      S("nota", 1000),
+      S("criado_em", 40),
+    ],
+    indexes: [
+      { key: "visita_imovel_idx", type: TablesDBIndexType.Key, columns: ["imovel_id"] },
+      { key: "visita_agente_idx", type: TablesDBIndexType.Key, columns: ["agente_id"] },
+      { key: "visita_comprador_idx", type: TablesDBIndexType.Key, columns: ["comprador_id"] },
+      { key: "visita_inicio_idx", type: TablesDBIndexType.Key, columns: ["inicio"] },
+    ],
+  },
+  agenda_bloqueios: {
+    attributes: [S("agente_id", 64, true), D("de", true), D("ate", true), S("motivo", 250), S("criado_em", 40)],
+    indexes: [{ key: "bloqueio_agente_idx", type: TablesDBIndexType.Key, columns: ["agente_id"] }],
+  },
+  denuncias: {
+    attributes: [
+      S("imovel_id", 64, true),
+      S("autor_id", 64),
+      S("motivo", 500, true),
+      S("estado", 24, true),
+      S("decisao", 64),
+      S("criado_em", 40),
+    ],
+    indexes: [{ key: "denuncia_imovel_idx", type: TablesDBIndexType.Key, columns: ["imovel_id"] }],
   },
   favorites: {
     attributes: [I("numeric_id"), S("user_id", 64, true), S("imovel_id", 64, true), D("criado_em")],
@@ -335,6 +460,10 @@ async function createIfMissing(tableId, rowId, data) {
 }
 
 async function seed() {
+  if (!existsSync("db.sqlite3")) {
+    console.log("db.sqlite3 não encontrado — seed omitido (esquema aplicado).");
+    return;
+  }
   const sqlite = new DatabaseSync("db.sqlite3");
 
   // Features
