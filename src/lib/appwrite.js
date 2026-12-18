@@ -1,4 +1,16 @@
 import { Client, TablesDB, Storage, Users, Account } from "node-appwrite";
+import { Agent, setGlobalDispatcher } from "undici";
+
+// O fetch do SDK (undici) usa o dispatcher global. Por omissão, o Happy
+// Eyeballs do Node abandona cada tentativa de conexão aos 1000ms
+// (autoSelectFamilyAttemptTimeout) — em ligações com perda de pacotes, em
+// que o handshake demora vários segundos (retransmissões SYN), todas as
+// tentativas falham com ETIMEDOUT e a página cai com "fetch failed".
+// Subir o limite por tentativa para 5s dá tempo às retransmissões.
+if (!globalThis.__casasAppwriteDispatcher) {
+  globalThis.__casasAppwriteDispatcher = true;
+  setGlobalDispatcher(new Agent({ autoSelectFamily: true, autoSelectFamilyAttemptTimeout: 5000 }));
+}
 
 export const APPWRITE_ENDPOINT = process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT;
 export const APPWRITE_PROJECT = process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID;

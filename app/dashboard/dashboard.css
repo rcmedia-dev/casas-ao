@@ -91,6 +91,12 @@ body:has(.dashboard-app-shell) > main {
   line-height: 1.5;
 }
 .dashboard-help-link > i { flex: 0 0 auto; color: white; font-size: 17px; }
+.dashboard-anunciante-card { margin: 0 2px 18px; padding: 13px 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 7px; color: var(--color-dashboard-link-text); }
+.dashboard-anunciante-card > i { color: white; font-size: 17px; }
+.dashboard-anunciante-card strong { display: block; margin-top: 6px; color: white; font-size: 13px; }
+.dashboard-anunciante-card p { margin: 4px 0 10px; font-size: 12px; line-height: 1.5; }
+.dashboard-anunciante-card button { width: 100%; min-height: 36px; border: 0; border-radius: 6px; background: white; color: var(--color-primary-dark); font-size: 12px; font-weight: 700; cursor: pointer; transition: opacity .15s; }
+.dashboard-anunciante-card button:hover { opacity: .88; }
 .dashboard-profile { display: flex; min-height: 52px; flex: 0 0 auto; align-items: center; gap: 10px; padding: 16px 7px 0; border-top: 1px solid rgba(255,255,255,.15); }
 .dashboard-avatar { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--color-dashboard-avatar); color: var(--color-dashboard-avatar-ink); font-size: 12px; font-weight: 800; }
 .dashboard-profile-name { min-width: 0; flex: 1; }

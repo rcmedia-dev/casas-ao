@@ -117,6 +117,16 @@ export default function DashSidebar({ aba, profile, contadores = {}, variant }) 
                 </>
               )}
             </nav>
+            {!profile.is_anunciante && (
+              <div className="dashboard-anunciante-card">
+                <i className="ph ph-briefcase" aria-hidden="true"></i>
+                <strong>Tem imóveis?</strong>
+                <p>Torne-se anunciante e publique gratuitamente.</p>
+                <form action={tornarAnunciante}>
+                  <button type="submit">Tornar-me anunciante</button>
+                </form>
+              </div>
+            )}
             <Link className="dashboard-help-link" href={profile.is_anunciante ? "/planos" : "/imoveis"}>
               <i className="ph ph-sparkle" aria-hidden="true"></i>
               <span>{profile.is_anunciante ? <>Dê mais visibilidade aos seus imóveis<br /><strong>Conhecer os planos</strong></> : <>Encontre o seu próximo lar<br /><strong>Explorar recomendações</strong></>}</span>

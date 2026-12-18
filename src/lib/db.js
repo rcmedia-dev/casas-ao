@@ -54,6 +54,65 @@ const PAGE = 100;
 const isNotFound = (e) => e?.code === 404;
 const isConflict = (e) => e?.code === 409;
 
+// Erros de rede transitórios do fetch/undici do SDK (ex.: "fetch failed" com
+// causa ETIMEDOUT/ECONNRESET numa queda breve de rede ou socket reutilizado
+// morto). Sem retry, um flap de segundos derruba a página inteira com um 500.
+const CODIGOS_REDE_TRANSITORIOS = new Set([
+  "ETIMEDOUT",
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ECONNABORTED",
+  "ENETUNREACH",
+  "EHOSTUNREACH",
+  "EAI_AGAIN",
+  "ENOTFOUND",
+  "EPIPE",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_SOCKET",
+]);
+
+export function isTransientNetworkError(e) {
+  if (!e) return false;
+  if (Number(e.code) >= 500) return true; // AppwriteException 5xx
+  if (e.name === "TimeoutError") return true;
+  for (const erro of [e, e.cause, e.cause?.cause]) {
+    if (CODIGOS_REDE_TRANSITORIOS.has(erro?.code)) return true;
+  }
+  return String(e.message || "") === "fetch failed";
+}
+
+const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Repete leituras (GET) perante falhas de rede transitórias, com backoff
+ * curto. Erros não transitórios (404, 401, validações) propagam de imediato.
+ * Esgotadas as tentativas, lança um erro com a causa visível (o "fetch failed"
+ * do undici esconde o código real em `cause`).
+ */
+export async function comRetryTransitorio(fn, { tentativas = 3, atrasoBaseMs = 300 } = {}) {
+  let ultimoErro;
+  for (let i = 0; i < tentativas; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      ultimoErro = e;
+      if (!isTransientNetworkError(e)) throw e;
+      if (i === tentativas - 1) throw erroRedeFinal(e, tentativas);
+      await esperar(atrasoBaseMs * (i + 1));
+    }
+  }
+  throw ultimoErro;
+}
+
+function erroRedeFinal(e, tentativas) {
+  const codigo = e?.cause?.code || e?.cause?.cause?.code || e?.code || "rede";
+  return new Error(
+    `Falha de rede ao contactar o Appwrite após ${tentativas} tentativas (${codigo}). Verifique a ligação/endpoint (${process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT || "por definir"}).`,
+    { cause: e }
+  );
+}
+
 function compact(obj) {
   return Object.fromEntries(
     Object.entries(obj).filter(([, v]) => v !== undefined && v !== null && !(Array.isArray(v) && v.length === 0))
@@ -149,12 +208,14 @@ export async function fetchRows(tableId, queries = []) {
   if (useLocalData()) return localRows(tableId, queries);
   const rows = [];
   for (let offset = 0; ; offset += PAGE) {
-    const res = await tables().listRows(DATABASE_ID, tableId, [
-      ...queries,
-      Query.orderAsc("$id"),
-      Query.limit(PAGE),
-      Query.offset(offset),
-    ]);
+    const res = await comRetryTransitorio(() =>
+      tables().listRows(DATABASE_ID, tableId, [
+        ...queries,
+        Query.orderAsc("$id"),
+        Query.limit(PAGE),
+        Query.offset(offset),
+      ])
+    );
     rows.push(...res.rows);
     if (res.rows.length < PAGE) break;
   }
@@ -167,7 +228,7 @@ export async function getRowById(tableId, rowId) {
     return rows.find((r) => String(r.$id) === String(rowId)) || null;
   }
   try {
-    return await tables().getRow(DATABASE_ID, tableId, String(rowId));
+    return await comRetryTransitorio(() => tables().getRow(DATABASE_ID, tableId, String(rowId)));
   } catch (e) {
     if (isNotFound(e)) return null;
     throw e;
@@ -586,7 +647,9 @@ async function featureRowsFor(row) {
 }
 
 async function nextNumericId(tableId, column = "numeric_id") {
-  const res = await tables().listRows(DATABASE_ID, tableId, [Query.orderDesc(column), Query.limit(1)]);
+  const res = await comRetryTransitorio(() =>
+    tables().listRows(DATABASE_ID, tableId, [Query.orderDesc(column), Query.limit(1)])
+  );
   return (Number(res.rows[0]?.[column]) || 0) + 1;
 }
 
@@ -822,7 +885,9 @@ export async function getPropertyOwnerId(id) {
 export async function getGeocache(chave) {
   if (useLocalData()) return null;
   const key = String(chave).toLowerCase();
-  const res = await tables().listRows(DATABASE_ID, T.geocache, [Query.equal("chave", key), Query.limit(1)]);
+  const res = await comRetryTransitorio(() =>
+    tables().listRows(DATABASE_ID, T.geocache, [Query.equal("chave", key), Query.limit(1)])
+  );
   return res.rows[0] || null;
 }
 
@@ -1118,10 +1183,9 @@ export async function createLeadMessage({ leadId, userId, email, nome, body }) {
 export async function markLeadTreated(leadId, userId = null) {
   let row = await getRowById(T.leads, leadId);
   if (!row) {
-    const res = await tables().listRows(DATABASE_ID, T.leads, [
-      Query.equal("numeric_id", Number(leadId)),
-      Query.limit(1),
-    ]);
+    const res = await comRetryTransitorio(() =>
+      tables().listRows(DATABASE_ID, T.leads, [Query.equal("numeric_id", Number(leadId)), Query.limit(1)])
+    );
     row = res.rows[0] || null;
   }
   if (!row) return false;
@@ -1415,11 +1479,13 @@ export async function suspenderUtilizador(userId, suspenso) {
 export async function toggleFavorite(userId, propertyId) {
   const uid = String(userId);
   const pid = String(Number(propertyId));
-  const res = await tables().listRows(DATABASE_ID, T.favorites, [
-    Query.equal("user_id", uid),
-    Query.equal("imovel_id", pid),
-    Query.limit(1),
-  ]);
+  const res = await comRetryTransitorio(() =>
+    tables().listRows(DATABASE_ID, T.favorites, [
+      Query.equal("user_id", uid),
+      Query.equal("imovel_id", pid),
+      Query.limit(1),
+    ])
+  );
   const existing = res.rows[0];
   if (existing) {
     await removeRow(T.favorites, existing.$id);
@@ -1450,11 +1516,13 @@ export async function getFavoriteProperties(userId, limit) {
 
 export async function isFavorite(userId, propertyId) {
   if (!userId || !propertyId) return false;
-  const res = await tables().listRows(DATABASE_ID, T.favorites, [
-    Query.equal("user_id", String(userId)),
-    Query.equal("imovel_id", String(Number(propertyId))),
-    Query.limit(1),
-  ]);
+  const res = await comRetryTransitorio(() =>
+    tables().listRows(DATABASE_ID, T.favorites, [
+      Query.equal("user_id", String(userId)),
+      Query.equal("imovel_id", String(Number(propertyId))),
+      Query.limit(1),
+    ])
+  );
   return res.rows.length > 0;
 }
 
@@ -1547,10 +1615,9 @@ function toUser(profile) {
 async function findProfile(userId) {
   const direct = await getRowById(T.profiles, String(userId));
   if (direct) return direct;
-  const res = await tables().listRows(DATABASE_ID, T.profiles, [
-    Query.equal("user_id", String(userId)),
-    Query.limit(1),
-  ]);
+  const res = await comRetryTransitorio(() =>
+    tables().listRows(DATABASE_ID, T.profiles, [Query.equal("user_id", String(userId)), Query.limit(1)])
+  );
   return res.rows[0] || null;
 }
 

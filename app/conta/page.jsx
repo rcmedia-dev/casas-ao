@@ -3,6 +3,7 @@ import { getProfile, getResumoContadores, utilizadorOuEntrar } from "../../src/l
 import DashboardLayout from "../../src/components/DashboardLayout";
 import ContaDadosForm from "../../src/components/ContaDadosForm";
 import ContaEliminarForm from "../../src/components/ContaEliminarForm";
+import { tornarAnunciante } from "../actions";
 
 export const metadata = { title: "Definições de conta — Casas.ao" };
 
@@ -31,6 +32,40 @@ export default async function ContaPage() {
         </div>
         <div className="card dashboard-settings-card">
           <ContaDadosForm user={user} telefone={profile.telefone} />
+        </div>
+      </section>
+
+      <section id="anunciante" className="dashboard-settings-section" aria-labelledby="account-anunciante-title">
+        <div className="dashboard-settings-sectionhead">
+          <div>
+            <h2 id="account-anunciante-title">Tipo de conta</h2>
+            <p>Compradores procuram imóveis; anunciantes publicam-nos.</p>
+          </div>
+        </div>
+        <div className="card dashboard-settings-card dashboard-security-card">
+          <span className="dashboard-settings-icon" aria-hidden="true"><i className="ph ph-storefront"></i></span>
+          <div className="dashboard-settings-cardcopy">
+            <h3>Anunciante</h3>
+            {profile.is_anunciante ? (
+              <p>Já é anunciante. Pode criar e gerir os seus anúncios no painel.</p>
+            ) : (
+              <p>
+                Para publicar anúncios, a sua conta tem de ser do tipo anunciante. A conversão é gratuita e
+                imediata — mantém os seus favoritos, pedidos e visitas.
+              </p>
+            )}
+          </div>
+          {profile.is_anunciante ? (
+            <Link href="/anunciar" className="btn btn-primary btn-sm">
+              Anunciar imóvel <i className="ph ph-arrow-right" aria-hidden="true"></i>
+            </Link>
+          ) : (
+            <form action={tornarAnunciante}>
+              <button type="submit" className="btn btn-primary btn-sm">
+                Tornar-me anunciante
+              </button>
+            </form>
+          )}
         </div>
       </section>
 

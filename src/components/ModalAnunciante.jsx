@@ -30,7 +30,7 @@ export default function ModalAnunciante({ aberto, fechar }) {
         <p>Para cadastrar ou anunciar um imóvel, a tua conta tem de ser do tipo anunciante.</p>
         <div className="apx-modal-acts">
           <button className="apx-mbout" type="button" onClick={fechar}>Cancelar</button>
-          <Link className="apx-btn" href="/dashboard?tab=conta" onClick={fechar}>Tornar-me anunciante</Link>
+          <Link className="apx-btn" href="/conta#anunciante" onClick={fechar}>Tornar-me anunciante</Link>
         </div>
       </div>
     </div>

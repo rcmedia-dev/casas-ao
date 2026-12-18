@@ -36,12 +36,29 @@ async function utilizador() {
   return user;
 }
 
-export async function tornarAnunciante() {
+export async function tornarAnunciante(formData) {
   const user = await utilizador();
-  await getProfile(user.id);
-  await updateUserTipo(user.id, "anunciante");
+  const profile = await getProfile(user.id);
+  // Apenas destinos internos conhecidos: depois de converter, voltar ao
+  // formulário de anúncio quando o pedido vem do gate de /anunciar.
+  const destino = formData?.get?.("next") === "/anunciar" ? "/anunciar" : "/dashboard";
+  if (profile.is_staff) {
+    redirect(comMensagem("/dashboard", "As contas de equipa mantêm o perfil de staff.", "info"));
+  }
+  if (!profile.is_anunciante) {
+    await updateUserTipo(user.id, "anunciante");
+  }
   revalidatePath("/dashboard");
-  redirect(comMensagem("/dashboard", "Bem-vindo, anunciante! Já podes criar anúncios."));
+  revalidatePath("/conta");
+  revalidatePath("/anunciar");
+  redirect(
+    comMensagem(
+      destino,
+      destino === "/anunciar"
+        ? "Conta de anunciante activada! Já pode criar o seu anúncio."
+        : "Bem-vindo, anunciante! Já podes criar anúncios."
+    )
+  );
 }
 
 export async function marcarLeadTratado(formData) {
@@ -244,7 +261,7 @@ export async function criarAnuncio(prevState, formData) {
   const user = await utilizador();
   const profile = await getProfile(user.id);
   if (!profile.is_anunciante) {
-    redirect(comMensagem("/dashboard", "Torna-te anunciante para criar anúncios.", "info"));
+    redirect(comMensagem("/anunciar", "Torna-te anunciante para criar anúncios.", "info"));
   }
 
   const d = lerCampos(formData);

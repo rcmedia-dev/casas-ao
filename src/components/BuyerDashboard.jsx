@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tornarAnunciante } from "../../app/actions";
 import { dataCurta, intcomma } from "../lib/texto";
 
 export default function BuyerDashboard({ dados, contadores, user }) {
@@ -195,6 +196,19 @@ export default function BuyerDashboard({ dados, contadores, user }) {
                   ? `Tem ${dados.pedidos.aguardando} pedido${dados.pedidos.aguardando === 1 ? "" : "s"} à espera de resposta.`
                   : "Guarde os imóveis de que gosta para os comparar mais tarde."}
               </p>
+            </div>
+          </div>
+
+          <div className="dashboard-tip">
+            <i className="ph ph-storefront" aria-hidden="true"></i>
+            <div>
+              <strong>Tem imóveis para arrendar ou vender?</strong>
+              <p>Torne-se anunciante gratuitamente e publique os seus anúncios.</p>
+              <form action={tornarAnunciante} className="mt-3">
+                <button type="submit" className="btn btn-primary btn-sm">
+                  Tornar-me anunciante
+                </button>
+              </form>
             </div>
           </div>
         </aside>
